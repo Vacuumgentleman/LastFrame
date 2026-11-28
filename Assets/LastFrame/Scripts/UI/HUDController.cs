@@ -24,11 +24,36 @@ namespace LastFrame.UI
         [SerializeField] int m_currentLevel = 1;
         [SerializeField] int m_totalLevels = 5;
 
+        [Header("Film Collectibles")]
+        [SerializeField, Min(1)] int m_totalFilms = 5;
+
+        public int CollectedFilms { get; private set; }
+        public int TotalFilms => m_totalFilms;
+        public bool AllFilmsCollected =>
+            CollectedFilms >= m_totalFilms;
+
+
+
         [Header("Melee cooldown (bottom right)")]
         [Tooltip("Radial Filled image drawn over the melee icon; fill 1 = just used, 0 = ready.")]
         [SerializeField] UnityEngine.UI.Image m_meleeCooldownOverlay;
         [SerializeField] UnityEngine.UI.Image m_meleeIcon;
         [SerializeField] float m_meleeCooldown = 1.5f;
+
+        [Header("Weapon Sprites")]
+        [SerializeField] Sprite m_correctorSprite;
+        [SerializeField] Sprite m_plumaSprite;
+
+        public enum WeaponType //establece las dos armas
+        {
+            Corrector,
+            Pluma
+        }
+
+        [SerializeField] WeaponType m_currentWeapon = WeaponType.Corrector; //almacena el arma equipada
+
+        public WeaponType CurrentWeapon => m_currentWeapon;
+
 
         [Header("Ammo (bottom right)")]
         [SerializeField] UnityEngine.UI.Image m_ammoIcon;
@@ -49,6 +74,8 @@ namespace LastFrame.UI
 
         public int Health { get; private set; }
         public int Ammo { get; private set; }
+        public bool IsAmmoFull => Ammo >= m_maxAmmo;
+
         public bool IsDead => Health <= 0;
         public bool MeleeReady => m_meleeTimer <= 0f;
         public float MeleeCooldownProgress => m_meleeCooldown <= 0f ? 0f : Mathf.Clamp01(m_meleeTimer / m_meleeCooldown);
@@ -65,8 +92,10 @@ namespace LastFrame.UI
         {
             RefreshHealth();
             RefreshAmmo();
-            RefreshLevel();
+            //RefreshLevel();
             RefreshMelee();
+            RefreshWeapon();
+            RefreshFilms();
         }
 
         void Update()
@@ -112,6 +141,54 @@ namespace LastFrame.UI
         {
             if (m_levelLabel != null) m_levelLabel.text = $"{m_currentLevel}/{m_totalLevels}";
         }
+
+
+        // ---------- Film Collectibles ----------
+
+        public void AddFilm(int _amount = 1)
+        {
+            CollectedFilms = Mathf.Clamp(
+                CollectedFilms + _amount, 0, m_totalFilms
+            );
+
+            RefreshFilms();
+        }
+
+        void RefreshFilms()
+        {
+            if (m_levelLabel != null)
+            {
+                m_levelLabel.text = $"{CollectedFilms}/{m_totalFilms}";
+            }
+        }
+
+
+        // ---------- Weapon ----------
+
+        public void SwitchWeapon()
+        {
+            m_currentWeapon = m_currentWeapon == WeaponType.Corrector
+                ? WeaponType.Pluma
+                : WeaponType.Corrector;
+
+            RefreshWeapon();
+        }
+
+        void RefreshWeapon()
+        {
+            if (m_meleeIcon != null)
+            {
+                m_meleeIcon.sprite = m_currentWeapon == WeaponType.Corrector ? m_correctorSprite : m_plumaSprite; m_meleeIcon.color = Color.white;
+            }
+
+            if (m_meleeCooldownOverlay != null)
+            {
+                m_meleeCooldownOverlay.gameObject.SetActive(
+                    m_currentWeapon == WeaponType.Corrector
+                );
+            }
+        }
+
 
         // ---------- Melee ----------
 
