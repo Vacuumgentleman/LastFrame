@@ -48,11 +48,18 @@ namespace Senses2026
         public void ReleaseTestNoise80db() => ReleaseNoise(80f);
         public void ReleaseTestNoise30db() => ReleaseNoise(30f);
 
+        // LastFrame patch (29/11/2026): lets the game set its own footstep loudness. The demo animation clips release
+        // fixed values (walk 30, run 60, crouch 10); a remap turns them into the game's values before the floor factor.
+        public System.Func<float, float> NoiseRemap;
+
         public void ReleaseNoise(float _noiseValue)
         {
             if (!m_wasEnabled) enable();
 
             if (!enabled) return;
+
+            if (NoiseRemap != null) _noiseValue = NoiseRemap(_noiseValue);
+            if (_noiseValue <= 0f) return; // Remapped to silence
 
             float _highestFactor = 1f;
 
@@ -60,14 +67,12 @@ namespace Senses2026
             {
                 m_hitCount = overlapSphere(GroundCheckRange, ~IgnoreLayers);
 
-                if (m_hitCount == m_collidersSphereCast.Length)
+                // LastFrame patch (28/11/2026): the original code grew the buffer and returned, so that footstep made no noise at all.
+                // Now it grows the buffer and checks the ground again in the same step.
+                while (m_hitCount == m_collidersSphereCast.Length && m_collidersSphereCast.Length < 64)
                 {
-                    if (m_hitCount <= 10)
-                    {
-                        m_hitCount *= 2;
-                        m_collidersSphereCast = new Collider[m_hitCount];
-                        return;
-                    }
+                    m_collidersSphereCast = new Collider[m_collidersSphereCast.Length * 2];
+                    m_hitCount = overlapSphere(GroundCheckRange, ~IgnoreLayers);
                 }
 
                 bool _anyTagDetected = false;

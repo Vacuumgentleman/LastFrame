@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SoundPropagationSettings
   m_EditorClassIdentifier: 
   m_soundData:
-  - m_factor: 0.5
+  - m_factor: 0.85
     m_TAG: Carpet
-  - m_factor: 1.5
+  - m_factor: 1.07
     m_TAG: Wood

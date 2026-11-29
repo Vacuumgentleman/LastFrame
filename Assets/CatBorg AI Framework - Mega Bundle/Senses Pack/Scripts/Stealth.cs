@@ -17,6 +17,12 @@ namespace Senses2026
         public Vector3 PositionLumenMeasurement => new Vector3(transform.position.x, OffsetAxisY, transform.position.z);
 
         float m_totalStealthBuff;
+
+        [Tooltip("LastFrame: stack light, zone and crouch instead of averaging them (see ProvideTotalStealthBuff).")]
+        [field: SerializeField] public bool UseCombinedStealth { get; set; }
+        [Tooltip("LastFrame: how much full darkness hides in combined mode (0.5 = half as fast to spot).")]
+        [field: SerializeField, Range(0f, 1f)] public float LumenWeight { get; set; } = 0.5f;
+
         public float ProvideTotalStealthBuff()
         {
             if (UseZonerStealthAddon && UseZonerGodMode && ZonerStealthBuff == 1f)
@@ -33,6 +39,17 @@ namespace Senses2026
             float _weightZoner = UseZonerStealthAddon ? 1f : 0f;
             float _weightBase = 1f;
             float _valueBase = enabled ? StealthBuff : 0f;
+
+            // LastFrame patch (28/11/2026): with the average, an unused addon (no stealth zone nearby) pulled the total down,
+            // so full darkness only gave 1/3 while standing. Combined mode stacks each source on what is left:
+            // total = 1 - (1 - light x LumenWeight) x (1 - zone) x (1 - base).
+            if (UseCombinedStealth)
+            {
+                float _lumen = UseLumenStealthAddon ? LumenStealthBuff * LumenWeight : 0f;
+                float _zone = UseZonerStealthAddon ? ZonerStealthBuff : 0f;
+                return Mathf.Clamp01(1f - (1f - _lumen) * (1f - _zone) * (1f - _valueBase));
+            }
+
             float _total = (_weightLumen * LumenStealthBuff + _weightZoner * ZonerStealthBuff + _weightBase * _valueBase) / (_weightLumen + _weightZoner + _weightBase);
             return _total;
         }

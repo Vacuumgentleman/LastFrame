@@ -13,7 +13,9 @@ Convenciones del GDD (sección 09, "Convenciones del proyecto").
 | `LastFrame/Scripts` | Código, separado por sistema (Core, Player, Enemies, Weapons...) |
 | `LastFrame/ScriptableObjects` | Datos: recuerdos de las cintas (`MemoryData`), armas |
 | `LastFrame/Timeline` | Cinemáticas (prólogo y final) |
-| `LastFrame/Scenes/TestRoom` | Test room con las 13 demos de Senses 3 (no entra en la build) |
+| `LastFrame/Scenes/Prototypes` | Pruebas y archivo: `LVL Design/v1…v10`, prueba de sentidos, test room de Senses y la escena de cada miembro del equipo (`Equipo/<persona>`); no entran en la build |
+| `LastFrame/Scenes/En revisión` | P1–P5 integrados, copia de referencia de los que salieron los sets finales |
+| `LastFrame/Scripts/Obsoleto` | Código que ya no usan los sets finales (ver su README); se guarda en vez de borrarlo |
 
 Los paquetes de la Asset Store (`CatBorg AI Framework`, `FlatKit`, `TextMesh Pro`) se quedan donde los instala Unity: no los muevas, porque las actualizaciones los vuelven a poner en su sitio.
 

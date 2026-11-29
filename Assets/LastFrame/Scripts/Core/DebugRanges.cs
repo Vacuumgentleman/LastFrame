@@ -41,6 +41,8 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             line.receiveShadows = false; // No shadows
             line.alignment = LineAlignment.TransformZ; // Lie flat if the holder is rotated
             go.transform.rotation = Quaternion.Euler(90f, 0f, 0f); // Face up so the line is flat on the floor
+            // No DebugRanges in the scene (integrated levels) = no material = magenta lines: fall back to a shared unlit one (28/11/2026)
+            if (!LineMaterial) { var shader = Shader.Find("Sprites/Default"); if (shader) LineMaterial = new Material(shader) { name = "DebugLines (auto)" }; }
             if (LineMaterial) line.sharedMaterial = LineMaterial; // Shared look
             return line; // Ready to fill
         }

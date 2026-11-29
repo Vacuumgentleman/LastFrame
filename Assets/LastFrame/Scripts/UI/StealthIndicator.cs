@@ -6,7 +6,7 @@ namespace LastFrame.UI
 {
     /// <summary>
     /// World-space eye icon above the player that shows how exposed she is:
-    /// Hidden (crouching, Senses Stealth active), Visible, or Detected (a Senses sentry has spotted her).
+    /// Hidden (total Senses stealth: crouch, darkness, stealth zones), Visible, or Detected (a Senses sentry, camera or chasing EnemyAI has spotted her).
     /// Place it on a World Space canvas parented to the player. Empty sprite slots fall back to color + label.
     /// </summary>
     public class StealthIndicator : MonoBehaviour
@@ -27,6 +27,8 @@ namespace LastFrame.UI
         [SerializeField] string[] m_fallbackTexts = { "OCULTA", "VISIBLE", "¡TE VEN!" };
         [Tooltip("Seconds between sentry checks (Detected state).")]
         [SerializeField] float m_detectionCheckInterval = 0.2f;
+        [Tooltip("Total Senses stealth (0-1) from which the eye shows HIDDEN. With Ollie's setup (crouch 0.5, darkness up to 0.5) 0.55 means: crouching and out of the spotlights, or inside a stealth zone.")]
+        [SerializeField, Range(0f, 1f)] float m_hiddenStealth = 0.55f;
 
         public Exposure Current { get; private set; } = (Exposure)(-1);
 
@@ -50,7 +52,9 @@ namespace LastFrame.UI
                 m_detected = AnySentryDetects();
             }
 
-            Exposure _state = m_detected ? Exposure.Detected : (m_stealth != null && m_stealth.enabled ? Exposure.Hidden : Exposure.Visible);
+            // Hidden = total Senses stealth (crouch + darkness + stealth zones) high enough, not just crouching (fixed 28/11/2026).
+            bool _hidden = m_stealth != null && m_stealth.ProvideTotalStealthBuff() >= m_hiddenStealth;
+            Exposure _state = m_detected ? Exposure.Detected : (_hidden ? Exposure.Hidden : Exposure.Visible);
             if (_state != Current) Apply(_state);
         }
 
@@ -71,13 +75,21 @@ namespace LastFrame.UI
             }
         }
 
-        static bool AnySentryDetects()
+        // Only sentries that see HER count (fixed 29/11/2026): a Senses camera "detects" any target (another guard, a prop),
+        // which turned the eye red while nobody had seen Ollie. With a Senses on the sentry, it must see her own TargetSenses.
+        bool AnySentryDetects()
         {
+            if (m_target == null && m_stealth != null) m_target = m_stealth.GetComponent<TargetSenses>();
             foreach (MonoBehaviour _behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
             {
-                if (_behaviour is ISentry _sentry && _behaviour.isActiveAndEnabled && _sentry.SomethingWasDetected()) return true;
+                if (!(_behaviour is ISentry _sentry) || !_behaviour.isActiveAndEnabled || !_sentry.SomethingWasDetected()) continue;
+                var _senses = _behaviour.GetComponent<Senses>();
+                if (_senses == null || m_target == null || _behaviour is LastFrame.Enemies.EnemyAI) return true; // EnemyAI: detected = chasing her
+                if (_senses.DidSee(m_target, Mathf.Max(1, Mathf.RoundToInt(_sentry.RequiredAwarness())), out _, out _, out _)) return true; // Camera: sees her
             }
             return false;
         }
+
+        TargetSenses m_target; // Ollie's Senses target
     }
 }

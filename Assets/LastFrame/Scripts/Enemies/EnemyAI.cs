@@ -9,7 +9,7 @@ using UnityEngine.AI; // NavMeshAgent
 namespace LastFrame.Enemies // Enemy scripts of Last Frame
 {
     public enum EnemyState { Patrol, Investigate, Chase, Dead } // GDD state machine (Stunned removed: one-hit kill)
-    public enum EnemyStimulus { None, Seen, Glimpsed, Heard, Smelled, InkImpact } // Why the enemy is going to its last known position
+    public enum EnemyStimulus { None, Seen, Glimpsed, Heard, Smelled, InkImpact, CameraAlarm } // Why the enemy is going to its last known position
 
     /// <summary>
     /// AI cartoon behaviour: patrols, investigates what it hears and chases Ollie when it sees her.
@@ -19,7 +19,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
     [DisallowMultipleComponent] // One brain per enemy
     [RequireComponent(typeof(NavMeshAgent))] // Moves on the NavMesh
     [RequireComponent(typeof(Senses))] // Sees, hears and smells
-    public class EnemyAI : MonoBehaviour, IDamageable, IAlertable // Enemy brain
+    public class EnemyAI : MonoBehaviour, IDamageable, IAlertable, ISentry // Enemy brain (ISentry: the HUD eye reads it like a Senses sentry)
     {
         [Header("Patrol")] // Inspector group title
         [SerializeField] Transform[] m_patrolPoints; // Route in order, loops back to the first
@@ -34,6 +34,10 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         [SerializeField] float m_chaseSpeed = 3.5f; // GDD: chaseSpeed 3.5 (lowered from 4.5 on 26/11 so Ollie can escape running)
         [Tooltip("Seconds without seeing Ollie before switching to '?' (small grace so the state does not flicker).")]
         [SerializeField] float m_loseSightTime = 0.3f; // Was 2 s: the enemy now gives up the chase as soon as it loses sight
+        [Tooltip("While chasing, it keeps seeing Ollie with a clear line up to this distance, in any direction (it is looking for her).")]
+        [SerializeField] float m_chaseSightRange = 8f; // Chase tracking
+        [Tooltip("Ollie this close, inside the vision cone and with a clear line, is spotted at once ('!'). Half when she crouches, none inside a stealth zone.")]
+        [SerializeField] float m_instantSpotDistance = 3.5f; // No slow build-up right in front of it (passing 3 m in front is always seen)
         [SerializeField] float m_attackRange = 1.3f; // Eraser reach
         [SerializeField] float m_attackCooldown = 1.2f; // Seconds between eraser hits
 
@@ -69,6 +73,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         Vector3 m_targetPosition; // Where the enemy is going (noise or last seen position)
         Transform m_target; // Ollie while chasing
         TargetSenses m_ollieTarget; // Ollie's TargetSenses (what Senses tracks)
+        Stealth m_ollieStealth; // Ollie's stealth (stealth zones cancel the instant spot)
+        PlayerMovement m_ollieMovement; // Ollie's movement (crouching halves the instant spot)
         float m_prevSeeAwareness; // Sight awareness last frame (to know if it is rising or fading)
         float m_prevHearAwareness; // Hearing awareness last frame (a rise means a new noise)
         float m_prevSmellAwareness; // Smell awareness last frame (a rise means a fresh scent)
@@ -85,9 +91,17 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public int SuspicionAwareness => m_suspicionAwareness; // Threshold for "?" (debug)
         public int AlertAwareness => m_alertAwareness; // Threshold for "!" (debug)
         public int HearThreshold => m_hearAwareness; // Received dB needed to investigate a noise (debug)
+        // Distance at which Ollie is spotted at once right now (shrinks with her stealth). Drawn as the inner arc of the vision cone.
+        // Distance at which Ollie is spotted at once right now: full standing, half crouching, none inside a stealth zone (tall grass...).
+        // Light does not shrink it: the levels are dark by art direction and the light detector read "dark" almost everywhere. Drawn as the inner arc of the vision cone.
+        public float InstantSpotReach { get { if (!m_ollieTarget) return m_instantSpotDistance; if (!m_ollieStealth) m_ollieStealth = m_ollieTarget.GetComponent<Stealth>(); if (!m_ollieMovement) m_ollieMovement = m_ollieTarget.GetComponent<PlayerMovement>(); if (m_ollieStealth && m_ollieStealth.UseZonerStealthAddon && m_ollieStealth.ZonerStealthBuff >= 0.5f) return 0f; return m_instantSpotDistance * (m_ollieMovement && m_ollieMovement.IsCrouching ? 0.5f : 1f); } }
         // Distance at which a noise of this strength is heard with the current hearing threshold (debug ring, design tuning).
         public float HearingRadiusFor(float noiseDb) => Mathf.Pow(10f, (noiseDb - m_hearAwareness) / 20f);
         public float EffectiveVisionRange => m_senses ? m_senses.Central_VisionRadius : 0f; // Central vision radius (stealth is applied by Senses itself)
+        // ISentry (Senses): lets the HUD stealth eye read this enemy like a Senses sentry or camera.
+        public float RequiredAwarness() => m_alertAwareness; // "!" threshold
+        public float CurrentAwarnes() => SeeAwareness; // Sight awareness of Ollie (0-100)
+        public bool SomethingWasDetected() => State == EnemyState.Chase; // True while it has seen her and chases
         public event Action<EnemyState> OnStateChanged; // For the "?" / "!" label and audio
         public event Action<GameObject> OnAttack; // Raised when the eraser hits
 
@@ -131,6 +145,14 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             Debug.Log($"[EnemyAI] {name} heard an ink impact {flat.magnitude:0.0} m away", this); // Debug
         }
 
+        // A security camera spotted Ollie: go and check where she was (CameraAlarm). Ignored while chasing or erased.
+        public void HearAlarm(Vector3 point)
+        {
+            if (State == EnemyState.Dead || State == EnemyState.Chase) return; // Busy or erased
+            Investigate(point, EnemyStimulus.CameraAlarm); // "?" and walk there
+            Debug.Log($"[EnemyAI] {name} got a camera alarm at {point}", this); // Debug
+        }
+
         // Starts patrolling.
         void Start()
         {
@@ -171,7 +193,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_prevSeeAwareness = see; // Remember for next frame
             SeeAwareness = see; // Expose for debug
 
-            if (m_seeingNow && see >= m_alertAwareness) // Recognised: chase
+            bool spottedClose = m_useVision && SpotsOllieUpClose(); // Right in front of it: no slow build-up (fixed 29/11/2026)
+            if ((m_seeingNow && see >= m_alertAwareness) || spottedClose) // Recognised: chase
             {
                 m_target = m_ollieTarget.transform; // Remember who
                 m_targetPosition = m_target.position; // Live position
@@ -189,15 +212,52 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             }
 
             // Hearing: a rise in awareness means a new noise (Ollie's steps or a noise trap like the pencil shavings).
-            bool heard = m_hearingSenses.WasAnythingHeard(m_hearAwareness, out _, out float hear, out Vector3 soundPos, m_hearFactions, HearSenseSearchType.HighestAwarness); // Loudest noise
-            if (heard && hear > m_prevHearAwareness + 0.01f) Investigate(soundPos, EnemyStimulus.Heard); // Go where it sounded
-            m_prevHearAwareness = heard ? hear : 0f; // Remember for next frame
-            HearAwareness = m_prevHearAwareness; // Expose for debug
+            // Fixed 28/11/2026: Senses adds every step to the awareness and forgets a fixed amount, so steady running piled up
+            // and was heard ~30 m away. With its own Ears the awareness is emptied after reading it, so each frame it holds
+            // only the dB that arrived since the last frame: one noise must reach the threshold on its own (= the debug circle).
+            bool heard = m_hearingSenses.WasAnythingHeard(0f, out _, out float hear, out Vector3 soundPos, m_hearFactions, HearSenseSearchType.HighestAwarness); // Loudest noise this frame
+            if (!heard) hear = 0f; // Nothing arrived
+            bool ownEars = m_hearingSenses != m_senses && m_hearingSenses != m_smellSenses; // Safe to empty (only hearing on it)
+            if (ownEars && heard) m_hearingSenses.ResetAwarness(); // Next frame holds only new noises
+            bool newNoise = ownEars ? hear >= m_hearAwareness : hear >= m_hearAwareness && hear > m_prevHearAwareness + 0.01f; // Old rule when ears are shared
+            if (newNoise) Investigate(soundPos, EnemyStimulus.Heard); // Go where it sounded
+            m_prevHearAwareness = hear; // Remember for next frame
+            HearAwareness = Mathf.Max(hear, HearAwareness - 60f * Time.deltaTime); // Debug value: last noise, fading in about a second
 
             // Smell: a rise means a fresher scent node (e.g. Ollie bleeding ink).
             bool smelled = m_smellSenses.DidSmell(m_ollieTarget, m_suspicionAwareness, out float smell, out Vector3 scentPos, out _); // Ollie's trail
             if (smelled && smell > m_prevSmellAwareness + 0.01f) Investigate(scentPos, EnemyStimulus.Smelled); // Follow the trail
             m_prevSmellAwareness = smelled ? smell : 0f; // Remember for next frame
+        }
+
+        // Ollie close, inside the vision cone, with a clear line: spotted at once. The distance shrinks with her stealth
+        // (crouching in the dark she can still slip past right next to it).
+        bool SpotsOllieUpClose()
+        {
+            if (!m_ollieTarget || !m_senses.enabled) return false; // Nothing to look at
+            float reach = InstantSpotReach; // Standing, crouching or hidden in a stealth zone
+            Vector3 to = m_ollieTarget.transform.position - transform.position; to.y = 0f; // Flat offset
+            if (to.magnitude > reach) return false; // Too far for an instant spot
+            if (Vector3.Angle(new Vector3(transform.forward.x, 0f, transform.forward.z), to) > m_senses.Central_VisionAngle * 0.5f) return false; // Behind or to the side
+            return HasLineOfSightTo(m_ollieTarget.transform, reach + 0.5f); // Nothing in between
+        }
+
+        // A clear line from the enemy's eyes to the middle of the target's body (walls and tall props block it, triggers do not).
+        bool HasLineOfSightTo(Transform target, float maxDistance)
+        {
+            Vector3 eye = (m_senses.Eyes ? m_senses.Eyes.position : transform.position) + (m_senses.Use_OffsetPosition ? m_senses.Offset_Position : Vector3.up * 1.5f); // Senses eye
+            var cc = target.GetComponent<CharacterController>(); // Her capsule
+            Vector3 body = cc ? cc.bounds.center : target.position + Vector3.up * 0.75f; // Middle of her body
+            Vector3 delta = body - eye; // Line
+            if (new Vector3(delta.x, 0f, delta.z).magnitude > maxDistance) return false; // Too far
+            foreach (var hit in Physics.RaycastAll(eye, delta.normalized, delta.magnitude, ~m_senses.IgnoreLayers.value, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.transform == transform || hit.transform.IsChildOf(transform)) continue; // Itself
+                if (hit.transform == target || hit.transform.IsChildOf(target)) continue; // Her
+                if (hit.collider.GetComponentInParent<EnemyAI>()) continue; // Another guard does not hide her
+                return false; // Wall or prop
+            }
+            return true; // Clear
         }
 
         // Goes to a point of interest with "?" (re-paths if it is already investigating).
@@ -244,6 +304,9 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         // Follows Ollie, hits her with the eraser in range, and gives up if she hides long enough.
         void UpdateChase()
         {
+            // While chasing it is looking for her: any direction, a clear line and within m_chaseSightRange keeps the chase going
+            // (before, the chase only lived inside the 5 m Senses cone and ended 0.3 s after she left it).
+            if (m_target && HasLineOfSightTo(m_target, m_chaseSightRange)) { m_lastSeenTime = Time.time; m_targetPosition = m_target.position; }
             if (Time.time - m_lastSeenTime > m_loseSightTime) // Lost her
             {
                 Debug.Log($"[EnemyAI] {name} LOST sight of Ollie, going to last seen position {m_targetPosition}", this); // Debug

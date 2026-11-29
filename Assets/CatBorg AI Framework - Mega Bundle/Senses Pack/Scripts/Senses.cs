@@ -10,6 +10,12 @@ namespace Senses2026
     [ExecuteAlways]
     public class Senses : MonoBehaviour, IUpdate
     {
+        // LastFrame patch (28/11/2026): sight gain and forgetting were added once per update, so at 144 fps an enemy
+        // spotted Ollie 2.4 times faster than at 60 fps and forgot noises 2.4 times faster. Now every per-update amount
+        // is scaled by the real time since this Senses last updated, normalised to 60 fps (so tuned values stay the same at 60 fps).
+        float m_frameScale = 1f;
+        float m_lastPerformUpdateTime = -1f;
+
         public void PerformUpdate(float _deltaTime)
         {
             if (Application.isPlaying)
@@ -18,6 +24,10 @@ namespace Senses2026
                 {
                     enable();
                 }
+
+                float _now = Time.time;
+                m_frameScale = m_lastPerformUpdateTime < 0f ? 1f : Mathf.Clamp((_now - m_lastPerformUpdateTime) * 60f, 0f, 6f);
+                m_lastPerformUpdateTime = _now;
 
                 if (m_use_See || m_use_Hear || m_use_Smell)
                 {
@@ -386,7 +396,7 @@ namespace Senses2026
                     if (!Array_awarness_See_WasIncreased[_targetIndex]) // Only decrease if it was NOT increased
                     {
                         float _seeAwareness = Array_awarness_See[_targetIndex];
-                        Array_awarness_See[_targetIndex] = Math.Clamp(_seeAwareness - Forgeting_Rate, -100f, 100f);
+                        Array_awarness_See[_targetIndex] = Math.Clamp(_seeAwareness - Forgeting_Rate * m_frameScale, -100f, 100f);
                     }
                 }
             }
@@ -402,7 +412,7 @@ namespace Senses2026
                 for (int _targetIndex = _begningOfArray; _targetIndex < _begningOfArray + _amountOfAcctualTargets; _targetIndex++)
                 {
                     _hear_Awarness = Array_awarness_Hear[_targetIndex];
-                    Array_awarness_Hear[_targetIndex] = Mathf.Clamp(_hear_Awarness - Forgeting_Rate, -100, 100);
+                    Array_awarness_Hear[_targetIndex] = Mathf.Clamp(_hear_Awarness - Forgeting_Rate * m_frameScale, -100, 100);
                 //we not clear last Hear position
                 }
             }
@@ -420,7 +430,7 @@ namespace Senses2026
                     if (!Array_awarness_See_WasIncreased[_targetIndex])
                     {
                         _smell_Awarness = Array_awarness_Smell[_targetIndex];
-                        Array_awarness_Smell[_targetIndex] = Mathf.Clamp(_smell_Awarness - Forgeting_Rate, -100, 100);
+                        Array_awarness_Smell[_targetIndex] = Mathf.Clamp(_smell_Awarness - Forgeting_Rate * m_frameScale, -100, 100);
                     }
                 }
             }
@@ -1568,6 +1578,7 @@ namespace Senses2026
                 float _stealthBuff = m_targetStealthComponent.ProvideTotalStealthBuff();
                 m_deltaAwarnes = m_deltaAwarnes * (_maxStealthBuff - _stealthBuff);
             }
+            m_deltaAwarnes *= m_frameScale; // LastFrame patch: frame-rate independent (see m_frameScale)
 
             if (m_deltaAwarnes < 0)
             {

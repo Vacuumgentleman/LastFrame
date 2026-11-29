@@ -143,31 +143,39 @@ namespace Senses2026
             return _noise_dB - 20f * (float)Math.Log10(_distance);
         }
 
-        Vector3[] m_corners = new Vector3[20];
+        Vector3[] m_corners = new Vector3[64]; // LastFrame patch: was 20, long paths were cut short (sound too loud)
         int m_cornerCount;
+
+        // LastFrame patch (28/11/2026): sound travels along the NavMesh, so walls make it go around through doors.
+        // The original code returned +infinity dB when the path failed (distance 0 -> log10(0)), so a guard in a
+        // closed room heard everything. Now both ends are snapped to the NavMesh, the path is never shorter than
+        // the straight line, and a missing or partial path counts as a closed wall.
+        const float c_snapRadius = 2f; // How far from the NavMesh a noise or an ear can be (ears sit 1.5 m up)
+        const float c_blockedDistanceFactor = 4f; // No path = straight distance x4 (about -12 dB through a wall)
 
         float recalcuated_dB_ValueAccordingToNaveMesh(float _noise_dB, Vector3 _noise_Position, Vector3 _reciver_Position)
         {
-            m_distance = 0;
-
             if (!m_wasEnabled)
                 enable();
 
-            NavMesh.CalculatePath(_noise_Position, _reciver_Position, NavMesh.AllAreas, m_path);
+            float _straight = Vector3.Distance(_noise_Position, _reciver_Position);
+            m_distance = _straight * c_blockedDistanceFactor;
 
-            if (m_path != null)
+            if (NavMesh.SamplePosition(_noise_Position, out NavMeshHit _from, c_snapRadius, NavMesh.AllAreas) &&
+                NavMesh.SamplePosition(_reciver_Position, out NavMeshHit _to, c_snapRadius, NavMesh.AllAreas) &&
+                NavMesh.CalculatePath(_from.position, _to.position, NavMesh.AllAreas, m_path) &&
+                m_path.status == NavMeshPathStatus.PathComplete)
             {
                 m_cornerCount = m_path.GetCornersNonAlloc(m_corners); // Get corners without allocating memory
-
+                float _pathLength = 0f;
                 for (int i = 1; i < m_cornerCount; i++)
                 {
-                    m_distance += Vector3.Distance(m_corners[i - 1], m_corners[i]);
+                    _pathLength += Vector3.Distance(m_corners[i - 1], m_corners[i]);
                 }
+                m_distance = Mathf.Max(_pathLength, _straight);
             }
-            else m_distance = Vector3.Distance(_noise_Position, _reciver_Position);
 
-
-            return _noise_dB - 20f * (float)Math.Log10(m_distance);
+            return _noise_dB - 20f * (float)Math.Log10(Mathf.Max(m_distance, 0.1f));
         }
     }
 }
