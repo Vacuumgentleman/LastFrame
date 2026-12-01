@@ -120,6 +120,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
 
             OnGameOverFinished?.Invoke(); // Listeners
             Time.timeScale = 1f; // Unfreeze before loading
+            SetFlow.ResetRun(); // Game over ends the run: new random order and no carried ink or tapes
             LoadStart(); // 4. Start of the game
         }
 
