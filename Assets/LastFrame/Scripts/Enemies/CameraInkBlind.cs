@@ -23,6 +23,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         [SerializeField] float m_stainFadeTime = 0.5f; // The stain fades out in the last part of the blindness
 
         Behaviour m_sentry; // Senses camera script (sweep + detection)
+        readonly List<Renderer> m_floorBeam = new List<Renderer>(); // Senses FOV meshes (found once)
         readonly List<Renderer> m_beam = new List<Renderer>(); // Beam renderers to hide (floor beam and cone lines)
         readonly List<bool> m_beamWasOn = new List<bool>(); // Their state before the blindness
         Behaviour m_coneDisplay; // VisionConeDisplay (redraws the cone every frame)
@@ -41,10 +42,9 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         {
             foreach (var b in GetComponents<MonoBehaviour>()) if (b is ISentry && !(b is EnemyAI)) { m_sentry = b; break; } // Camera sentry
             m_coneDisplay = GetComponent<VisionConeDisplay>(); // Optional cone line
-            foreach (var lr in GetComponentsInChildren<LineRenderer>(true)) m_beam.Add(lr); // Cone lines
             Transform root = transform; // Climb to this camera's own prefab root (not a scene folder, not a parent holding other cameras)
             while (root.parent && !root.parent.name.StartsWith("---") && root.parent.GetComponentsInChildren<CameraInkBlind>(true).Length <= 1) root = root.parent; // Stop before shared parents
-            foreach (var fov in root.GetComponentsInChildren<FOV>(true)) { var r = fov.GetComponent<Renderer>(); if (r) m_beam.Add(r); } // Floor beam (Senses FOV mesh)
+            foreach (var fov in root.GetComponentsInChildren<FOV>(true)) { var r = fov.GetComponent<Renderer>(); if (r) m_floorBeam.Add(r); } // Floor beam (Senses FOV mesh)
             BuildHitBox(); // Target for the drop
             if (m_inkStain) { m_stainColor = m_inkStain.color; m_inkStain.enabled = false; } // Hidden until hit
         }
@@ -64,10 +64,19 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             IsBlind = true; // Start
             if (m_sentry) m_sentry.enabled = false; // No sweep, no detection (CameraAlarm reads the sentry state)
             if (m_coneDisplay) m_coneDisplay.enabled = false; // Stop redrawing the cone
+            CollectBeam(); // Cone lines are created in VisionConeDisplay.Start, after this Awake: look for them now
             m_beamWasOn.Clear(); // Remember and hide the beam
             foreach (var r in m_beam) { m_beamWasOn.Add(r && r.enabled); if (r) r.enabled = false; } // Hide
             if (m_inkStain) { m_inkStain.enabled = true; m_inkStain.color = m_stainColor; } // Stain on the lens
             OnBlinded?.Invoke(); // Listeners
+        }
+
+        // Floor beam plus every line renderer under the camera (green/red cone lines).
+        void CollectBeam()
+        {
+            m_beam.Clear(); // Fresh list
+            m_beam.AddRange(m_floorBeam); // Senses FOV meshes
+            foreach (var lr in GetComponentsInChildren<LineRenderer>(true)) m_beam.Add(lr); // Cone lines (created at runtime)
         }
 
         // Counts the blindness down and fades the stain at the end.
