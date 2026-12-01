@@ -32,6 +32,8 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         [SerializeField] string m_frameTitle = "BORRADA"; // Title over the frame
         [SerializeField, TextArea] string m_framePlaceholder = "[ Cuadro provisional ]\nLas caricaturas de IA borran a Ollie con sus borradores."; // Shown while there is no art
         [SerializeField] float m_frameDuration = 3f; // Seconds on screen (skippable)
+        [SerializeField] string m_timeUpTitle = "SE ACABÓ EL TIEMPO"; // Title when the set timer reaches zero
+        [SerializeField, TextArea] string m_timeUpPlaceholder = "[ Cuadro provisional ]\nLa puerta quedó sellada y todo cae en el olvido."; // GDD: the door is sealed
 
         [Header("3. Score (provisional until #19)")]
         [SerializeField] string m_scoreTitle = "PUNTAJE"; // Title of the score screen
@@ -59,6 +61,8 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         TextMeshProUGUI m_title, m_body, m_footer; // Texts
 
         public int TimesDetected => m_timesDetected; // For other systems (results #19)
+        /// <summary>True when the game over came from the set timer instead of the hearts.</summary>
+        public bool ByTime { get; private set; } // Cause (analytics, results)
         public event Action OnGameOverStarted; // Ollie was erased (music, sound)
         public event Action OnGameOverFinished; // Right before leaving the scene
 
@@ -91,6 +95,15 @@ namespace LastFrame.Core // Shared scripts of Last Frame
                 if (now == EnemyState.Chase && m_lastStates[e] != EnemyState.Chase) m_timesDetected++; // New detection
                 m_lastStates[e] = now; // Remember
             }
+        }
+
+        /// <summary>The set timer reached zero: Ollie stops and the lose sequence plays with the time-up title.</summary>
+        public void TimeUp()
+        {
+            if (m_running) return; // Already playing
+            ByTime = true; // Cause
+            if (m_player) foreach (var b in m_player.GetComponents<Behaviour>()) if (b is PlayerMovement || b is PlayerInputReader) b.enabled = false; // Ollie stops
+            HandleDied(); // Same sequence
         }
 
         // 0 hearts: plays the lose sequence once.
@@ -161,10 +174,10 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         // Shows the frame art, or the placeholder text while there is no art.
         void ShowFrame()
         {
-            m_title.text = m_frameTitle; // "BORRADA"
-            m_frameImage.sprite = m_erasedFrame; // Art (may be null)
-            m_frameImage.enabled = m_erasedFrame; // Only with art
-            m_body.text = m_erasedFrame ? "" : m_framePlaceholder; // Placeholder text
+            m_title.text = ByTime ? m_timeUpTitle : m_frameTitle; // "SE ACABÓ EL TIEMPO" or "BORRADA"
+            m_frameImage.sprite = ByTime ? null : m_erasedFrame; // The erase art only fits the hearts game over
+            m_frameImage.enabled = !ByTime && m_erasedFrame; // Only with art
+            m_body.text = ByTime ? m_timeUpPlaceholder : (m_erasedFrame ? "" : m_framePlaceholder); // Placeholder text
             m_footer.text = m_continueHint; // Skip hint
         }
 
