@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a0c19aa70ed4cf7a28b612607aa7912, type: 3}
+  m_Name: SO_SetTimerSettings
+  m_EditorClassIdentifier: 
+  Limits:
+  - Scene: 10_Set1_Tutorial
+    Seconds: 0
+  - Scene: 11_Set2_Props
+    Seconds: 180
+  - Scene: 12_Set3_Iluminado
+    Seconds: 180
+  - Scene: 13_Set4_Camaras
+    Seconds: 180
+  - Scene: 14_Set5_Reemplazo
+    Seconds: 0
+  WarningSeconds: 60
+  BlinkRate: 2
