@@ -166,7 +166,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         void CallReinforcements(int count)
         {
             if (count <= 0) return; // Nothing to call
-            var player = GameObject.FindWithTag("Player"); // Ollie
+            var player = FindFirstObjectByType<LastFrame.Player.PlayerMovement>(); // Ollie (she is untagged)
             Vector3 target = player ? player.transform.position : transform.position; // Where they go
             var guards = new System.Collections.Generic.List<EnemyAI>(FindObjectsByType<EnemyAI>(FindObjectsSortMode.None)); // Every enemy
             guards.RemoveAll(g => g == this || g.State == EnemyState.Dead); // Only living guards
