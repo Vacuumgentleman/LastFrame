@@ -1,3 +1,4 @@
+using LastFrame.Core; // IInkTarget (cameras the pen can aim at)
 using LastFrame.Player; // PlayerInputReader, InkAmmo
 using UnityEngine; // Camera, Plane, Ray
 
@@ -58,6 +59,7 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
             if (!m_camera) return fallback; // No camera
 
             Ray ray = m_camera.ScreenPointToRay(m_input.PointerPosition); // Ray from the mouse
+            if (TryAimAtInkTarget(ray, owner.position, out Vector3 aimed)) return aimed; // Mouse on a camera (IInkTarget): aim at it, not at the floor
             Plane floor = new Plane(Vector3.up, new Vector3(0f, floorY, 0f)); // Flat floor at Ollie's feet
             if (!floor.Raycast(ray, out float distance)) return fallback; // Mouse above the horizon
 
@@ -70,6 +72,24 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
         }
 
         // Calculates the start velocity so the drop lands on the target (simple ballistic arc).
+        // True if the mouse ray passes over an IInkTarget (e.g. a security camera) within range; gives its aim point.
+        bool TryAimAtInkTarget(Ray ray, Vector3 ollie, out Vector3 aim)
+        {
+            aim = Vector3.zero; // Nothing yet
+            RaycastHit[] hits = Physics.RaycastAll(ray, 200f, ~0, QueryTriggerInteraction.Collide); // Every layer, Ignore Raycast hit boxes included
+            System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance)); // Closest first
+            foreach (var hit in hits) // From the camera outwards
+            {
+                var target = hit.collider.GetComponentInParent<IInkTarget>(); // Aimable thing?
+                if (target == null) continue; // Wall, floor, Ollie...
+                Vector3 flat = target.InkAimPoint - ollie; flat.y = 0f; // Distance on the floor
+                if (flat.magnitude > m_maxRange) return false; // Too far for the pen
+                aim = target.InkAimPoint; // Fly to it
+                return true; // Found
+            }
+            return false; // Aim at the floor as usual
+        }
+
         Vector3 GetArcVelocity(Vector3 start, Vector3 target)
         {
             Vector3 delta = target - start; // Full offset
