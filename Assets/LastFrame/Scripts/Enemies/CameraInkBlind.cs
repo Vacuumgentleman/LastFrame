@@ -31,6 +31,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         Color m_stainColor; // Stain color at full strength
 
         public bool IsBlind { get; private set; } // True while blinded
+        public bool IsShutDown { get; private set; } // True once turned off for good
         public float BlindTimeLeft { get; private set; } // Seconds left
         public Vector3 InkAimPoint => m_hitBox ? m_hitBox.bounds.center : transform.position; // IInkTarget: the pen aims here
 
@@ -71,6 +72,15 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             OnBlinded?.Invoke(); // Listeners
         }
 
+        /// <summary>Turns the camera off for good (boss defeated): no sweep, no beam, no alarm, no stain.</summary>
+        public void ShutDown()
+        {
+            if (IsShutDown) return; // Already off
+            if (!IsBlind) Blind(1f); // Hide beam and stop the sentry (same path as the ink)
+            IsShutDown = true; // Never recover
+            if (m_inkStain) m_inkStain.enabled = false; // Clean lens: it is off, not inked
+        }
+
         // Floor beam plus every line renderer under the camera (green/red cone lines).
         void CollectBeam()
         {
@@ -82,7 +92,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         // Counts the blindness down and fades the stain at the end.
         void Update()
         {
-            if (!IsBlind) return; // Watching normally
+            if (!IsBlind || IsShutDown) return; // Watching normally, or off for good
             BlindTimeLeft -= Time.deltaTime; // Tick
             if (m_inkStain && BlindTimeLeft < m_stainFadeTime) { Color c = m_stainColor; c.a *= Mathf.Clamp01(BlindTimeLeft / m_stainFadeTime); m_inkStain.color = c; } // Fade out
             if (BlindTimeLeft <= 0f) Recover(); // Back on

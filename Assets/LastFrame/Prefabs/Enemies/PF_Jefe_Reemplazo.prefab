@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 5180044515228921638}
   - component: {fileID: 4081411706505116695}
   - component: {fileID: 8817648883935609731}
+  - component: {fileID: 6604362924822933022}
   m_Layer: 0
   m_Name: PF_Jefe_Reemplazo
   m_TagString: Untagged
@@ -302,6 +303,20 @@ MonoBehaviour:
   m_chaseColor: {r: 1, g: 0.2, b: 0.2, a: 1}
   m_lineWidth: 0.05
   m_markerRadius: 0.4
+--- !u!114 &6604362924822933022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 969521398899170277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a90f5aa22774da4c96da7baa84f20f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastFrame.Enemies.BossDefeatShutdown
+  m_dismissGuards: 1
+  m_shutDownCameras: 1
 --- !u!1 &1930860124211785122
 GameObject:
   m_ObjectHideFlags: 0

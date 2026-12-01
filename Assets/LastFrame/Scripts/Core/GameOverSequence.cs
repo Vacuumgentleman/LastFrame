@@ -38,7 +38,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         [SerializeField] float m_scoreDuration = 6f; // Seconds on screen (skippable)
 
         [Header("4. Back to the start")]
-        [Tooltip("Scene of the start of the game (e.g. 01_MainMenu). It must be in Build Settings. Empty or not loadable = reload this scene (prototype).")]
+        [Tooltip("Scene of the start of the game (e.g. 01_MainMenu). It must be in Build Settings. Empty = 01_MainMenu (GDD). Not loadable = reload this scene (prototype).")]
         [SerializeField] string m_startScene = ""; // Start of the game
         [SerializeField] string m_continueHint = "Pulsa cualquier tecla para continuar"; // Footer text
         [SerializeField] float m_minTimeBeforeSkip = 0.5f; // Avoids skipping by accident with the key that was held
@@ -182,8 +182,9 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         // Loads the start of the game, or reloads this scene while the menu is not in Build Settings.
         void LoadStart()
         {
-            if (!string.IsNullOrEmpty(m_startScene) && Application.CanStreamedLevelBeLoaded(m_startScene)) { SceneManager.LoadScene(m_startScene); return; } // Real start
-            if (!string.IsNullOrEmpty(m_startScene)) Debug.LogWarning($"[GameOverSequence] Scene '{m_startScene}' is not in Build Settings. Reloading this scene.", this); // Explain fallback
+            string start = string.IsNullOrEmpty(m_startScene) ? SetFlow.MainMenu : m_startScene; // GDD: game over goes back to the main menu
+            if (Application.CanStreamedLevelBeLoaded(start)) { SceneManager.LoadScene(start); return; } // Real start
+            Debug.LogWarning($"[GameOverSequence] Scene '{start}' is not in Build Settings. Reloading this scene.", this); // Explain fallback
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex >= 0 ? SceneManager.GetActiveScene().name : SceneManager.GetActiveScene().path); // Prototype restart
         }
 
