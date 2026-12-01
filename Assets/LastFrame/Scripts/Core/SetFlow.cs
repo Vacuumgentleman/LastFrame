@@ -26,6 +26,8 @@ namespace LastFrame.Core // Shared scripts of Last Frame
 
         /// <summary>Tapes picked up in this run (HUD x/5).</summary>
         public static int TapesCollected { get; private set; } // Run total
+        /// <summary>Tapes of the run that just ended (the ending screen reads it after the run is reset).</summary>
+        public static int LastRunTapes { get; private set; } // Kept after ResetRun
         /// <summary>Order of this run, or empty if it has not been decided yet.</summary>
         public static IReadOnlyList<string> Order => s_order ?? (IReadOnlyList<string>)new string[0]; // Debug / results
 
@@ -66,10 +68,16 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         public static void LoadNextSet()
         {
             string current = SceneManager.GetActiveScene().name; // This set
-            string next = NextSceneFrom(current); // Where to go
+            LoadScene(NextSceneFrom(current)); // Where to go
+        }
+
+        /// <summary>Saves what Ollie keeps and loads the given scene (a door with a fixed destination, tests).</summary>
+        public static void LoadScene(string next)
+        {
+            string current = SceneManager.GetActiveScene().name; // This scene
             var ink = Object.FindFirstObjectByType<InkAmmo>(); // Ollie's ink
             s_carriedInk = ink ? ink.Current : -1; // Keep it for the next set
-            if (!IsSet(next)) ResetRun(); // Leaving the run (ending / menu): start clean next time
+            if (!IsSet(next)) { LastRunTapes = TapesCollected; ResetRun(); } // Leaving the run (ending / menu): keep the tape count for the ending, start clean next time
             Debug.Log($"[SetFlow] {current} -> {next} (tapes {TapesCollected}, ink {s_carriedInk})"); // Debug
             SceneManager.LoadScene(next); // Go
         }

@@ -393,6 +393,9 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             Erase(); // Gone
         }
 
+        /// <summary>Dissolves the enemy without a hit (e.g. the boss was defeated and the set calms down).</summary>
+        public void Dismiss() => Erase(); // Same wet paper effect
+
         // Stops the brain and dissolves the enemy (derived enemies call it when their health runs out).
         protected void Erase()
         {

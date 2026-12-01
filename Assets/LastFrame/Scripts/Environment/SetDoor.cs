@@ -22,6 +22,8 @@ namespace LastFrame.Level // Level pieces of Last Frame
         [SerializeField] string m_openPrompt = "E · Salir"; // With the tape
         [SerializeField] string m_lockedPrompt = "Necesitas la cinta"; // Without the tape
         [SerializeField] float m_exitDelay = 0.6f; // Seconds between pressing E and loading the next set
+        [Tooltip("Empty = next set of the run (SetFlow). A scene name = always go there (e.g. 21_Ending from a test copy of set 5).")]
+        [SerializeField] string m_nextSceneOverride = ""; // Fixed destination
 
         [Header("Look (placeholder)")]
         [Tooltip("Door drawing. Empty = child Visual/Sprite.")]
@@ -99,7 +101,8 @@ namespace LastFrame.Level // Level pieces of Last Frame
             if (m_prompt) m_prompt.gameObject.SetActive(false); // No prompt while leaving
             OnExit?.Invoke(); // Listeners
             yield return new WaitForSeconds(m_exitDelay); // Small beat before the load
-            SetFlow.LoadNextSet(); // Next set (random order after set 1)
+            if (string.IsNullOrEmpty(m_nextSceneOverride)) SetFlow.LoadNextSet(); // Next set (random order after set 1)
+            else SetFlow.LoadScene(m_nextSceneOverride); // Fixed destination
         }
 
         // Shows or hides the outline and the prompt.
