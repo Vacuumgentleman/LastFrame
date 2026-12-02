@@ -32,13 +32,15 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         [SerializeField] string m_frameTitle = "BORRADA"; // Title over the frame
         [SerializeField, TextArea] string m_framePlaceholder = "[ Cuadro provisional ]\nLas caricaturas de IA borran a Ollie con sus borradores."; // Shown while there is no art
         [SerializeField] float m_frameDuration = 3f; // Seconds on screen (skippable)
+        [SerializeField] string m_timeUpTitle = "SE ACABÓ EL TIEMPO"; // Title when the set timer reaches zero
+        [SerializeField, TextArea] string m_timeUpPlaceholder = "[ Cuadro provisional ]\nLa puerta quedó sellada y todo cae en el olvido."; // GDD: the door is sealed
 
         [Header("3. Score (provisional until #19)")]
         [SerializeField] string m_scoreTitle = "PUNTAJE"; // Title of the score screen
         [SerializeField] float m_scoreDuration = 6f; // Seconds on screen (skippable)
 
         [Header("4. Back to the start")]
-        [Tooltip("Scene of the start of the game (e.g. 01_MainMenu). It must be in Build Settings. Empty or not loadable = reload this scene (prototype).")]
+        [Tooltip("Scene of the start of the game (e.g. 01_MainMenu). It must be in Build Settings. Empty = 01_MainMenu (GDD). Not loadable = reload this scene (prototype).")]
         [SerializeField] string m_startScene = ""; // Start of the game
         [SerializeField] string m_continueHint = "Pulsa cualquier tecla para continuar"; // Footer text
         [SerializeField] float m_minTimeBeforeSkip = 0.5f; // Avoids skipping by accident with the key that was held
@@ -59,6 +61,8 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         TextMeshProUGUI m_title, m_body, m_footer; // Texts
 
         public int TimesDetected => m_timesDetected; // For other systems (results #19)
+        /// <summary>True when the game over came from the set timer instead of the hearts.</summary>
+        public bool ByTime { get; private set; } // Cause (analytics, results)
         public event Action OnGameOverStarted; // Ollie was erased (music, sound)
         public event Action OnGameOverFinished; // Right before leaving the scene
 
@@ -93,6 +97,15 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             }
         }
 
+        /// <summary>The set timer reached zero: Ollie stops and the lose sequence plays with the time-up title.</summary>
+        public void TimeUp()
+        {
+            if (m_running) return; // Already playing
+            ByTime = true; // Cause
+            if (m_player) foreach (var b in m_player.GetComponents<Behaviour>()) if (b is PlayerMovement || b is PlayerInputReader) b.enabled = false; // Ollie stops
+            HandleDied(); // Same sequence
+        }
+
         // 0 hearts: plays the lose sequence once.
         void HandleDied()
         {
@@ -120,6 +133,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
 
             OnGameOverFinished?.Invoke(); // Listeners
             Time.timeScale = 1f; // Unfreeze before loading
+            SetFlow.ResetRun(); // Game over ends the run: new random order and no carried ink or tapes
             LoadStart(); // 4. Start of the game
         }
 
@@ -160,10 +174,10 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         // Shows the frame art, or the placeholder text while there is no art.
         void ShowFrame()
         {
-            m_title.text = m_frameTitle; // "BORRADA"
-            m_frameImage.sprite = m_erasedFrame; // Art (may be null)
-            m_frameImage.enabled = m_erasedFrame; // Only with art
-            m_body.text = m_erasedFrame ? "" : m_framePlaceholder; // Placeholder text
+            m_title.text = ByTime ? m_timeUpTitle : m_frameTitle; // "SE ACABÓ EL TIEMPO" or "BORRADA"
+            m_frameImage.sprite = ByTime ? null : m_erasedFrame; // The erase art only fits the hearts game over
+            m_frameImage.enabled = !ByTime && m_erasedFrame; // Only with art
+            m_body.text = ByTime ? m_timeUpPlaceholder : (m_erasedFrame ? "" : m_framePlaceholder); // Placeholder text
             m_footer.text = m_continueHint; // Skip hint
         }
 
@@ -181,8 +195,9 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         // Loads the start of the game, or reloads this scene while the menu is not in Build Settings.
         void LoadStart()
         {
-            if (!string.IsNullOrEmpty(m_startScene) && Application.CanStreamedLevelBeLoaded(m_startScene)) { SceneManager.LoadScene(m_startScene); return; } // Real start
-            if (!string.IsNullOrEmpty(m_startScene)) Debug.LogWarning($"[GameOverSequence] Scene '{m_startScene}' is not in Build Settings. Reloading this scene.", this); // Explain fallback
+            string start = string.IsNullOrEmpty(m_startScene) ? SetFlow.MainMenu : m_startScene; // GDD: game over goes back to the main menu
+            if (Application.CanStreamedLevelBeLoaded(start)) { SceneManager.LoadScene(start); return; } // Real start
+            Debug.LogWarning($"[GameOverSequence] Scene '{start}' is not in Build Settings. Reloading this scene.", this); // Explain fallback
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex >= 0 ? SceneManager.GetActiveScene().name : SceneManager.GetActiveScene().path); // Prototype restart
         }
 

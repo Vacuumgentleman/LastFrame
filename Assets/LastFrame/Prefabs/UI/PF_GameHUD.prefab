@@ -1051,7 +1051,7 @@ MonoBehaviour:
   m_levelLabel: {fileID: 8592815527686937030}
   m_currentLevel: 1
   m_totalLevels: 5
-  m_totalFilms: 1
+  m_totalFilms: 5
   m_meleeCooldownOverlay: {fileID: 8519686164989092706}
   m_meleeIcon: {fileID: 2455950662853504325}
   m_meleeCooldown: 1.5

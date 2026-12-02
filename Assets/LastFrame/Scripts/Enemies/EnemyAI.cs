@@ -106,7 +106,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public event Action<GameObject> OnAttack; // Raised when the eraser hits
 
         // Caches components and the faction filter.
-        void Awake()
+        protected virtual void Awake()
         {
             m_agent = GetComponent<NavMeshAgent>(); // Required component
             m_postPosition = transform.position; // Guard post (used when there is no route)
@@ -160,7 +160,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         }
 
         // Reads the senses and runs the current state.
-        void Update()
+        protected virtual void Update()
         {
             if (State == EnemyState.Dead) return; // Dead enemies do nothing
 
@@ -385,13 +385,28 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         }
 
         // Receives a hit from Ollie: one ink drop or one corrector hit erases the enemy (team decision 26/11).
-        public void TakeDamage(DamageInfo info)
+        // Virtual so the boss (BossReplacement) can take several hits instead (Liskov: it still works as any enemy).
+        public virtual void TakeDamage(DamageInfo info)
         {
             if (State == EnemyState.Dead) return; // Already erased
             Debug.Log($"[EnemyAI] {name} erased by {info.Type}. Silent={info.Silent}", this); // Console feedback
+            Erase(); // Gone
+        }
+
+        /// <summary>Dissolves the enemy without a hit (e.g. the boss was defeated and the set calms down).</summary>
+        public void Dismiss() => Erase(); // Same wet paper effect
+
+        // Stops the brain and dissolves the enemy (derived enemies call it when their health runs out).
+        protected void Erase()
+        {
+            if (State == EnemyState.Dead) return; // Only once
             SetState(EnemyState.Dead); // Stop the brain
             StartCoroutine(Dissolve()); // Wet paper effect
         }
+
+        protected NavMeshAgent Agent => m_agent; // For derived enemies (stop it while stunned)
+        protected float ChaseSpeed { get => m_chaseSpeed; set => m_chaseSpeed = value; } // Boss phases make it faster
+        protected float AttackCooldown { get => m_attackCooldown; set => m_attackCooldown = value; } // Boss phases hit more often
 
         // Flattens the enemy like wet paper and removes it.
         IEnumerator Dissolve()
