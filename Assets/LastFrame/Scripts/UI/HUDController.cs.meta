@@ -1,2 +1,21 @@
 fileFormatVersion: 2
 guid: 096f7627baaeed1469e6557b54c00e91
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_healthIcon: {instanceID: 0}
+  - m_healthLabel: {instanceID: 0}
+  - m_levelLabel: {instanceID: 0}
+  - m_meleeCooldownOverlay: {instanceID: 0}
+  - m_meleeIcon: {instanceID: 0}
+  - m_weaponSwitcher: {instanceID: 0}
+  - m_correctorSprite: {fileID: 21300000, guid: f83f06f92258d934dac4e0ac853b6eb7, type: 3}
+  - m_plumaSprite: {fileID: 21300000, guid: bf53809b108a1b049916a35a7756b5ce, type: 3}
+  - m_ammoIcon: {instanceID: 0}
+  - m_ammoLabel: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

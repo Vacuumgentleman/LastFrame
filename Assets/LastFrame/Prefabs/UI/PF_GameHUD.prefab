@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5923478267571128848}
   - component: {fileID: 3871271029829770488}
   - component: {fileID: 6009622754033609275}
+  - component: {fileID: 834898128366680174}
   m_Layer: 0
   m_Name: HealthIcon
   m_TagString: Untagged
@@ -76,6 +77,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &834898128366680174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31546588689296337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f159ef2cfa4406b4b9aaf97843966e86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastFrame.UI.HUDPulse
+  m_pulseScale: 1.2
+  m_duration: 0.3
 --- !u!1 &694893694741785522
 GameObject:
   m_ObjectHideFlags: 0
@@ -224,6 +239,7 @@ GameObject:
   - component: {fileID: 3109092381764678865}
   - component: {fileID: 1681832555213859154}
   - component: {fileID: 6858675121196359143}
+  - component: {fileID: 3280446485523477987}
   m_Layer: 0
   m_Name: AmmoIcon
   m_TagString: Untagged
@@ -288,6 +304,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3280446485523477987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629644129381877474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f159ef2cfa4406b4b9aaf97843966e86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastFrame.UI.HUDPulse
+  m_pulseScale: 1.2
+  m_duration: 0.3
 --- !u!1 &1760559740959083607
 GameObject:
   m_ObjectHideFlags: 0
@@ -376,6 +406,7 @@ GameObject:
   - component: {fileID: 2921400370633116781}
   - component: {fileID: 7714245817246737419}
   - component: {fileID: 1174564725188307300}
+  - component: {fileID: 8944376551001928001}
   m_Layer: 0
   m_Name: LevelIcon
   m_TagString: Untagged
@@ -440,6 +471,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8944376551001928001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962258309097683506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f159ef2cfa4406b4b9aaf97843966e86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastFrame.UI.HUDPulse
+  m_pulseScale: 1.2
+  m_duration: 0.3
 --- !u!1 &4103781683616505563
 GameObject:
   m_ObjectHideFlags: 0
@@ -1010,6 +1055,7 @@ MonoBehaviour:
   m_meleeCooldownOverlay: {fileID: 8519686164989092706}
   m_meleeIcon: {fileID: 2455950662853504325}
   m_meleeCooldown: 1.5
+  m_weaponSwitcher: {fileID: 0}
   m_correctorSprite: {fileID: 21300000, guid: f83f06f92258d934dac4e0ac853b6eb7, type: 3}
   m_plumaSprite: {fileID: 21300000, guid: bf53809b108a1b049916a35a7756b5ce, type: 3}
   m_currentWeapon: 0
@@ -1032,6 +1078,7 @@ MonoBehaviour:
   - {r: 0.34901962, g: 0.2509804, b: 0.36078432, a: 1}
   m_meleeReadyColor: {r: 0.8352941, g: 0.6392157, b: 0.30980393, a: 1}
   m_meleeCoolingColor: {r: 0.4, g: 0.4509804, b: 0.41568628, a: 1}
+  m_filmPulse: {fileID: 8944376551001928001}
 --- !u!1 &7110521090360142497
 GameObject:
   m_ObjectHideFlags: 0

@@ -7697,6 +7697,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9171065298130921230, guid: f8a22ee798af4bc4f90953f360b92319, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10168,6 +10172,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Capibara IA \xB7 Utilero del lateral"
       objectReference: {fileID: 0}
+    - target: {fileID: 9159752422523733003, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11379,6 +11387,66 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 349777246}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &352505434
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6709814885068506263, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      propertyPath: m_Name
+      value: PF_Pickup_Heart
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716134621841683416, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716134621841683416, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716134621841683416, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 12.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716134621841683416, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716134621841683416, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716134621841683416, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716134621841683416, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716134621841683416, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716134621841683416, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716134621841683416, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7671953636145255901, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: d308ffdeee1ab63419bff935b9d3b2a3, type: 3}
 --- !u!1 &360136698
 GameObject:
   m_ObjectHideFlags: 0
@@ -26053,9 +26121,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 9028125620526877521, guid: 7ab8d46344b4c0b4e8b22c5a372b83b0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 7321999884552222284, guid: 7ab8d46344b4c0b4e8b22c5a372b83b0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -28188,6 +28253,10 @@ PrefabInstance:
     - target: {fileID: 7810859115989230945, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
       propertyPath: m_Name
       value: "Capibara IA \xB7 Guardia con visi\xF3n nocturna"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9159752422523733003, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -44536,6 +44605,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9171065298130921230, guid: f8a22ee798af4bc4f90953f360b92319, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -47613,9 +47686,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3022147467218136312, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 7722914744166764286, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -49471,6 +49541,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Capibara IA \xB7 Guardia en el set"
       objectReference: {fileID: 0}
+    - target: {fileID: 9159752422523733003, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -50234,6 +50308,10 @@ PrefabInstance:
     - target: {fileID: 7584911534171794084, guid: f8a22ee798af4bc4f90953f360b92319, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9171065298130921230, guid: f8a22ee798af4bc4f90953f360b92319, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -54886,9 +54964,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3022147467218136312, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 7722914744166764286, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -54971,3 +55046,4 @@ SceneRoots:
   - {fileID: 1232319925}
   - {fileID: 360136700}
   - {fileID: 1537729094}
+  - {fileID: 352505434}
