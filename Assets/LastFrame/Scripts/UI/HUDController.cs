@@ -1,4 +1,5 @@
 using System;
+using LastFrame.Weapons;
 using TMPro;
 using UnityEngine;
 
@@ -39,6 +40,9 @@ namespace LastFrame.UI
         [SerializeField] UnityEngine.UI.Image m_meleeCooldownOverlay;
         [SerializeField] UnityEngine.UI.Image m_meleeIcon;
         [SerializeField] float m_meleeCooldown = 1.5f;
+
+        [Header("Weapon Source")]
+        [SerializeField] WeaponSwitcher m_weaponSwitcher;
 
         [Header("Weapon Sprites")]
         [SerializeField] Sprite m_correctorSprite;
@@ -82,10 +86,48 @@ namespace LastFrame.UI
 
         float m_meleeTimer;
 
+        HUDPulse m_healthPulse;
+        HUDPulse m_ammoPulse;
+        [SerializeField] private HUDPulse m_filmPulse;
+
         void Awake()
         {
             Health = m_maxHealth;
             Ammo = m_maxAmmo;
+
+            if (m_healthIcon) m_healthPulse = m_healthIcon.GetComponent<HUDPulse>();
+            if (m_ammoIcon) m_ammoPulse = m_ammoIcon.GetComponent<HUDPulse>();
+            
+        }
+
+        void OnEnable()
+        {
+            if (!m_weaponSwitcher)
+                m_weaponSwitcher = FindFirstObjectByType<WeaponSwitcher>();
+
+            if (m_weaponSwitcher)
+            {
+                m_weaponSwitcher.OnWeaponChanged += HandleWeaponChanged;
+                HandleWeaponChanged(m_weaponSwitcher.Current);
+            }
+        }
+
+        void OnDisable()
+        {
+            if (m_weaponSwitcher)
+                m_weaponSwitcher.OnWeaponChanged -= HandleWeaponChanged;
+        }
+
+        void HandleWeaponChanged(Weapon weapon)
+        {
+            if (weapon is InkPen)
+                m_currentWeapon = WeaponType.Pluma;
+            else if (weapon is CorrectorMelee)
+                m_currentWeapon = WeaponType.Corrector;
+            else
+                return;
+
+            RefreshWeapon();
         }
 
         void Start()
@@ -113,8 +155,10 @@ namespace LastFrame.UI
         public void SetHealth(int _value)
         {
             if (IsDead) return;
+            int previous = Health;
             Health = Mathf.Clamp(_value, 0, m_maxHealth);
             RefreshHealth();
+            if (Health != previous && m_healthPulse) m_healthPulse.Play();
             OnHealthChanged?.Invoke(Health);
             if (IsDead) OnDeath?.Invoke();
         }
@@ -147,11 +191,13 @@ namespace LastFrame.UI
 
         public void AddFilm(int _amount = 1)
         {
+            int previous = CollectedFilms;
             CollectedFilms = Mathf.Clamp(
                 CollectedFilms + _amount, 0, m_totalFilms
             );
 
             RefreshFilms();
+            if (CollectedFilms > previous && m_filmPulse) m_filmPulse.Play();
         }
 
         void RefreshFilms()
@@ -167,11 +213,9 @@ namespace LastFrame.UI
 
         public void SwitchWeapon()
         {
-            m_currentWeapon = m_currentWeapon == WeaponType.Corrector
-                ? WeaponType.Pluma
-                : WeaponType.Corrector;
-
-            RefreshWeapon();
+            // Compatibility: refresh from gameplay, never toggle HUD independently.
+            if (m_weaponSwitcher)
+                HandleWeaponChanged(m_weaponSwitcher.Current);
         }
 
         void RefreshWeapon()
@@ -221,8 +265,10 @@ namespace LastFrame.UI
 
         public void SetAmmo(int _value)
         {
+            int previous = Ammo;
             Ammo = Mathf.Clamp(_value, 0, m_maxAmmo);
             RefreshAmmo();
+            if (Ammo != previous && m_ammoPulse) m_ammoPulse.Play();
             OnAmmoChanged?.Invoke(Ammo);
         }
 
