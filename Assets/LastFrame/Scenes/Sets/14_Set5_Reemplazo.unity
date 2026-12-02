@@ -2776,6 +2776,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tintero
       objectReference: {fileID: 0}
+    - target: {fileID: 4505029687472803185, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4289916415
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505029687472803185, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111908188208808475, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5987,6 +5999,10 @@ PrefabInstance:
     - target: {fileID: 7810859115989230945, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
       propertyPath: m_Name
       value: "Capibara IA \xB7 Vig\xEDa del r\xEDo con visor nocturno"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9159752422523733003, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16531,6 +16547,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9171065298130921230, guid: f8a22ee798af4bc4f90953f360b92319, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25243,6 +25263,63 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 9.35, y: 5.75, z: 36.85}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &826974811
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8653719598885068355, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
+      propertyPath: m_Name
+      value: BossCompo
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.35409
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -27.2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 22.97538
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 4843985084834002234, guid: d0dbe7cc0ea778a469fe9ca98adf7ca2, type: 3}
 --- !u!1 &829725690
 GameObject:
   m_ObjectHideFlags: 0
@@ -33220,6 +33297,10 @@ PrefabInstance:
     - target: {fileID: 7810859115989230945, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
       propertyPath: m_Name
       value: "Capibara IA \xB7 Guardia del archivo"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9159752422523733003, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -44952,6 +45033,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Capibara IA \xB7 Archivero con prism\xE1ticos"
       objectReference: {fileID: 0}
+    - target: {fileID: 9159752422523733003, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -51791,6 +51876,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 418003775}
     m_Modifications:
+    - target: {fileID: 3735727820118361878, guid: b74a7592f9231cf42bb25890b84ce339, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 4511407459116271946, guid: b74a7592f9231cf42bb25890b84ce339, type: 3}
       propertyPath: m_Name
       value: Sabueso IA (sigue tu rastro, SmellSense)
@@ -54748,6 +54837,14 @@ PrefabInstance:
       propertyPath: m_memoryName
       value: Astronauta
       objectReference: {fileID: 0}
+    - target: {fileID: 3770269719905742548, guid: 7ab8d46344b4c0b4e8b22c5a372b83b0, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4289916415
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770269719905742548, guid: 7ab8d46344b4c0b4e8b22c5a372b83b0, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 7486992606090938970, guid: 7ab8d46344b4c0b4e8b22c5a372b83b0, type: 3}
       propertyPath: m_Name
       value: Cinta de memoria
@@ -54791,6 +54888,10 @@ PrefabInstance:
     - target: {fileID: 7684001981857740560, guid: 7ab8d46344b4c0b4e8b22c5a372b83b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9119086723218182355, guid: 7ab8d46344b4c0b4e8b22c5a372b83b0, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -70883,3 +70984,4 @@ SceneRoots:
   - {fileID: 742354208}
   - {fileID: 868654097}
   - {fileID: 461668480}
+  - {fileID: 826974811}
