@@ -2517,8 +2517,8 @@ MonoBehaviour:
   m_health: {fileID: 0}
   m_idleColor: {r: 1, g: 1, b: 1, a: 1}
   m_walkColor: {r: 1, g: 1, b: 1, a: 1}
-  m_runColor: {r: 1, g: 0.86, b: 0.74, a: 1}
-  m_crouchColor: {r: 0.8, g: 0.86, b: 1, a: 1}
+  m_runColor: {r: 1, g: 1, b: 1, a: 1}
+  m_crouchColor: {r: 1, g: 1, b: 1, a: 1}
   m_idleText: IDLE
   m_walkText: WALK
   m_runText: RUN
@@ -2528,7 +2528,7 @@ MonoBehaviour:
   m_eyeOpenColor: {r: 0.95, g: 0.35, b: 0.3, a: 1}
   m_eyeHalfColor: {r: 1, g: 0.8, b: 0.3, a: 1}
   m_eyeClosedColor: {r: 0.45, g: 0.9, b: 0.5, a: 1}
-  m_crouchScaleY: 0.6
+  m_crouchScaleY: 1
   m_scaleSpeed: 12
 --- !u!1 &1826028150257532577
 GameObject:
@@ -12354,6 +12354,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2840206682800123401}
   - component: {fileID: 4786932334846321312}
+  - component: {fileID: 10939657614065876}
+  - component: {fileID: 3889936453693438106}
   m_Layer: 0
   m_Name: Sprite
   m_TagString: Untagged
@@ -12370,8 +12372,8 @@ Transform:
   m_GameObject: {fileID: 8459137490691444996}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0, z: 0}
-  m_LocalScale: {x: 0.8055556, y: 1.45, z: 0.12888889}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1175490250910317104}
@@ -12425,7 +12427,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: e1f29846136e4cc4c97e7071b4dd4575, type: 3}
+  m_Sprite: {fileID: 7031780940151110591, guid: 4d5863e43cb24ad4499214f3de4cd9fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -12435,6 +12437,45 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &10939657614065876
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8459137490691444996}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 6fd22e76a6a57204392e22e24a5b2fbc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3889936453693438106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8459137490691444996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58ea7b91b1b02c944890ba3c268ba556, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastFrame.Player.OllieSpriteAnimator
+  m_moveThreshold: 0.25
+  m_backThreshold: 0.45
+  m_walkClipSpeed: 3
+  m_pickupTime: 0.42
+  m_attackTime: 0.45
 --- !u!1 &8620848935316727477
 GameObject:
   m_ObjectHideFlags: 0
