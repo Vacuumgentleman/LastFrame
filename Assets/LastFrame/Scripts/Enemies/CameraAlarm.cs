@@ -38,6 +38,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         bool m_wasDetecting; // Detection last frame
 
         public bool IsRinging => m_wasDetecting; // True while the camera sees Ollie (debug)
+        public static event System.Action<CameraAlarm> OnAnyAlarm; // A camera reported Ollie (sound)
 
         // Remembers where Ollie starts (safe zone).
         void Start()
@@ -72,6 +73,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if ((m_ollie.position - m_ollieStart).sqrMagnitude < m_safeStartRadius * m_safeStartRadius) return; // Still at the level start
             m_nextAlarmTime = Time.time + m_repeatTime; // Cooldown
             SendAlarm(m_ollie.position); // Call the guards
+            OnAnyAlarm?.Invoke(this); // Alarm sound
             StartCoroutine(AlarmWave()); // Show the player she was reported
         }
 
