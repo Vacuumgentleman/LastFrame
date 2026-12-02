@@ -2776,6 +2776,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tintero
       objectReference: {fileID: 0}
+    - target: {fileID: 4505029687472803185, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4289916415
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505029687472803185, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111908188208808475, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5982,6 +5994,10 @@ PrefabInstance:
     - target: {fileID: 7810859115989230945, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
       propertyPath: m_Name
       value: "Capibara IA \xB7 Vig\xEDa del r\xEDo con visor nocturno"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9159752422523733003, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15070,6 +15086,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6916963749729711779, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4289916415
+      objectReference: {fileID: 0}
+    - target: {fileID: 6916963749729711779, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 7180788799324255479, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16597,6 +16625,10 @@ PrefabInstance:
     - target: {fileID: 7584911534171794084, guid: f8a22ee798af4bc4f90953f360b92319, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9171065298130921230, guid: f8a22ee798af4bc4f90953f360b92319, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24514,6 +24546,10 @@ PrefabInstance:
     - target: {fileID: 6574292462265080137, guid: 6ba7404d2f6cbd84990a2936d88f0bb1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8318678316277584673, guid: 6ba7404d2f6cbd84990a2936d88f0bb1, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -32895,6 +32931,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6916963749729711779, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4289916415
+      objectReference: {fileID: 0}
+    - target: {fileID: 6916963749729711779, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 7180788799324255479, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -33470,6 +33518,10 @@ PrefabInstance:
     - target: {fileID: 7810859115989230945, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
       propertyPath: m_Name
       value: "Capibara IA \xB7 Guardia del archivo"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9159752422523733003, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -45205,6 +45257,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Capibara IA \xB7 Archivero con prism\xE1ticos"
       objectReference: {fileID: 0}
+    - target: {fileID: 9159752422523733003, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -46415,6 +46471,18 @@ PrefabInstance:
     - target: {fileID: 3583928488652255157, guid: 0826284455c0d6043acd2cf15e705474, type: 3}
       propertyPath: m_Name
       value: "Puerta de salida (b\xF3veda)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5217573892762294702, guid: 0826284455c0d6043acd2cf15e705474, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4289916415
+      objectReference: {fileID: 0}
+    - target: {fileID: 5217573892762294702, guid: 0826284455c0d6043acd2cf15e705474, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876015804088762592, guid: 0826284455c0d6043acd2cf15e705474, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -52112,6 +52180,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 418003775}
     m_Modifications:
+    - target: {fileID: 3735727820118361878, guid: b74a7592f9231cf42bb25890b84ce339, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 4511407459116271946, guid: b74a7592f9231cf42bb25890b84ce339, type: 3}
       propertyPath: m_Name
       value: Sabueso IA (sigue tu rastro, SmellSense)
@@ -54843,6 +54915,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6916963749729711779, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4289916415
+      objectReference: {fileID: 0}
+    - target: {fileID: 6916963749729711779, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 7180788799324255479, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -57309,6 +57393,18 @@ PrefabInstance:
     - target: {fileID: 6684624847466374372, guid: dafa491223f721947981e248735c4c6a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6916963749729711779, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4289916415
+      objectReference: {fileID: 0}
+    - target: {fileID: 6916963749729711779, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 7180788799324255479, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -65657,7 +65753,7 @@ Transform:
   m_GameObject: {fileID: 1918253099}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -12.3, y: 0.82, z: 63}
+  m_LocalPosition: {x: -13.19, y: 0.82, z: 63}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
