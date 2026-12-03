@@ -27,18 +27,38 @@ namespace LastFrame.UI // UI scripts of Last Frame
         float m_target = 1f; // Real fraction
 
         // Finds the boss and builds the bar.
+
         void Start()
         {
-            if (!m_boss) m_boss = FindFirstObjectByType<BossReplacement>(); // Default boss
-            if (!m_boss) { enabled = false; return; } // No boss in this scene
-            Build(); // Placeholder UI
-            m_boss.OnHealthChanged += HandleHealth; // Damage
-            m_boss.OnPhaseChanged += HandlePhase; // New phase
-            m_boss.OnDefeated += HandleDefeated; // Beaten
-            HandleHealth(m_boss.Health, m_boss.MaxHealth); // Current values
-            HandlePhase(m_boss.PhaseIndex); // Current phase
-            m_shown = m_target; // No animation at start
+            var officialHUD = FindFirstObjectByType<BossHealthHUD>();
+
+            if (officialHUD && officialHUD.isActiveAndEnabled)
+            {
+                enabled = false;
+                return;
+            }
+
+            if (!m_boss)
+                m_boss = FindFirstObjectByType<BossReplacement>();
+
+            if (!m_boss)
+            {
+                enabled = false;
+                return;
+            }
+
+            Build();
+
+            m_boss.OnHealthChanged += HandleHealth;
+            m_boss.OnPhaseChanged += HandlePhase;
+            m_boss.OnDefeated += HandleDefeated;
+
+            HandleHealth(m_boss.Health, m_boss.MaxHealth);
+            HandlePhase(m_boss.PhaseIndex);
+
+            m_shown = m_target;
         }
+
 
         // Stops listening.
         void OnDestroy()
