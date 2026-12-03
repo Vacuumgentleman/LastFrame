@@ -15,13 +15,16 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
         public string DisplayName => m_displayName; // Read-only name
         public bool IsEquipped { get; private set; } // True while this is the active weapon
         public bool IsReady => Time.time >= m_nextAttackTime; // True when the cooldown is over
+        public static event System.Action<Weapon> OnAnyAttack; // Any of Ollie's weapons attacked (sound)
+        public static event System.Action<Weapon> OnAnyAttackFailed; // Tried but could not (empty pen click)
 
         // Tries to attack. Returns true if the attack happened.
         public bool TryAttack()
         {
             if (!IsEquipped || !IsReady) return false; // Not active or still cooling down
-            if (!PerformAttack()) return false; // Weapon could not attack (e.g. no ink)
+            if (!PerformAttack()) { OnAnyAttackFailed?.Invoke(this); return false; } // Weapon could not attack (e.g. no ink)
             m_nextAttackTime = Time.time + m_cooldown; // Start cooldown
+            OnAnyAttack?.Invoke(this); // Sound, animation
             return true; // Attack done
         }
 
