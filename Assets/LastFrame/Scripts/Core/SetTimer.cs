@@ -4,6 +4,7 @@ using TMPro; // TextMeshProUGUI
 using UnityEngine; // MonoBehaviour
 using UnityEngine.SceneManagement; // SceneManager
 using UnityEngine.UI; // Canvas, CanvasScaler, Image
+using LastFrame.UI;
 
 namespace LastFrame.Core // Shared scripts of Last Frame
 {
@@ -63,15 +64,31 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         }
 
         // Starts counting and listens for the exit and the game over.
+
         void Start()
         {
-            SecondsLeft = m_limit; // Full time
-            Build(); // Clock
-            foreach (var door in FindObjectsByType<SetDoor>(FindObjectsSortMode.None)) door.OnExit += Stop; // Left the set in time
-            var gameOver = FindFirstObjectByType<GameOverSequence>(); // Lose screens
-            if (gameOver) gameOver.OnGameOverStarted += Stop; // Erased by hearts: freeze the clock
-            Refresh(); // First value
+            SecondsLeft = m_limit;
+
+            // Use the provisional UI only if the official HUD is missing.
+            if (!FindFirstObjectByType<TimerHUD>())
+            {
+                Build();
+            }
+
+            foreach (var door in FindObjectsByType<SetDoor>(
+                FindObjectsSortMode.None))
+            {
+                door.OnExit += Stop;
+            }
+
+            var gameOver = FindFirstObjectByType<GameOverSequence>();
+
+            if (gameOver)
+                gameOver.OnGameOverStarted += Stop;
+
+            Refresh();
         }
+
 
         // Counts down and blinks in the last minute.
         void Update()
