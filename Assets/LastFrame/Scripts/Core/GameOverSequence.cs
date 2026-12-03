@@ -3,6 +3,7 @@ using System.Collections; // IEnumerator for coroutines
 using System.Collections.Generic; // List of enemies
 using LastFrame.Enemies; // EnemyAI, EnemyState
 using LastFrame.Player; // PlayerHealth
+using LastFrame.UI;
 using TMPro; // TextMeshProUGUI
 using UnityEngine; // MonoBehaviour, Time
 using UnityEngine.InputSystem; // Keyboard, Mouse, Gamepad (skip)
@@ -29,16 +30,19 @@ namespace LastFrame.Core // Shared scripts of Last Frame
 
         [Header("2. Frame (enemies erasing Ollie)")]
         [SerializeField] Sprite m_erasedFrame; // Final art (empty = placeholder text)
+        [SerializeField] Sprite m_timeUpFrame;
         [SerializeField] string m_frameTitle = "BORRADA"; // Title over the frame
         [SerializeField, TextArea] string m_framePlaceholder = "[ Cuadro provisional ]\nLas caricaturas de IA borran a Ollie con sus borradores."; // Shown while there is no art
         [SerializeField] float m_frameDuration = 3f; // Seconds on screen (skippable)
+        [SerializeField] string m_timeUpTitle = "SE ACABÓ EL TIEMPO"; // Title when the set timer reaches zero
+        [SerializeField, TextArea] string m_timeUpPlaceholder = "[ Cuadro provisional ]\nLa puerta quedó sellada y todo cae en el olvido."; // GDD: the door is sealed
 
         [Header("3. Score (provisional until #19)")]
         [SerializeField] string m_scoreTitle = "PUNTAJE"; // Title of the score screen
         [SerializeField] float m_scoreDuration = 6f; // Seconds on screen (skippable)
 
         [Header("4. Back to the start")]
-        [Tooltip("Scene of the start of the game (e.g. 01_MainMenu). It must be in Build Settings. Empty or not loadable = reload this scene (prototype).")]
+        [Tooltip("Scene of the start of the game (e.g. 01_MainMenu). It must be in Build Settings. Empty = 01_MainMenu (GDD). Not loadable = reload this scene (prototype).")]
         [SerializeField] string m_startScene = ""; // Start of the game
         [SerializeField] string m_continueHint = "Pulsa cualquier tecla para continuar"; // Footer text
         [SerializeField] float m_minTimeBeforeSkip = 0.5f; // Avoids skipping by accident with the key that was held
@@ -52,6 +56,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         readonly Dictionary<EnemyAI, EnemyState> m_lastStates = new Dictionary<EnemyAI, EnemyState>(); // Previous state per enemy
         float m_startTime; // Time the level started (for the score)
         int m_timesDetected; // Times an enemy started chasing
+        int m_enemiesErased;
         bool m_running; // True while the sequence plays
 
         Canvas m_canvas; // Runtime canvas
@@ -59,6 +64,8 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         TextMeshProUGUI m_title, m_body, m_footer; // Texts
 
         public int TimesDetected => m_timesDetected; // For other systems (results #19)
+        /// <summary>True when the game over came from the set timer instead of the hearts.</summary>
+        public bool ByTime { get; private set; } // Cause (analytics, results)
         public event Action OnGameOverStarted; // Ollie was erased (music, sound)
         public event Action OnGameOverFinished; // Right before leaving the scene
 
@@ -71,6 +78,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             m_enemies.AddRange(FindObjectsByType<EnemyAI>(FindObjectsSortMode.None)); // Enemies for the score
             foreach (var e in m_enemies) m_lastStates[e] = e.State; // Initial states
             m_startTime = Time.time; // Level start
+            EnemyAI.OnEnemyErased += HandleEnemyErased;
         }
 
         // Stops listening.
@@ -78,6 +86,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         {
             if (m_player) m_player.OnDied -= HandleDied; // Unhook
             if (m_running) Time.timeScale = 1f; // Never leave the game frozen
+            EnemyAI.OnEnemyErased -= HandleEnemyErased;
         }
 
         // Counts every time an enemy starts chasing Ollie.
@@ -93,6 +102,15 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             }
         }
 
+        /// <summary>The set timer reached zero: Ollie stops and the lose sequence plays with the time-up title.</summary>
+        public void TimeUp()
+        {
+            if (m_running) return; // Already playing
+            ByTime = true; // Cause
+            if (m_player) foreach (var b in m_player.GetComponents<Behaviour>()) if (b is PlayerMovement || b is PlayerInputReader) b.enabled = false; // Ollie stops
+            HandleDied(); // Same sequence
+        }
+
         // 0 hearts: plays the lose sequence once.
         void HandleDied()
         {
@@ -106,20 +124,61 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         {
             OnGameOverStarted?.Invoke(); // Listeners
             float survived = Time.time - m_startTime; // Time alive in this level
-            int erased = 0; // Enemies erased by Ollie
-            foreach (var e in m_enemies) if (e && e.State == EnemyState.Dead) erased++; // Count
-            yield return FadeOllie(); // 1. She disappears
-            Time.timeScale = 0f; // Freeze the level behind the screens
-            BuildUI(); // Runtime placeholder UI
+            int erased = m_enemiesErased;
+            if (!ByTime)
+            {
+                yield return FadeOllie();
+            }
 
-            ShowFrame(); // 2. Enemies erasing Ollie
-            yield return WaitOrSkip(m_frameDuration); // Hold
+            Time.timeScale = 0f;
 
-            ShowScore(survived, erased); // 3. Score
-            yield return WaitOrSkip(m_scoreDuration); // Hold
+            var gameOverUI = FindFirstObjectByType<GameOverUI>(
+                FindObjectsInactive.Include
+            );
+
+            if (gameOverUI != null)
+            {
+                gameOverUI.Show(ByTime);
+            }
+            else
+            {
+                BuildUI();
+                ShowFrame();
+            }
+
+            yield return WaitOrSkip(m_frameDuration);
+
+            if (gameOverUI != null)
+            {
+                gameOverUI.Hide();
+            }
+
+            var resultsUI = FindFirstObjectByType<ResultsUI>(FindObjectsInactive.Include);
+
+            if (resultsUI != null)
+            {
+                resultsUI.Show(
+                    survived,
+                    m_timesDetected,
+                    erased
+                );
+            }
+            else
+            {
+                BuildUI();
+                ShowScore(survived, erased);
+            }
+
+            yield return WaitOrSkip(m_scoreDuration);
+
+            if (resultsUI != null)
+            {
+                resultsUI.Hide();
+            }
 
             OnGameOverFinished?.Invoke(); // Listeners
             Time.timeScale = 1f; // Unfreeze before loading
+            SetFlow.ResetRun(); // Game over ends the run: new random order and no carried ink or tapes
             LoadStart(); // 4. Start of the game
         }
 
@@ -160,11 +219,26 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         // Shows the frame art, or the placeholder text while there is no art.
         void ShowFrame()
         {
-            m_title.text = m_frameTitle; // "BORRADA"
-            m_frameImage.sprite = m_erasedFrame; // Art (may be null)
-            m_frameImage.enabled = m_erasedFrame; // Only with art
-            m_body.text = m_erasedFrame ? "" : m_framePlaceholder; // Placeholder text
-            m_footer.text = m_continueHint; // Skip hint
+            Sprite selectedFrame = ByTime
+                ? m_timeUpFrame
+                : m_erasedFrame;
+
+            bool hasArt = selectedFrame != null;
+
+            m_frameImage.sprite = selectedFrame;
+            m_frameImage.enabled = hasArt;
+
+            m_title.text = hasArt
+                ? ""
+                : (ByTime ? m_timeUpTitle : m_frameTitle);
+
+            m_body.text = hasArt
+                ? ""
+                : (ByTime ? m_timeUpPlaceholder : m_framePlaceholder);
+
+            m_footer.text = hasArt
+                ? ""
+                : m_continueHint;
         }
 
         // Shows the provisional score.
@@ -181,8 +255,9 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         // Loads the start of the game, or reloads this scene while the menu is not in Build Settings.
         void LoadStart()
         {
-            if (!string.IsNullOrEmpty(m_startScene) && Application.CanStreamedLevelBeLoaded(m_startScene)) { SceneManager.LoadScene(m_startScene); return; } // Real start
-            if (!string.IsNullOrEmpty(m_startScene)) Debug.LogWarning($"[GameOverSequence] Scene '{m_startScene}' is not in Build Settings. Reloading this scene.", this); // Explain fallback
+            string start = string.IsNullOrEmpty(m_startScene) ? SetFlow.MainMenu : m_startScene; // GDD: game over goes back to the main menu
+            if (Application.CanStreamedLevelBeLoaded(start)) { SceneManager.LoadScene(start); return; } // Real start
+            Debug.LogWarning($"[GameOverSequence] Scene '{start}' is not in Build Settings. Reloading this scene.", this); // Explain fallback
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex >= 0 ? SceneManager.GetActiveScene().name : SceneManager.GetActiveScene().path); // Prototype restart
         }
 
@@ -200,9 +275,9 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             scaler.referenceResolution = new Vector2(1920, 1080); // Reference size
 
             var bg = NewRect("Background", root.transform, Vector2.zero, Vector2.one); // Full screen
-            bg.gameObject.AddComponent<Image>().color = m_background; // Ink black
+            bg.gameObject.AddComponent<Image>().color = new Color(m_background.r, m_background.g, m_background.b, 1f);
 
-            m_frameImage = NewRect("Frame", root.transform, new Vector2(0.15f, 0.2f), new Vector2(0.85f, 0.8f)).gameObject.AddComponent<Image>(); // Center area
+            m_frameImage = NewRect("Frame", root.transform, Vector2.zero, Vector2.one).gameObject.AddComponent<Image>();
             m_frameImage.preserveAspect = true; // Do not stretch the art
             m_frameImage.enabled = false; // Until there is art
 
@@ -232,6 +307,13 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             text.color = m_textColor; // Paper white
             text.raycastTarget = false; // No clicks
             return text; // Ready
+        }
+
+        void HandleEnemyErased()
+        {
+            if (m_running) return;
+
+            m_enemiesErased++;
         }
     }
 }
