@@ -54,12 +54,26 @@ namespace LastFrame.Props // Set props Ollie can push or throw
 
         void OnDestroy() { if (m_noise) m_noise.OnAnyNoiseReleased -= ShowWave; } // Stop listening
 
+        [Tooltip("Seconds after the set starts after which the prop makes noise even if it never came to rest (normally it arms as soon as it settles).")]
+        [SerializeField] float m_maxSettleTime = 6f; // Safety net
+        bool m_armed; // Settled once: hits count from now on
+        bool Armed => m_armed || (m_armed = Time.timeSinceLevelLoad > m_maxSettleTime); // Armed by time if it never sleeps
+
+        // Arms the prop the first time physics puts it to rest (the stack has settled).
+        void FixedUpdate()
+        {
+            if (m_armed) return;
+            var body = GetComponent<Rigidbody>(); // Required component
+            if (body.IsSleeping() || body.linearVelocity.sqrMagnitude < 0.0025f && body.angularVelocity.sqrMagnitude < 0.01f && Time.timeSinceLevelLoad > 0.5f) m_armed = true; // At rest
+        }
+
         void ShowWave(float db, Vector3 position) => FootstepNoiseWaves.Instance?.ShowNoise(db, position); // Draw it
 
         // A hit: louder the faster it was. Ollie's own capsule (pushing) does not count.
         void OnCollisionEnter(Collision collision)
         {
             if (collision.collider is CharacterController) return; // Touching Ollie is not a crash
+            if (!Armed) return; // Still settling at the start of the set (stacks used to clatter for ~5 s and alert guards, 02/12/2026)
             float speed = collision.relativeVelocity.magnitude; // How hard
             if (speed < m_minImpactSpeed || Time.time < m_nextNoise) return; // Too soft, or just made noise
             m_nextNoise = Time.time + m_cooldown; // Bounce spacing

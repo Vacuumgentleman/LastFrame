@@ -1,0 +1,384 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad45d0ae67a34664c8fc7b8108789933, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::LastFrame.Audio.SoundLibrary
+  sounds:
+  - id: ollie.step.floor
+    clips:
+    - {fileID: 8300000, guid: 727b9ce665204904bb131afa2746a8d2, type: 3}
+    - {fileID: 8300000, guid: 2c758e0b8ec4f354f8bb76a70a361361, type: 3}
+    - {fileID: 8300000, guid: 40b1addb715ee614aba3e53a7e1c513f, type: 3}
+    - {fileID: 8300000, guid: e1aa4a2d12e59b1428cc0ec939df688f, type: 3}
+    volume: 0.45
+    pitchJitter: 0.08
+    spatial: 0
+    note: "PROVISIONAL (sintetizado). Pasos de Ollie en suelo normal (4 variantes).
+      Correr suena m\xE1s fuerte, agachada m\xE1s suave."
+  - id: ollie.step.wood
+    clips:
+    - {fileID: 8300000, guid: 69f52cad5e9857140878ee536de39344, type: 3}
+    - {fileID: 8300000, guid: 15471f5f12b1ea54eac2a74b5d3ccc98, type: 3}
+    - {fileID: 8300000, guid: bca8998c11ff11d41bd3cdd1b5860542, type: 3}
+    - {fileID: 8300000, guid: 450111e9536172340a7f07ed21286542, type: 3}
+    volume: 0.5
+    pitchJitter: 0.08
+    spatial: 0
+    note: "PROVISIONAL (sintetizado). Pasos en madera (tag Wood), con crujido en
+      algunas variantes. Agachada sobre madera tambi\xE9n cruje."
+  - id: ollie.step.carpet
+    clips:
+    - {fileID: 8300000, guid: c7e9d04b8f77e4f48b121cea173b2be4, type: 3}
+    - {fileID: 8300000, guid: a4d7302b795ea744c94de115c53d5ef6, type: 3}
+    - {fileID: 8300000, guid: ebc742f7a23c6a24ea35388ace81f943, type: 3}
+    - {fileID: 8300000, guid: b032c427e8abbe14fad3be3edbd83728, type: 3}
+    volume: 0.4
+    pitchJitter: 0.08
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Pasos en alfombra (tag Carpet), apagados.
+  - id: ollie.crouch
+    clips:
+    - {fileID: 8300000, guid: bc4dc1635cffc1240a38d30a77b065a5, type: 3}
+    volume: 0.35
+    pitchJitter: 0.05
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Roce de ropa al agacharse.
+  - id: ollie.standup
+    clips:
+    - {fileID: 8300000, guid: 9571105becd185c408db8c25f39b77ec, type: 3}
+    volume: 0.3
+    pitchJitter: 0.05
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Roce de ropa al levantarse.
+  - id: ollie.hurt
+    clips:
+    - {fileID: 8300000, guid: f4342e433fb5f9a46a1644ced3465abe, type: 3}
+    volume: 0.8
+    pitchJitter: 0.05
+    spatial: 0
+    note: "PROVISIONAL (sintetizado). Ollie pierde un coraz\xF3n."
+  - id: ollie.bleed
+    clips:
+    - {fileID: 8300000, guid: eda9fc9748a51404f805071f0cc7e89e, type: 3}
+    volume: 0.6
+    pitchJitter: 0.05
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Empieza el sangrado de tinta (goteo).
+  - id: ollie.erased
+    clips:
+    - {fileID: 8300000, guid: eb1e5fea2a75292408caac98fc4ad1fa, type: 3}
+    volume: 0.9
+    pitchJitter: 0
+    spatial: 0
+    note: 'PROVISIONAL (sintetizado). Ollie queda sin corazones: la borran.'
+  - id: weapon.pen.shot
+    clips:
+    - {fileID: 8300000, guid: 94d243aabae1d8844bfec41d5aa38900, type: 3}
+    volume: 0.6
+    pitchJitter: 0.08
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Disparo de la pluma (gota de tinta).
+  - id: weapon.pen.empty
+    clips:
+    - {fileID: 8300000, guid: 3d0c5fde321b3a446a592670b6c15247, type: 3}
+    volume: 0.6
+    pitchJitter: 0.05
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Intento de disparar sin tinta.
+  - id: weapon.ink.splat
+    clips:
+    - {fileID: 8300000, guid: 1020867e0b675ed4d8814ee8a3e468da, type: 3}
+    volume: 0.8
+    pitchJitter: 0.1
+    spatial: 0.8
+    note: 'PROVISIONAL (sintetizado). La gota de tinta cae: salpicadura (es la que
+      atrae a los enemigos).'
+  - id: weapon.corrector.swing
+    clips:
+    - {fileID: 8300000, guid: bb1b06f395c16c444b84b612fb3b8576, type: 3}
+    volume: 0.7
+    pitchJitter: 0.08
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Golpe del corrector (barrido).
+  - id: weapon.switch
+    clips:
+    - {fileID: 8300000, guid: 39c1b7f293fa281408467a8b24d33066, type: 3}
+    volume: 0.5
+    pitchJitter: 0.03
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Cambio de arma.
+  - id: pickup.ink
+    clips:
+    - {fileID: 8300000, guid: b4ea3b188f9c76c4c8a2ff6c55def59a, type: 3}
+    volume: 0.7
+    pitchJitter: 0.05
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Recoger un tintero.
+  - id: pickup.heart
+    clips:
+    - {fileID: 8300000, guid: bdfc747de2660f14cb3c0d273cc003d6, type: 3}
+    volume: 0.7
+    pitchJitter: 0.02
+    spatial: 0
+    note: "PROVISIONAL (sintetizado). Recoger un coraz\xF3n."
+  - id: pickup.tape
+    clips:
+    - {fileID: 8300000, guid: b3cf56290d6c99a45b03087bd9dfded8, type: 3}
+    volume: 0.85
+    pitchJitter: 0
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Recoger la cinta de memoria.
+  - id: enemy.step
+    clips:
+    - {fileID: 8300000, guid: 449fe3e1df810504d81d101fca1d7625, type: 3}
+    - {fileID: 8300000, guid: e4c3714d54301154d9f3e63ba09f5fb2, type: 3}
+    - {fileID: 8300000, guid: 905660b12c444e945984d659b989aa09, type: 3}
+    volume: 0.45
+    pitchJitter: 0.1
+    spatial: 1
+    note: PROVISIONAL (sintetizado). Pasos de los guardias cerca de Ollie (hasta
+      12 m).
+  - id: enemy.suspicious
+    clips:
+    - {fileID: 8300000, guid: a88554a4d821892489bfdffa159b5679, type: 3}
+    volume: 0.7
+    pitchJitter: 0.05
+    spatial: 0.7
+    note: PROVISIONAL (sintetizado). Un guardia sospecha ("?").
+  - id: enemy.alert
+    clips:
+    - {fileID: 8300000, guid: b967cadb5a3292d488894bac9bb4dc66, type: 3}
+    volume: 0.75
+    pitchJitter: 0.03
+    spatial: 0.3
+    note: PROVISIONAL (sintetizado). Un guardia la ve y la persigue ("!").
+  - id: enemy.lost
+    clips:
+    - {fileID: 8300000, guid: 4d33bf91343877049ba75d41ecbb9f2d, type: 3}
+    volume: 0.6
+    pitchJitter: 0.05
+    spatial: 0.7
+    note: PROVISIONAL (sintetizado). El guardia le pierde la pista.
+  - id: enemy.attack
+    clips:
+    - {fileID: 8300000, guid: 226c0b6aedca2f94fbbdc765733f8921, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    spatial: 0.6
+    note: PROVISIONAL (sintetizado). Golpe del borrador del guardia.
+  - id: enemy.erased
+    clips:
+    - {fileID: 8300000, guid: 8bb01127994939d43b8342fac867e9cb, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    spatial: 0.6
+    note: PROVISIONAL (sintetizado). Un guardia es borrado por la tinta o el corrector.
+  - id: camera.alarm
+    clips:
+    - {fileID: 8300000, guid: a3c1ecaf654dcf0428129fa7f5a6d1b3, type: 3}
+    volume: 0.65
+    pitchJitter: 0
+    spatial: 0.5
+    note: "PROVISIONAL (sintetizado). Una c\xE1mara avisa a los guardias."
+  - id: camera.blinded
+    clips:
+    - {fileID: 8300000, guid: f60fec3991f37b840963619bbe90cbea, type: 3}
+    volume: 0.7
+    pitchJitter: 0.05
+    spatial: 0.7
+    note: "PROVISIONAL (sintetizado). C\xE1mara cegada con tinta."
+  - id: camera.recovered
+    clips:
+    - {fileID: 8300000, guid: 607419297f3070446a7b6ef2a0adf658, type: 3}
+    volume: 0.5
+    pitchJitter: 0.03
+    spatial: 0.8
+    note: "PROVISIONAL (sintetizado). La c\xE1mara vuelve a funcionar."
+  - id: floor.glass
+    clips:
+    - {fileID: 8300000, guid: 1aa5faf6dbdc1e9458b49882b98102ca, type: 3}
+    - {fileID: 8300000, guid: 00cfa4cce6a6e694fa6106bee88f3f3f, type: 3}
+    - {fileID: 8300000, guid: cbc53d136214afa4f9222b4d7aad705f, type: 3}
+    volume: 0.75
+    pitchJitter: 0.1
+    spatial: 0.6
+    note: PROVISIONAL (sintetizado). Pisar cristales rotos.
+  - id: floor.film
+    clips:
+    - {fileID: 8300000, guid: 1a21414f89162254dad40764e2263f92, type: 3}
+    - {fileID: 8300000, guid: fdc0e0a6f9b7e334698068991a2e9018, type: 3}
+    - {fileID: 8300000, guid: 1a1c163d6d736914b85567a3c0339b3d, type: 3}
+    volume: 0.65
+    pitchJitter: 0.1
+    spatial: 0.6
+    note: "PROVISIONAL (sintetizado). Pisar tiras de pel\xEDcula."
+  - id: floor.bubble
+    clips:
+    - {fileID: 8300000, guid: 12e28ecd391ecb240b9e885738d2075a, type: 3}
+    - {fileID: 8300000, guid: aeec4232b8941bc4ab635d78cd3d061e, type: 3}
+    - {fileID: 8300000, guid: a49709e6d8d169c489e59ab0be00438d, type: 3}
+    volume: 0.75
+    pitchJitter: 0.1
+    spatial: 0.6
+    note: "PROVISIONAL (sintetizado). Pisar pl\xE1stico de burbujas."
+  - id: prop.cans
+    clips:
+    - {fileID: 8300000, guid: bbf7b4de3dee58f4591df912a9732724, type: 3}
+    - {fileID: 8300000, guid: dac1fa54275905d44810eca2b354c8fa, type: 3}
+    - {fileID: 8300000, guid: 55301c25cc9230246a2c144de668e452, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    spatial: 0.7
+    note: PROVISIONAL (sintetizado). Pila de latas de pintura que se cae.
+  - id: prop.bottles
+    clips:
+    - {fileID: 8300000, guid: 6e672a18f43ef17469c601a39ee6ef3f, type: 3}
+    - {fileID: 8300000, guid: c720e882dd6b5d444acb0cd75e779192, type: 3}
+    - {fileID: 8300000, guid: 5082c4e1260d2374086b2cb64e024e85, type: 3}
+    volume: 0.75
+    pitchJitter: 0.08
+    spatial: 0.7
+    note: PROVISIONAL (sintetizado). Pila de botellas que se cae.
+  - id: prop.reels
+    clips:
+    - {fileID: 8300000, guid: faac3c8c841b42a429ab163e86f59346, type: 3}
+    - {fileID: 8300000, guid: 267748f771f8c244d91704cf46cc7a24, type: 3}
+    - {fileID: 8300000, guid: ee47c318dc9d7bc40b0e12b646840550, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    spatial: 0.7
+    note: "PROVISIONAL (sintetizado). Pila de rollos de pel\xEDcula (latas met\xE1licas)."
+  - id: prop.box
+    clips:
+    - {fileID: 8300000, guid: 46f2927af646b90449a70fce6c1aeb99, type: 3}
+    - {fileID: 8300000, guid: 6503cce6c2d99e14098fd71f901623a4, type: 3}
+    volume: 0.8
+    pitchJitter: 0.1
+    spatial: 0.7
+    note: "PROVISIONAL (sintetizado). Caja de cart\xF3n que choca."
+  - id: prop.bin
+    clips:
+    - {fileID: 8300000, guid: e892a636145ea1b4fa3846427e2c04a2, type: 3}
+    - {fileID: 8300000, guid: 806fd743aac1d004ca49e0cc3416f21b, type: 3}
+    volume: 0.8
+    pitchJitter: 0.1
+    spatial: 0.7
+    note: PROVISIONAL (sintetizado). Cubo de basura que choca.
+  - id: door.locked
+    clips:
+    - {fileID: 8300000, guid: 03239a404e4a5f9418a0c31d29e35095, type: 3}
+    volume: 0.7
+    pitchJitter: 0.05
+    spatial: 0.5
+    note: PROVISIONAL (sintetizado). Intentar salir sin la cinta.
+  - id: door.unlock
+    clips:
+    - {fileID: 8300000, guid: aa1c7b8e76d3b0e4ead85eb5ad2f2de0, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+    spatial: 0.3
+    note: PROVISIONAL (sintetizado). La salida se abre al recoger la cinta.
+  - id: door.exit
+    clips:
+    - {fileID: 8300000, guid: 70a59a9f3ac087f468be343d8ab6ed90, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Ollie sale del set.
+  - id: projector.play
+    clips:
+    - {fileID: 8300000, guid: f331bde9698e81c4599b51ad3b2b4bef, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+    spatial: 0.5
+    note: PROVISIONAL (sintetizado). El proyector reproduce un recuerdo (set del
+      jefe).
+  - id: timer.tick
+    clips:
+    - {fileID: 8300000, guid: 6ad29a295f6ac2c44822bb815ae7a813, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+    spatial: 0
+    note: "PROVISIONAL (sintetizado). Tic de los \xFAltimos 10 segundos."
+  - id: timer.warning
+    clips:
+    - {fileID: 8300000, guid: 99d7d4da5180c1c43a4a113269c1cffa, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    spatial: 0
+    note: "PROVISIONAL (sintetizado). Entra el \xFAltimo minuto."
+  - id: timer.up
+    clips:
+    - {fileID: 8300000, guid: ac9ba91edccbcd74aa9ec868963cb2da, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Se acaba el tiempo.
+  - id: boss.phase
+    clips:
+    - {fileID: 8300000, guid: 3f100d3e68e96f444b5fe1712be39084, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    spatial: 0
+    note: PROVISIONAL (sintetizado). El Reemplazo cambia de fase.
+  - id: boss.stunned
+    clips:
+    - {fileID: 8300000, guid: 667327fa5fb636d47900dbe256af42df, type: 3}
+    volume: 0.7
+    pitchJitter: 0.03
+    spatial: 0.4
+    note: PROVISIONAL (sintetizado). El Reemplazo queda aturdido.
+  - id: boss.hit
+    clips:
+    - {fileID: 8300000, guid: e9873d68235dc544c9aad57d1bc886e1, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+    spatial: 0.3
+    note: PROVISIONAL (sintetizado). El Reemplazo recibe un golpe.
+  - id: boss.defeated
+    clips:
+    - {fileID: 8300000, guid: 619a25e23f8a7a448a30db3bb46ef0c2, type: 3}
+    volume: 0.9
+    pitchJitter: 0
+    spatial: 0
+    note: PROVISIONAL (sintetizado). El Reemplazo es derrotado.
+  - id: boss.reinforcements
+    clips:
+    - {fileID: 8300000, guid: 7a0172650f13b084baccec34abe5ebab, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+    spatial: 0
+    note: PROVISIONAL (sintetizado). El Reemplazo llama refuerzos (silbato).
+  - id: ui.click
+    clips:
+    - {fileID: 8300000, guid: 9db73e4e5cb8db0449f056fc36a91d18, type: 3}
+    volume: 0.5
+    pitchJitter: 0.03
+    spatial: 0
+    note: "PROVISIONAL (sintetizado). Clic en botones de los men\xFAs."
+  - id: ui.gameover
+    clips:
+    - {fileID: 8300000, guid: 6e177ef9645cdcb4c9781b7b371e00b7, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    spatial: 0
+    note: PROVISIONAL (sintetizado). Remate musical del game over.
+  musicMenu: {fileID: 8300000, guid: 37c69396350dd454190452970012b298, type: 3}
+  musicStealth: {fileID: 8300000, guid: d577327685453c04fa53ffed5f4ffb2d, type: 3}
+  musicChase: {fileID: 8300000, guid: 8a3c1bc64d059e34d866dd0e64d31ab9, type: 3}
+  musicBoss: {fileID: 8300000, guid: 7b1d964a291b6cf4abe845da3990a28d, type: 3}
+  musicVolume: 0.45
+  ambienceStudio: {fileID: 8300000, guid: 21f37757b8c0e92489bacc943e0f5e8d, type: 3}
+  ambienceVolume: 0.25
+  mixer: {fileID: 24100000, guid: 7af4fbf00c9935542a4f976c200b82d4, type: 2}
+  musicGroup: {fileID: 7537007866303428437, guid: 7af4fbf00c9935542a4f976c200b82d4, type: 2}
+  sfxGroup: {fileID: -1801776060882191186, guid: 7af4fbf00c9935542a4f976c200b82d4, type: 2}

@@ -1,0 +1,3018 @@
+fileFormatVersion: 2
+guid: 4d5863e43cb24ad4499214f3de4cd9fe
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 186
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ollie_Idle_Frente_0
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 4674
+        width: 163
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5133387, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbb1145287e59160800000000000000
+      internalID: 7031780940151110591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Idle_Frente_1
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 4674
+        width: 148
+        height: 277
+      alignment: 9
+      pivot: {x: 0.48512495, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af2d68c6f6d4a320800000000000000
+      internalID: 2568414042920923048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Idle_Frente_2
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 4674
+        width: 143
+        height: 277
+      alignment: 9
+      pivot: {x: 0.49758974, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52a470b9480cd2ee0800000000000000
+      internalID: -1284158642961561051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Idle_Frente_3
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 4674
+        width: 163
+        height: 277
+      alignment: 9
+      pivot: {x: 0.51004195, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 841b259f01a24ea60800000000000000
+      internalID: 7702327515101180232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Idle_Frente_4
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 4674
+        width: 161
+        height: 277
+      alignment: 9
+      pivot: {x: 0.50094473, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52a670af40a493010800000000000000
+      internalID: 1169046963514468901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Idle_Frente_5
+      rect:
+        serializedVersion: 2
+        x: 1638
+        y: 4674
+        width: 163
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5040388, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e26b04ea6d2a17a0800000000000000
+      internalID: -6405757582865374491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Idle_Espalda_0
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 4355
+        width: 163
+        height: 276
+      alignment: 9
+      pivot: {x: 0.51172763, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e7c5d2f0e86b0930800000000000000
+      internalID: 4110494400261769189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Idle_Espalda_1
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 4355
+        width: 147
+        height: 276
+      alignment: 9
+      pivot: {x: 0.5031107, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58469a567da3a5980800000000000000
+      internalID: -8549456245811485563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Idle_Espalda_2
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 4355
+        width: 163
+        height: 276
+      alignment: 9
+      pivot: {x: 0.51177007, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c91578519db09f0800000000000000
+      internalID: -501068247033865126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Idle_Espalda_3
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 4355
+        width: 161
+        height: 276
+      alignment: 9
+      pivot: {x: 0.5059822, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31a089bfd1a0ff50800000000000000
+      internalID: 6913203410275705149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Idle_Espalda_4
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 4355
+        width: 163
+        height: 276
+      alignment: 9
+      pivot: {x: 0.51185054, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7714486eb0da87b70800000000000000
+      internalID: 8897051330494087543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Idle_Espalda_5
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 4355
+        width: 162
+        height: 276
+      alignment: 9
+      pivot: {x: 0.5044247, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b0716d52906262a0800000000000000
+      internalID: -6745723110099423050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Frente_0
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 4053
+        width: 159
+        height: 274
+      alignment: 9
+      pivot: {x: 0.42933396, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311c32b03e4cce7e0800000000000000
+      internalID: -1734795277020970733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Frente_1
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 4053
+        width: 182
+        height: 274
+      alignment: 9
+      pivot: {x: 0.5263494, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27610c17625ae8110800000000000000
+      internalID: 1265130129873442418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Frente_2
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 4053
+        width: 159
+        height: 274
+      alignment: 9
+      pivot: {x: 0.51242083, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c3a84db42b1c57c0800000000000000
+      internalID: -4081357317696085054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Frente_3
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 4053
+        width: 150
+        height: 274
+      alignment: 9
+      pivot: {x: 0.40226075, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d570f642c4ac740800000000000000
+      internalID: 5173030841353723268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Frente_4
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 4053
+        width: 140
+        height: 274
+      alignment: 9
+      pivot: {x: 0.40465873, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 818d1b4d466b4fb30800000000000000
+      internalID: 4320278486736558104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Frente_5
+      rect:
+        serializedVersion: 2
+        x: 1627
+        y: 4053
+        width: 169
+        height: 274
+      alignment: 9
+      pivot: {x: 0.500523, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a92068447535ec8f0800000000000000
+      internalID: -518385272824135014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Frente_6
+      rect:
+        serializedVersion: 2
+        x: 1953
+        y: 4053
+        width: 158
+        height: 274
+      alignment: 9
+      pivot: {x: 0.54881656, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 890ff0c87d7fe6310800000000000000
+      internalID: 1400329039298687128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Frente_7
+      rect:
+        serializedVersion: 2
+        x: 2263
+        y: 4053
+        width: 156
+        height: 274
+      alignment: 9
+      pivot: {x: 0.36247683, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 221c3f61cf82bafc0800000000000000
+      internalID: -3482644823659003614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Agacharse_0
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 3745
+        width: 159
+        height: 270
+      alignment: 9
+      pivot: {x: 0.42614543, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4719c2adeec6fbe70800000000000000
+      internalID: 9133138342449025396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Agacharse_1
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 3745
+        width: 197
+        height: 270
+      alignment: 9
+      pivot: {x: 0.2819674, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c60160b4f882bc20800000000000000
+      internalID: 3220787268035872451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Agacharse_2
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 3745
+        width: 260
+        height: 270
+      alignment: 9
+      pivot: {x: 0.33729106, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7576b247ee2f4a40800000000000000
+      internalID: 5354550052758386043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Agacharse_3
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 3745
+        width: 209
+        height: 270
+      alignment: 9
+      pivot: {x: 0.2987773, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 564d2497f05452a80800000000000000
+      internalID: -8492305589575953307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Agacharse_4
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 3745
+        width: 260
+        height: 270
+      alignment: 9
+      pivot: {x: 0.33832446, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf8f453e663bca80800000000000000
+      internalID: -8445596829234524236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Agacharse_5
+      rect:
+        serializedVersion: 2
+        x: 1621
+        y: 3745
+        width: 183
+        height: 270
+      alignment: 9
+      pivot: {x: 0.33617362, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f47a940c509eded20800000000000000
+      internalID: 3309557512097343311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Frente_0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 3431
+        width: 163
+        height: 284
+      alignment: 9
+      pivot: {x: 0.51010555, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2382c0a6ad2b1e370800000000000000
+      internalID: 8350151835273406514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Frente_1
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 3431
+        width: 141
+        height: 284
+      alignment: 9
+      pivot: {x: 0.48766983, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9037c4df7d7a5dd60800000000000000
+      internalID: 7914416466282967817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Frente_2
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 3431
+        width: 157
+        height: 284
+      alignment: 9
+      pivot: {x: 0.31777236, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be01e1c6f828c8530800000000000000
+      internalID: 3858602533255516395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Frente_3
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 3431
+        width: 163
+        height: 284
+      alignment: 9
+      pivot: {x: 0.3279715, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea16b1bf894785960800000000000000
+      internalID: 7590945372329697710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Frente_4
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 3431
+        width: 199
+        height: 284
+      alignment: 9
+      pivot: {x: 0.47970566, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c769cd8d141d2f860800000000000000
+      internalID: 7562336805049898620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Frente_5
+      rect:
+        serializedVersion: 2
+        x: 1564
+        y: 3431
+        width: 243
+        height: 284
+      alignment: 9
+      pivot: {x: 0.48510942, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2798f984acf3bda70800000000000000
+      internalID: 8852739630561200498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Frente_6
+      rect:
+        serializedVersion: 2
+        x: 1926
+        y: 3431
+        width: 226
+        height: 284
+      alignment: 9
+      pivot: {x: 0.37670034, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e021302c4caec1950800000000000000
+      internalID: 6421265299512955406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Frente_7
+      rect:
+        serializedVersion: 2
+        x: 2193
+        y: 3431
+        width: 274
+        height: 284
+      alignment: 9
+      pivot: {x: 0.4187074, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd7aff8455dab820800000000000000
+      internalID: 2934892666354826740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Frente_8
+      rect:
+        serializedVersion: 2
+        x: 2527
+        y: 3431
+        width: 245
+        height: 284
+      alignment: 9
+      pivot: {x: 0.40967593, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ac503f211ca40b0800000000000000
+      internalID: -5743566087626831337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Espalda_0
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 3122
+        width: 159
+        height: 275
+      alignment: 9
+      pivot: {x: 0.42649564, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417d99c40b5dee220800000000000000
+      internalID: 2517184194922796820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Espalda_1
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 3122
+        width: 170
+        height: 275
+      alignment: 9
+      pivot: {x: 0.49940994, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f9245e6fbe4c500800000000000000
+      internalID: 415716511265759011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Espalda_2
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 3122
+        width: 163
+        height: 275
+      alignment: 9
+      pivot: {x: 0.525148, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f6ea7f1a5e10cc60800000000000000
+      internalID: 7836296724048701175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Espalda_3
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 3122
+        width: 156
+        height: 275
+      alignment: 9
+      pivot: {x: 0.43016952, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a9ab74a156c45440800000000000000
+      internalID: 4923778346577013156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Espalda_4
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 3122
+        width: 170
+        height: 275
+      alignment: 9
+      pivot: {x: 0.40070155, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a3910492852f0220800000000000000
+      internalID: 2454221564699317154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Espalda_5
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 3122
+        width: 169
+        height: 275
+      alignment: 9
+      pivot: {x: 0.49928346, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd1494e2633298670800000000000000
+      internalID: 8541396883896615388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Espalda_6
+      rect:
+        serializedVersion: 2
+        x: 1945
+        y: 3122
+        width: 159
+        height: 275
+      alignment: 9
+      pivot: {x: 0.5473211, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10ce686797f60530800000000000000
+      internalID: 3821013563534655518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Caminar_Espalda_7
+      rect:
+        serializedVersion: 2
+        x: 2263
+        y: 3122
+        width: 154
+        height: 275
+      alignment: 9
+      pivot: {x: 0.3527277, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3cdeb98b6408be10800000000000000
+      internalID: 2213524076771597375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Espalda_0
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 2804
+        width: 159
+        height: 282
+      alignment: 9
+      pivot: {x: 0.4306679, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 603cb075fc39165b0800000000000000
+      internalID: -5376853961375759610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Espalda_1
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 2804
+        width: 193
+        height: 282
+      alignment: 9
+      pivot: {x: 0.48074546, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2cb02cbbc7b1310800000000000000
+      internalID: 1376831256948097756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Espalda_2
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 2804
+        width: 247
+        height: 282
+      alignment: 9
+      pivot: {x: 0.25124812, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5833e09331956f610800000000000000
+      internalID: 1654607852201718661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Espalda_3
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 2804
+        width: 294
+        height: 282
+      alignment: 9
+      pivot: {x: 0.35525203, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9091e1c2f2d1c510800000000000000
+      internalID: 1567766085378347164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Espalda_4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 2804
+        width: 229
+        height: 282
+      alignment: 9
+      pivot: {x: 0.51247674, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad82e24c916b1ac30800000000000000
+      internalID: 4368973335307888858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Espalda_5
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 2804
+        width: 192
+        height: 282
+      alignment: 9
+      pivot: {x: 0.47617468, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49c8635f3d7d8dc0800000000000000
+      internalID: -3635111613282334385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Espalda_6
+      rect:
+        serializedVersion: 2
+        x: 1896
+        y: 2804
+        width: 247
+        height: 282
+      alignment: 9
+      pivot: {x: 0.25819403, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ba530051ca9e18a0800000000000000
+      internalID: -6332453870974575950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Espalda_7
+      rect:
+        serializedVersion: 2
+        x: 2183
+        y: 2804
+        width: 294
+        height: 282
+      alignment: 9
+      pivot: {x: 0.3553691, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b313ba6d4cbe750800000000000000
+      internalID: 6335373727100910461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Espalda_8
+      rect:
+        serializedVersion: 2
+        x: 2528
+        y: 2804
+        width: 229
+        height: 282
+      alignment: 9
+      pivot: {x: 0.5154694, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a074d6994fa9e1a20800000000000000
+      internalID: 3035033574231066378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Frente_0
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 2496
+        width: 160
+        height: 282
+      alignment: 9
+      pivot: {x: 0.4294793, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a9e3e3a62d0c520800000000000000
+      internalID: 2720405528684435972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Frente_1
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 2496
+        width: 190
+        height: 282
+      alignment: 9
+      pivot: {x: 0.48055404, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5460e89adaf4efc80800000000000000
+      internalID: -8287098657022540219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Frente_2
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 2496
+        width: 246
+        height: 282
+      alignment: 9
+      pivot: {x: 0.25102395, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97daf76aa4b168de0800000000000000
+      internalID: -1331346632406487687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Frente_3
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 2496
+        width: 294
+        height: 282
+      alignment: 9
+      pivot: {x: 0.3681873, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb1259ed56dd57a0800000000000000
+      internalID: -6386712997706720329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Frente_4
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 2496
+        width: 228
+        height: 282
+      alignment: 9
+      pivot: {x: 0.5135787, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de845e4acfd03c00800000000000000
+      internalID: 878447987327798993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Frente_5
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 2496
+        width: 189
+        height: 282
+      alignment: 9
+      pivot: {x: 0.47579777, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862686802d51be8b0800000000000000
+      internalID: -5121976159375433112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Frente_6
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 2496
+        width: 246
+        height: 282
+      alignment: 9
+      pivot: {x: 0.25185537, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858e576d05e0c43f0800000000000000
+      internalID: -915340883904829352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Frente_7
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 2496
+        width: 294
+        height: 282
+      alignment: 9
+      pivot: {x: 0.35438755, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6578fd7086768bc0800000000000000
+      internalID: -3781204542889626262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Correr_Frente_8
+      rect:
+        serializedVersion: 2
+        x: 2529
+        y: 2496
+        width: 229
+        height: 282
+      alignment: 9
+      pivot: {x: 0.5173148, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 776b4cc3266c06f70800000000000000
+      internalID: 9178554165809690231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Espalda_0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 2186
+        width: 163
+        height: 282
+      alignment: 9
+      pivot: {x: 0.51023406, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c526d89b15780c610800000000000000
+      internalID: 1639459049438011996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Espalda_1
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 2186
+        width: 139
+        height: 282
+      alignment: 9
+      pivot: {x: 0.51508844, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f9a9549cf29fd00800000000000000
+      internalID: 1006888533196709644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Espalda_2
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 2186
+        width: 157
+        height: 282
+      alignment: 9
+      pivot: {x: 0.31729612, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96458b762f81d5620800000000000000
+      internalID: 2764393175676638313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Espalda_3
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 2186
+        width: 167
+        height: 282
+      alignment: 9
+      pivot: {x: 0.3386976, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b2e44a25468a730800000000000000
+      internalID: 4010565774280108954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Espalda_4
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 2186
+        width: 199
+        height: 282
+      alignment: 9
+      pivot: {x: 0.48349905, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c53ddf089a7558c90800000000000000
+      internalID: -7168226846365068452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Espalda_5
+      rect:
+        serializedVersion: 2
+        x: 1564
+        y: 2186
+        width: 243
+        height: 282
+      alignment: 9
+      pivot: {x: 0.49040568, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2643186f90ac8780800000000000000
+      internalID: -8679385775343450580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Espalda_6
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 2186
+        width: 225
+        height: 282
+      alignment: 9
+      pivot: {x: 0.37880698, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef9c4addd1104f90800000000000000
+      internalID: -6971552578621628446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Espalda_7
+      rect:
+        serializedVersion: 2
+        x: 2185
+        y: 2186
+        width: 274
+        height: 282
+      alignment: 9
+      pivot: {x: 0.42023194, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23551beb276463b40800000000000000
+      internalID: 5419596660226479410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Pluma_Espalda_8
+      rect:
+        serializedVersion: 2
+        x: 2533
+        y: 2186
+        width: 245
+        height: 282
+      alignment: 9
+      pivot: {x: 0.41254485, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3edc6a6a4be6b10800000000000000
+      internalID: 1976715914318308288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Frente_0
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 1873
+        width: 163
+        height: 287
+      alignment: 9
+      pivot: {x: 0.509982, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b0b4fa71cfcaf70800000000000000
+      internalID: 9200005317466458929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Frente_1
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 1873
+        width: 140
+        height: 287
+      alignment: 9
+      pivot: {x: 0.49097204, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89077a535c458ead0800000000000000
+      internalID: -2672793172858933096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Frente_2
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 1873
+        width: 157
+        height: 287
+      alignment: 9
+      pivot: {x: 0.31796595, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 606c9929ed786ab20800000000000000
+      internalID: 3145350779776910854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Frente_3
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 1873
+        width: 163
+        height: 287
+      alignment: 9
+      pivot: {x: 0.32177284, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb83a3f434ec85b0800000000000000
+      internalID: -5364662140028089354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Frente_4
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 1873
+        width: 174
+        height: 287
+      alignment: 9
+      pivot: {x: 0.46843922, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83abd827296479750800000000000000
+      internalID: 6311590997584099896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Frente_5
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 1873
+        width: 243
+        height: 287
+      alignment: 9
+      pivot: {x: 0.49216488, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46b1eb7915d55dc0800000000000000
+      internalID: -3650777617484630451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Frente_6
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 1873
+        width: 178
+        height: 287
+      alignment: 9
+      pivot: {x: 0.47275227, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e748e8037618f18f0800000000000000
+      internalID: -567592747829132162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Frente_7
+      rect:
+        serializedVersion: 2
+        x: 2191
+        y: 1873
+        width: 220
+        height: 287
+      alignment: 9
+      pivot: {x: 0.6804488, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5581ec44772640130800000000000000
+      internalID: 3532056272160299093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Frente_8
+      rect:
+        serializedVersion: 2
+        x: 2547
+        y: 1873
+        width: 182
+        height: 287
+      alignment: 9
+      pivot: {x: 0.41874945, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e4476219865ed610800000000000000
+      internalID: 1647849660383446242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Espalda_0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1567
+        width: 163
+        height: 287
+      alignment: 9
+      pivot: {x: 0.5089193, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b17d10801b3be90800000000000000
+      internalID: -7011065546937001155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Espalda_1
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 1567
+        width: 139
+        height: 287
+      alignment: 9
+      pivot: {x: 0.51277345, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 959717a1409ec20e0800000000000000
+      internalID: -2293201906405639847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Espalda_2
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 1567
+        width: 157
+        height: 287
+      alignment: 9
+      pivot: {x: 0.3163355, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb9b4aca83b037210800000000000000
+      internalID: 1329418653046979003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Espalda_3
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 1567
+        width: 166
+        height: 287
+      alignment: 9
+      pivot: {x: 0.33873114, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54662d7f0d5b08710800000000000000
+      internalID: 1693553369006892613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Espalda_4
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 1567
+        width: 178
+        height: 287
+      alignment: 9
+      pivot: {x: 0.46275896, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3dd439152524fb40800000000000000
+      internalID: 5473040288428907839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Espalda_5
+      rect:
+        serializedVersion: 2
+        x: 1566
+        y: 1567
+        width: 241
+        height: 287
+      alignment: 9
+      pivot: {x: 0.4881754, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbd543fa9213b9520800000000000000
+      internalID: 2709813655896350143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Espalda_6
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 1567
+        width: 183
+        height: 287
+      alignment: 9
+      pivot: {x: 0.46747193, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c5133aac64b285a0800000000000000
+      internalID: -6520450931674114622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Espalda_7
+      rect:
+        serializedVersion: 2
+        x: 2186
+        y: 1567
+        width: 273
+        height: 287
+      alignment: 9
+      pivot: {x: 0.41846687, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bec7321963482200800000000000000
+      internalID: 155448305700556467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Corrector_Espalda_8
+      rect:
+        serializedVersion: 2
+        x: 2545
+        y: 1567
+        width: 203
+        height: 287
+      alignment: 9
+      pivot: {x: 0.44034308, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf751425eaffe1d40800000000000000
+      internalID: 5557160114391177211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Ganar_0
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 1256
+        width: 133
+        height: 286
+      alignment: 9
+      pivot: {x: 0.54351026, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e525e0f210b7d330800000000000000
+      internalID: 3735648011324564960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Ganar_1
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 1256
+        width: 145
+        height: 286
+      alignment: 9
+      pivot: {x: 0.4317324, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ab63a63f63e6680800000000000000
+      internalID: -8760003806102111703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Ganar_2
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 1256
+        width: 142
+        height: 286
+      alignment: 9
+      pivot: {x: 0.48902658, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39d74d82a4c74f20800000000000000
+      internalID: 3406907845563111740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Ganar_3
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 1256
+        width: 132
+        height: 286
+      alignment: 9
+      pivot: {x: 0.50639576, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be6ad81ce183aaf0800000000000000
+      internalID: -386322291994497359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Ganar_4
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 1256
+        width: 137
+        height: 286
+      alignment: 9
+      pivot: {x: 0.4897256, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06589e9fbc884dae0800000000000000
+      internalID: -1525443964119186080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Ganar_5
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 1256
+        width: 149
+        height: 286
+      alignment: 9
+      pivot: {x: 0.55701995, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15310808b50484a80800000000000000
+      internalID: -8482459136410250415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Ganar_6
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 1256
+        width: 146
+        height: 286
+      alignment: 9
+      pivot: {x: 0.50552243, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57da92cd4467f2f60800000000000000
+      internalID: 8011752300238974325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Ganar_7
+      rect:
+        serializedVersion: 2
+        x: 2252
+        y: 1256
+        width: 127
+        height: 286
+      alignment: 9
+      pivot: {x: 0.5012342, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c289bfb1f04d95500800000000000000
+      internalID: 385572404475959340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Morir_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 942
+        width: 163
+        height: 278
+      alignment: 9
+      pivot: {x: 0.51378036, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 394f83aeec2651750800000000000000
+      internalID: 6275030296643040403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Morir_1
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 942
+        width: 164
+        height: 278
+      alignment: 9
+      pivot: {x: 0.43154666, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6fe0cda37cfe08e0800000000000000
+      internalID: -1725164033469780113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Morir_2
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 942
+        width: 202
+        height: 278
+      alignment: 9
+      pivot: {x: 0.37364545, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bef160d1eb7b9630800000000000000
+      internalID: 3934874909232201400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Morir_3
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 942
+        width: 136
+        height: 278
+      alignment: 9
+      pivot: {x: 0.72047335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524fe96542abd7010800000000000000
+      internalID: 1188310541930525733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Morir_4
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 942
+        width: 256
+        height: 278
+      alignment: 9
+      pivot: {x: 0.82667685, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 622f8ac3f3b8f4ac0800000000000000
+      internalID: -3868720451171061210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Morir_5
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 942
+        width: 293
+        height: 278
+      alignment: 9
+      pivot: {x: 0.29754576, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 995cfb16be04cf1b0800000000000000
+      internalID: -5621546855163771495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Morir_6
+      rect:
+        serializedVersion: 2
+        x: 1876
+        y: 942
+        width: 287
+        height: 278
+      alignment: 9
+      pivot: {x: 0.59476227, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d6e7aedda055540800000000000000
+      internalID: 4995911309875637621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Morir_7
+      rect:
+        serializedVersion: 2
+        x: 2179
+        y: 942
+        width: 291
+        height: 278
+      alignment: 9
+      pivot: {x: 0.41352388, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf388d51942269c80800000000000000
+      internalID: -8316421964598574085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Recoger_0
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 639
+        width: 190
+        height: 277
+      alignment: 9
+      pivot: {x: 0.47663784, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b58f426cae8afc200800000000000000
+      internalID: 202566234555086939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Recoger_1
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 639
+        width: 246
+        height: 277
+      alignment: 9
+      pivot: {x: 0.25132826, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64fe5596264dad690800000000000000
+      internalID: -7576509903958315194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Recoger_2
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 639
+        width: 294
+        height: 277
+      alignment: 9
+      pivot: {x: 0.3634845, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9dabae1098481ba0800000000000000
+      internalID: -6118060309955760739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Recoger_3
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 639
+        width: 228
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5137677, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b40a5aeb758fb30800000000000000
+      internalID: 4321300318796139417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Recoger_4
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 639
+        width: 209
+        height: 277
+      alignment: 9
+      pivot: {x: 0.29196414, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 354c6489151f28360800000000000000
+      internalID: 7170558889476670547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Frente_0
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 329
+        width: 162
+        height: 257
+      alignment: 9
+      pivot: {x: 0.34926906, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41b1ae8263a1b3300800000000000000
+      internalID: 232808625656699668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Frente_1
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 329
+        width: 217
+        height: 257
+      alignment: 9
+      pivot: {x: 0.5793998, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27645677f6dd9afb0800000000000000
+      internalID: -4635930870586980750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Frente_2
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 329
+        width: 263
+        height: 257
+      alignment: 9
+      pivot: {x: 0.43414006, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f7f7aa9a5581f40800000000000000
+      internalID: 5699399515635679131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Frente_3
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 329
+        width: 258
+        height: 257
+      alignment: 9
+      pivot: {x: 0.27264926, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773ea51ce5c66caa0800000000000000
+      internalID: -6141101887646407817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Frente_4
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 329
+        width: 161
+        height: 257
+      alignment: 9
+      pivot: {x: 0.35004762, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b5f744ac35376620800000000000000
+      internalID: 2767239030612948402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Frente_5
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 329
+        width: 217
+        height: 257
+      alignment: 9
+      pivot: {x: 0.56700647, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c43a01df453877830800000000000000
+      internalID: 4068865189398750028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Frente_6
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 329
+        width: 264
+        height: 257
+      alignment: 9
+      pivot: {x: 0.43202534, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f472fb8c60759b5a0800000000000000
+      internalID: -6505072500110579889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Frente_7
+      rect:
+        serializedVersion: 2
+        x: 2204
+        y: 329
+        width: 258
+        height: 257
+      alignment: 9
+      pivot: {x: 0.27308643, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d607210167a6d340800000000000000
+      internalID: 4888278480630253269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Espalda_0
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 32
+        width: 161
+        height: 271
+      alignment: 9
+      pivot: {x: 0.36190227, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b8f76a23dd1cea0800000000000000
+      internalID: -5854154830993454221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Espalda_1
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 32
+        width: 217
+        height: 271
+      alignment: 9
+      pivot: {x: 0.6161035, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50a431ed837245bd0800000000000000
+      internalID: -2642443956162180603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Espalda_2
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 32
+        width: 264
+        height: 271
+      alignment: 9
+      pivot: {x: 0.43389407, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06f649e183cd01a70800000000000000
+      internalID: 8795772205843902304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Espalda_3
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 32
+        width: 273
+        height: 271
+      alignment: 9
+      pivot: {x: 0.31439367, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c1009b30dc9964f0800000000000000
+      internalID: -834963837734092345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Espalda_4
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 32
+        width: 161
+        height: 271
+      alignment: 9
+      pivot: {x: 0.34759712, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c6db990e3d3e6ee0800000000000000
+      internalID: -1266007108586055994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Espalda_5
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 32
+        width: 217
+        height: 271
+      alignment: 9
+      pivot: {x: 0.5719675, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dffdf1f060172e50800000000000000
+      internalID: 6784409372219801555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Espalda_6
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 32
+        width: 263
+        height: 271
+      alignment: 9
+      pivot: {x: 0.4335079, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fac4def0e171d0da0800000000000000
+      internalID: -5977095712567112529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ollie_Sigilo_Espalda_7
+      rect:
+        serializedVersion: 2
+        x: 2203
+        y: 32
+        width: 257
+        height: 271
+      alignment: 9
+      pivot: {x: 0.2704375, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943fefa0171412a20800000000000000
+      internalID: 3035779577596015433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ollie_Agacharse_0: 9133138342449025396
+      Ollie_Agacharse_1: 3220787268035872451
+      Ollie_Agacharse_2: 5354550052758386043
+      Ollie_Agacharse_3: -8492305589575953307
+      Ollie_Agacharse_4: -8445596829234524236
+      Ollie_Agacharse_5: 3309557512097343311
+      Ollie_Caminar_Espalda_0: 2517184194922796820
+      Ollie_Caminar_Espalda_1: 415716511265759011
+      Ollie_Caminar_Espalda_2: 7836296724048701175
+      Ollie_Caminar_Espalda_3: 4923778346577013156
+      Ollie_Caminar_Espalda_4: 2454221564699317154
+      Ollie_Caminar_Espalda_5: 8541396883896615388
+      Ollie_Caminar_Espalda_6: 3821013563534655518
+      Ollie_Caminar_Espalda_7: 2213524076771597375
+      Ollie_Caminar_Frente_0: -1734795277020970733
+      Ollie_Caminar_Frente_1: 1265130129873442418
+      Ollie_Caminar_Frente_2: -4081357317696085054
+      Ollie_Caminar_Frente_3: 5173030841353723268
+      Ollie_Caminar_Frente_4: 4320278486736558104
+      Ollie_Caminar_Frente_5: -518385272824135014
+      Ollie_Caminar_Frente_6: 1400329039298687128
+      Ollie_Caminar_Frente_7: -3482644823659003614
+      Ollie_Corrector_Espalda_0: -7011065546937001155
+      Ollie_Corrector_Espalda_1: -2293201906405639847
+      Ollie_Corrector_Espalda_2: 1329418653046979003
+      Ollie_Corrector_Espalda_3: 1693553369006892613
+      Ollie_Corrector_Espalda_4: 5473040288428907839
+      Ollie_Corrector_Espalda_5: 2709813655896350143
+      Ollie_Corrector_Espalda_6: -6520450931674114622
+      Ollie_Corrector_Espalda_7: 155448305700556467
+      Ollie_Corrector_Espalda_8: 5557160114391177211
+      Ollie_Corrector_Frente_0: 9200005317466458929
+      Ollie_Corrector_Frente_1: -2672793172858933096
+      Ollie_Corrector_Frente_2: 3145350779776910854
+      Ollie_Corrector_Frente_3: -5364662140028089354
+      Ollie_Corrector_Frente_4: 6311590997584099896
+      Ollie_Corrector_Frente_5: -3650777617484630451
+      Ollie_Corrector_Frente_6: -567592747829132162
+      Ollie_Corrector_Frente_7: 3532056272160299093
+      Ollie_Corrector_Frente_8: 1647849660383446242
+      Ollie_Correr_Espalda_0: -5376853961375759610
+      Ollie_Correr_Espalda_1: 1376831256948097756
+      Ollie_Correr_Espalda_2: 1654607852201718661
+      Ollie_Correr_Espalda_3: 1567766085378347164
+      Ollie_Correr_Espalda_4: 4368973335307888858
+      Ollie_Correr_Espalda_5: -3635111613282334385
+      Ollie_Correr_Espalda_6: -6332453870974575950
+      Ollie_Correr_Espalda_7: 6335373727100910461
+      Ollie_Correr_Espalda_8: 3035033574231066378
+      Ollie_Correr_Frente_0: 2720405528684435972
+      Ollie_Correr_Frente_1: -8287098657022540219
+      Ollie_Correr_Frente_2: -1331346632406487687
+      Ollie_Correr_Frente_3: -6386712997706720329
+      Ollie_Correr_Frente_4: 878447987327798993
+      Ollie_Correr_Frente_5: -5121976159375433112
+      Ollie_Correr_Frente_6: -915340883904829352
+      Ollie_Correr_Frente_7: -3781204542889626262
+      Ollie_Correr_Frente_8: 9178554165809690231
+      Ollie_Ganar_0: 3735648011324564960
+      Ollie_Ganar_1: -8760003806102111703
+      Ollie_Ganar_2: 3406907845563111740
+      Ollie_Ganar_3: -386322291994497359
+      Ollie_Ganar_4: -1525443964119186080
+      Ollie_Ganar_5: -8482459136410250415
+      Ollie_Ganar_6: 8011752300238974325
+      Ollie_Ganar_7: 385572404475959340
+      Ollie_Idle_Espalda_0: 4110494400261769189
+      Ollie_Idle_Espalda_1: -8549456245811485563
+      Ollie_Idle_Espalda_2: -501068247033865126
+      Ollie_Idle_Espalda_3: 6913203410275705149
+      Ollie_Idle_Espalda_4: 8897051330494087543
+      Ollie_Idle_Espalda_5: -6745723110099423050
+      Ollie_Idle_Frente_0: 7031780940151110591
+      Ollie_Idle_Frente_1: 2568414042920923048
+      Ollie_Idle_Frente_2: -1284158642961561051
+      Ollie_Idle_Frente_3: 7702327515101180232
+      Ollie_Idle_Frente_4: 1169046963514468901
+      Ollie_Idle_Frente_5: -6405757582865374491
+      Ollie_Morir_0: 6275030296643040403
+      Ollie_Morir_1: -1725164033469780113
+      Ollie_Morir_2: 3934874909232201400
+      Ollie_Morir_3: 1188310541930525733
+      Ollie_Morir_4: -3868720451171061210
+      Ollie_Morir_5: -5621546855163771495
+      Ollie_Morir_6: 4995911309875637621
+      Ollie_Morir_7: -8316421964598574085
+      Ollie_Pluma_Espalda_0: 1639459049438011996
+      Ollie_Pluma_Espalda_1: 1006888533196709644
+      Ollie_Pluma_Espalda_2: 2764393175676638313
+      Ollie_Pluma_Espalda_3: 4010565774280108954
+      Ollie_Pluma_Espalda_4: -7168226846365068452
+      Ollie_Pluma_Espalda_5: -8679385775343450580
+      Ollie_Pluma_Espalda_6: -6971552578621628446
+      Ollie_Pluma_Espalda_7: 5419596660226479410
+      Ollie_Pluma_Espalda_8: 1976715914318308288
+      Ollie_Pluma_Frente_0: 8350151835273406514
+      Ollie_Pluma_Frente_1: 7914416466282967817
+      Ollie_Pluma_Frente_2: 3858602533255516395
+      Ollie_Pluma_Frente_3: 7590945372329697710
+      Ollie_Pluma_Frente_4: 7562336805049898620
+      Ollie_Pluma_Frente_5: 8852739630561200498
+      Ollie_Pluma_Frente_6: 6421265299512955406
+      Ollie_Pluma_Frente_7: 2934892666354826740
+      Ollie_Pluma_Frente_8: -5743566087626831337
+      Ollie_Recoger_0: 202566234555086939
+      Ollie_Recoger_1: -7576509903958315194
+      Ollie_Recoger_2: -6118060309955760739
+      Ollie_Recoger_3: 4321300318796139417
+      Ollie_Recoger_4: 7170558889476670547
+      Ollie_Sigilo_Espalda_0: -5854154830993454221
+      Ollie_Sigilo_Espalda_1: -2642443956162180603
+      Ollie_Sigilo_Espalda_2: 8795772205843902304
+      Ollie_Sigilo_Espalda_3: -834963837734092345
+      Ollie_Sigilo_Espalda_4: -1266007108586055994
+      Ollie_Sigilo_Espalda_5: 6784409372219801555
+      Ollie_Sigilo_Espalda_6: -5977095712567112529
+      Ollie_Sigilo_Espalda_7: 3035779577596015433
+      Ollie_Sigilo_Frente_0: 232808625656699668
+      Ollie_Sigilo_Frente_1: -4635930870586980750
+      Ollie_Sigilo_Frente_2: 5699399515635679131
+      Ollie_Sigilo_Frente_3: -6141101887646407817
+      Ollie_Sigilo_Frente_4: 2767239030612948402
+      Ollie_Sigilo_Frente_5: 4068865189398750028
+      Ollie_Sigilo_Frente_6: -6505072500110579889
+      Ollie_Sigilo_Frente_7: 4888278480630253269
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
