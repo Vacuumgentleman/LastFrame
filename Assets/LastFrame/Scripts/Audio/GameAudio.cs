@@ -43,12 +43,11 @@ namespace LastFrame.Audio // Sound of Last Frame
         /// <summary>The last 150 sounds played, oldest first (debug and tests).</summary>
         public IEnumerable<string> Recent => m_recent;
         const string LibraryPath = "SoundLibrary"; // Resources/SoundLibrary.asset
-        const string MusicKey = "LastFrame.MusicVolume", SfxKey = "LastFrame.SfxVolume"; // Options menu (future)
 
-        /// <summary>Music volume 0-1 (saved). For the options menu.</summary>
-        public static float MusicVolume { get => PlayerPrefs.GetFloat(MusicKey, 1f); set { PlayerPrefs.SetFloat(MusicKey, Mathf.Clamp01(value)); } }
-        /// <summary>Effects volume 0-1 (saved). For the options menu.</summary>
-        public static float SfxVolume { get => PlayerPrefs.GetFloat(SfxKey, 1f); set { PlayerPrefs.SetFloat(SfxKey, Mathf.Clamp01(value)); } }
+        /// <summary>Music volume 0-1 (saved). Shortcut to VolumeSettings (options and pause menus).</summary>
+        public static float MusicVolume { get => VolumeSettings.Get(VolumeChannel.Music); set => VolumeSettings.Set(VolumeChannel.Music, value); } // Same PlayerPrefs key as before
+        /// <summary>Effects volume 0-1 (saved). Shortcut to VolumeSettings (options and pause menus).</summary>
+        public static float SfxVolume { get => VolumeSettings.Get(VolumeChannel.Sfx); set => VolumeSettings.Set(VolumeChannel.Sfx, value); } // Same PlayerPrefs key as before
 
         [SerializeField] SoundLibrary m_library; // Loaded from Resources when created automatically
         [SerializeField] int m_voices = 24; // Effects playing at once
@@ -98,6 +97,16 @@ namespace LastFrame.Audio // Sound of Last Frame
             CameraAlarm.OnAnyAlarm += HandleCameraAlarm;
         }
 
+        // Sends each source to its mixer group and applies the saved volumes (Start: the library is set after Awake, and the mixer ignores SetFloat in Awake).
+        void Start()
+        {
+            if (!m_library) return; // No sounds
+            foreach (var voice in m_pool) voice.outputAudioMixerGroup = m_library.sfxGroup; // Effects and UI
+            m_ambience.outputAudioMixerGroup = m_library.sfxGroup; // Ambience follows the SFX slider
+            m_musicA.outputAudioMixerGroup = m_library.musicGroup; m_musicChase.outputAudioMixerGroup = m_library.musicGroup; // Music slider
+            VolumeSettings.Bind(m_library.mixer); // Saved Master/Music/SFX into the mixer (null = code fallback)
+        }
+
         void OnDestroy()
         {
             if (Instance != this) return;
@@ -127,7 +136,7 @@ namespace LastFrame.Audio // Sound of Last Frame
                 distanceGain = Mathf.Lerp(1f, fade * fade, sound.spatial); // Quadratic fade feels natural
                 var cam = Camera.main; if (cam) { Vector3 right = cam.transform.right; right.y = 0f; pan = Mathf.Clamp(Vector3.Dot(offset, right.normalized) / m_panWidth, -1f, 1f) * sound.spatial * 0.8f; }
             }
-            float finalVolume = sound.volume * volume * distanceGain * SfxVolume; if (finalVolume < 0.01f) return; // Inaudible
+            float finalVolume = sound.volume * volume * distanceGain * VolumeSettings.FallbackGain(VolumeChannel.Sfx); if (finalVolume < 0.01f) return; // Inaudible (the mixer applies the player's volume)
             var source = m_pool[m_next]; m_next = (m_next + 1) % m_pool.Count; // Oldest voice
             source.clip = sound.clips[Random.Range(0, sound.clips.Length)]; // Random variation
             source.volume = finalVolume; source.panStereo = pan;
@@ -178,10 +187,10 @@ namespace LastFrame.Audio // Sound of Last Frame
                 m_musicChase.volume = 0f; m_musicChase.Play();
                 if (m_musicA.isPlaying && m_musicA.clip && m_musicA.clip.samples == m_musicChase.clip.samples) m_musicChase.timeSamples = m_musicA.timeSamples; // Same length: same bar
             }
-            float music = m_library.musicVolume * MusicVolume;
+            float music = m_library.musicVolume * VolumeSettings.FallbackGain(VolumeChannel.Music); // Player volume is in the mixer (code only without it)
             Fade(m_musicA, m_musicTarget * music * (m_chaseTarget > 0f ? 0.55f : 1f), step); // Stealth music dips under the chase layer
             Fade(m_musicChase, m_chaseTarget * music, step * 2f); // Chase comes in fast, stops when faded out
-            Fade(m_ambience, m_ambienceTarget * m_library.ambienceVolume * SfxVolume, step);
+            Fade(m_ambience, m_ambienceTarget * m_library.ambienceVolume * VolumeSettings.FallbackGain(VolumeChannel.Sfx), step); // SFX group
 
             if (Time.unscaledTime >= m_nextScan) { m_nextScan = Time.unscaledTime + 1f; ScanScene(); } // Reinforcements, runtime buttons
             UpdateOllieSteps();

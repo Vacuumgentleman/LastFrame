@@ -1,6 +1,7 @@
 using System; // Serializable
 using System.Collections.Generic; // Dictionary
 using UnityEngine; // ScriptableObject, AudioClip
+using UnityEngine.Audio; // AudioMixer, AudioMixerGroup
 
 namespace LastFrame.Audio // Sound of Last Frame
 {
@@ -37,6 +38,12 @@ namespace LastFrame.Audio // Sound of Last Frame
         [Header("Ambiente (bucle)")]
         public AudioClip ambienceStudio; // Room tone of the studio sets
         [Range(0f, 1f)] public float ambienceVolume = 0.25f; // Ambience level
+
+        [Header("Mezclador (volumen en opciones y pausa)")]
+        [Tooltip("AM_LastFrame (Audio/Mixers). Empty = volumes are multiplied in code as before.")]
+        public AudioMixer mixer; // Master -> Music, SFX with exposed volumes
+        public AudioMixerGroup musicGroup; // Music and the chase layer
+        public AudioMixerGroup sfxGroup; // Effects, UI clicks and the studio ambience
 
         Dictionary<string, Sound> m_map; // id -> sound (built on first use)
 

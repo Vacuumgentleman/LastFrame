@@ -379,3 +379,6 @@ MonoBehaviour:
   musicVolume: 0.45
   ambienceStudio: {fileID: 8300000, guid: 21f37757b8c0e92489bacc943e0f5e8d, type: 3}
   ambienceVolume: 0.25
+  mixer: {fileID: 24100000, guid: 7af4fbf00c9935542a4f976c200b82d4, type: 2}
+  musicGroup: {fileID: 7537007866303428437, guid: 7af4fbf00c9935542a4f976c200b82d4, type: 2}
+  sfxGroup: {fileID: -1801776060882191186, guid: 7af4fbf00c9935542a4f976c200b82d4, type: 2}
