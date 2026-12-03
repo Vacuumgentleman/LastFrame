@@ -28,6 +28,7 @@ namespace LastFrame.UI // UI scripts of Last Frame
         /// <summary>Raised when the pause opens (true) or closes (false).</summary>
         public static event Action<bool> OnPauseChanged; // For sound, HUD...
 
+        bool m_ownsPause;
         GameObject m_root; // Pause screen (built on first use)
         Button m_continue; // Selected first (gamepad)
         readonly List<Behaviour> m_disabledInput = new List<Behaviour>(); // Input readers this pause turned off
@@ -40,6 +41,7 @@ namespace LastFrame.UI // UI scripts of Last Frame
         static void Hook()
         {
             IsPaused = false; // Fresh state (domain reload off)
+            OnPauseChanged = null;
             SceneManager.sceneLoaded -= OnSceneLoaded; // Avoid double hooks
             SceneManager.sceneLoaded += OnSceneLoaded; // Check every scene
         }
@@ -49,13 +51,24 @@ namespace LastFrame.UI // UI scripts of Last Frame
         static void CheckFirstScene() => OnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single); // Same check
 
         // Adds the pause to scenes where Ollie plays.
+
         static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (mode != LoadSceneMode.Single) return; // Only full loads
-            if (!FindFirstObjectByType<PlayerMovement>()) return; // Menus and story screens: no pause
-            if (FindFirstObjectByType<PauseMenu>()) return; // Already added
-            new GameObject("PauseMenu").AddComponent<PauseMenu>(); // Lives in this scene
+            if (mode != LoadSceneMode.Single) return;
+
+            if (!FindFirstObjectByType<PlayerMovement>()) return;
+
+            // The official HUD already provides the pause system.
+            var officialPause = FindFirstObjectByType<PauseController>();
+
+            if (officialPause && officialPause.isActiveAndEnabled)
+                return;
+
+            if (FindFirstObjectByType<PauseMenu>()) return;
+
+            new GameObject("PauseMenu").AddComponent<PauseMenu>();
         }
+
 
         // Listens to the lose flow so the pause never opens on top of it.
         void Start()
@@ -68,14 +81,14 @@ namespace LastFrame.UI // UI scripts of Last Frame
         void OnDestroy()
         {
             foreach (var gameOver in m_gameOvers) if (gameOver) gameOver.OnGameOverStarted -= HandleGameOver; // Unsubscribe
-            if (IsPaused) SetPaused(false); // Scene unloaded while paused
+            if (m_ownsPause) SetPaused(false); // Scene unloaded while paused
         }
 
         // Toggles the pause with Esc / Start.
         void Update()
         {
             if (!PausePressed()) return; // Nothing to do
-            if (IsPaused) Resume(); // Second press closes it
+            if (m_ownsPause) Resume(); // Second press closes it
             else Pause(); // First press opens it
         }
 
@@ -91,20 +104,27 @@ namespace LastFrame.UI // UI scripts of Last Frame
         /// <summary>Closes the pause and returns to the set.</summary>
         public void Resume()
         {
-            if (!IsPaused) return; // Not paused
+            if (!m_ownsPause) return; // Not paused
             SetPaused(false); // Unfreeze
         }
 
         // Applies or removes the pause.
         void SetPaused(bool paused)
         {
-            IsPaused = paused; // Global state
+            m_ownsPause = paused;
             Time.timeScale = paused ? 0f : (m_timeScaleBefore > 0f ? m_timeScaleBefore : 1f); // Freeze or restore
             SetPlayerInput(!paused); // Ollie ignores clicks on the menu
             if (m_root) m_root.SetActive(paused); // Screen
             if (paused && m_continue && EventSystem.current) EventSystem.current.SetSelectedGameObject(m_continue.gameObject); // Gamepad starts on Continuar
             if (!paused) VolumeSettings.Save(); // Keep the volumes chosen here
-            OnPauseChanged?.Invoke(paused); // Listeners
+            PublishPauseState(paused);
+        }
+
+        internal static void PublishPauseState(bool paused)
+        {
+            if (IsPaused == paused) return;
+            IsPaused = paused;
+            OnPauseChanged?.Invoke(paused);
         }
 
         // Turns Ollie's input readers off while paused, and back on only the ones this pause turned off.
@@ -132,7 +152,7 @@ namespace LastFrame.UI // UI scripts of Last Frame
         void HandleGameOver()
         {
             m_gameOver = true; // No more pause in this set
-            if (IsPaused) Resume(); // Just in case
+            if (m_ownsPause) Resume(); // Just in case
         }
 
         // True on the frame Esc or the gamepad Start button goes down.

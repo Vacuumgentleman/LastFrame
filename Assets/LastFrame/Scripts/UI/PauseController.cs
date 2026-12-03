@@ -1,4 +1,7 @@
 using System.Collections;
+using LastFrame.Audio;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -55,10 +58,13 @@ namespace LastFrame.UI
             if (gameOverStarted || isResuming)
                 return;
 
-            if (Keyboard.current == null)
-                return;
+            bool keyboardPause = Keyboard.current != null &&
+            Keyboard.current.escapeKey.wasPressedThisFrame;
 
-            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            bool gamepadPause = Gamepad.current != null &&
+                Gamepad.current.startButton.wasPressedThisFrame;
+
+            if (keyboardPause || gamepadPause)
             {
                 if (!isPaused)
                 {
@@ -113,6 +119,7 @@ namespace LastFrame.UI
 
             ShowPanel(pausePanel);
             SetCursorEffects(true);
+            PauseMenu.PublishPauseState(true);
         }
 
         public void ResumeGame()
@@ -157,6 +164,8 @@ namespace LastFrame.UI
 
             isPaused = false;
             isResuming = false;
+            VolumeSettings.Save();
+            PauseMenu.PublishPauseState(false);
         }
 
         public void OpenOptions()
@@ -194,7 +203,7 @@ namespace LastFrame.UI
             ShowPanel(optionsPanel);
         }
 
-       
+
         public void OpenExitConfirmation()
         {
             if (!isPaused || gameOverStarted ||
@@ -204,7 +213,7 @@ namespace LastFrame.UI
             ShowPanel(confirmExitPanel);
         }
 
-       
+
         public void CancelExit()
         {
             if (!isPaused || gameOverStarted || isResuming)
@@ -213,7 +222,7 @@ namespace LastFrame.UI
             ShowPanel(pausePanel);
         }
 
-       
+
         private void ShowPanel(GameObject panel)
         {
             if (!panel)
@@ -221,6 +230,13 @@ namespace LastFrame.UI
 
             HideAllPanels();
             panel.SetActive(true);
+
+            if (EventSystem.current && Gamepad.current != null)
+            {
+                var first = panel.GetComponentInChildren<Selectable>();
+                if (first)
+                    EventSystem.current.SetSelectedGameObject(first.gameObject);
+            }
         }
 
         private void HideAllPanels()
@@ -238,7 +254,7 @@ namespace LastFrame.UI
                 confirmExitPanel.SetActive(false);
         }
 
-        
+
         public void ReturnToMainMenu()
         {
             if (!isPaused || gameOverStarted || isResuming)
@@ -258,6 +274,8 @@ namespace LastFrame.UI
 
             Time.timeScale = 1f;
             isPaused = false;
+            VolumeSettings.Save();
+            PauseMenu.PublishPauseState(false);
 
             SetFlow.ResetRun();
             SceneManager.LoadScene(SetFlow.MainMenu);
@@ -272,11 +290,17 @@ namespace LastFrame.UI
             HideAllPanels();
             SetCursorEffects(false);
 
-            if (isPaused)
+            bool wasPaused = isPaused;
+            if (wasPaused)
                 Time.timeScale = previousTimeScale;
 
             isPaused = false;
             isResuming = false;
+            if (wasPaused)
+            {
+                VolumeSettings.Save();
+                PauseMenu.PublishPauseState(false);
+            }
         }
 
         private void SetCursorEffects(bool active)
@@ -290,8 +314,14 @@ namespace LastFrame.UI
             if (gameOver)
                 gameOver.OnGameOverStarted -= HandleGameOver;
 
-            if (isPaused && !gameOverStarted)
-                Time.timeScale = previousTimeScale;
+            if (isPaused)
+            {
+                if (!gameOverStarted)
+                    Time.timeScale = previousTimeScale;
+                isPaused = false;
+                VolumeSettings.Save();
+                PauseMenu.PublishPauseState(false);
+            }
         }
     }
 }
