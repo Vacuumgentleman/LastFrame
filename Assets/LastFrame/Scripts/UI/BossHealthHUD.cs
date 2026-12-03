@@ -26,13 +26,6 @@ namespace LastFrame.UI
 
         private void Start()
         {
-            var officialHUD = FindFirstObjectByType<BossHealthHUD>();
-
-            if (officialHUD && officialHUD.isActiveAndEnabled)
-            {
-                enabled = false;
-                return;
-            }
 
             boss = FindFirstObjectByType<BossReplacement>();
 

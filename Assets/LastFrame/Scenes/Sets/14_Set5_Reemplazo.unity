@@ -16550,6 +16550,10 @@ PrefabInstance:
       propertyPath: m_currentLevel
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 4916002788907828903, guid: 862ebacfe5dc8a0459401a3edd6b860f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7076767265430655654, guid: 862ebacfe5dc8a0459401a3edd6b860f, type: 3}
       propertyPath: m_Name
       value: Game HUD
