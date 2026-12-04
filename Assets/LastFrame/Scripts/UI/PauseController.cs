@@ -59,7 +59,7 @@ namespace LastFrame.UI
                 return;
 
             bool keyboardPause = Keyboard.current != null &&
-            Keyboard.current.escapeKey.wasPressedThisFrame;
+            (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.pKey.wasPressedThisFrame); // Esc or P (in browser fullscreen Esc only leaves fullscreen)
 
             bool gamepadPause = Gamepad.current != null &&
                 Gamepad.current.startButton.wasPressedThisFrame;

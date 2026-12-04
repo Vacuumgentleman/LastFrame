@@ -51,6 +51,7 @@ namespace LastFrame.Player // Player scripts of Last Frame
         float m_rotationVelocity; // Helper value for SmoothDampAngle
         int m_speedHash, m_crouchHash; // Animator parameter hashes
         bool m_hasSpeedParam, m_hasCrouchParam; // True if the animator has those parameters
+        bool m_crouchToggled; // Crouch locked on by C (or by Space/gamepad in Toggle mode)
 
         public bool IsCrouching { get; private set; } // True while crouching
         public bool IsRunning { get; private set; } // True while running and moving
@@ -91,17 +92,16 @@ namespace LastFrame.Player // Player scripts of Last Frame
             UpdateAnimator(); // Send values to the animator
         }
 
-        // Decides whether Ollie should be crouching this frame.
+        // Decides whether Ollie should be crouching this frame: Space holds, C toggles (both work at the same time).
         void UpdateCrouchState()
         {
-            bool wantsCrouch = IsCrouching; // Start from the current state
+            if (m_input.CrouchTogglePressedThisFrame) m_crouchToggled = !m_crouchToggled; // C locks or unlocks the crouch
+            if (m_input.CrouchMode == CrouchMode.Toggle && m_input.CrouchPressedThisFrame) m_crouchToggled = !m_crouchToggled; // Space/gamepad in Toggle mode (options)
 
-            if (m_input.CrouchMode == CrouchMode.Hold) // Hold mode
-                wantsCrouch = m_input.CrouchHeld; // Crouch only while the key is held
-            else if (m_input.CrouchPressedThisFrame) // Toggle mode and key just pressed
-                wantsCrouch = !IsCrouching; // Switch state
+            bool held = m_input.CrouchMode == CrouchMode.Hold && m_input.CrouchHeld; // Space/gamepad held in Hold mode
+            bool wantsCrouch = held || m_crouchToggled; // Either one keeps her down
 
-            if (m_input.SprintHeld && m_input.Move != Vector2.zero) wantsCrouch = false; // Running stands Ollie up (same as the demo)
+            if (m_input.SprintHeld && m_input.Move != Vector2.zero) { wantsCrouch = false; m_crouchToggled = false; } // Running stands Ollie up and unlocks the toggle (same as before)
 
             if (!wantsCrouch && IsCrouching && IsCeilingBlocked()) wantsCrouch = true; // Stay crouched under a low obstacle
 

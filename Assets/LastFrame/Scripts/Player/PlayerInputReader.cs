@@ -16,14 +16,15 @@ namespace LastFrame.Player // Player scripts of Last Frame
         const string CrouchModePrefKey = "LastFrame.CrouchMode"; // PlayerPrefs key used by the options menu
 
         [Header("Crouch")] // Inspector group title
-        [Tooltip("Hold: crouch while Ctrl is held. Toggle: press Ctrl to crouch or stand. The options menu can change it with SetCrouchMode().")]
+        [Tooltip("Mode of Space and the gamepad button. Hold: crouch while held. Toggle: press to crouch or stand. C always toggles. The options menu can change it with SetCrouchMode().")]
         [SerializeField] CrouchMode m_crouchMode = CrouchMode.Hold; // Current crouch mode, editable in the Inspector
         [Tooltip("Load the crouch mode saved by the options menu (PlayerPrefs) on start.")]
         [SerializeField] bool m_loadSavedCrouchMode = true; // If true, the saved option overrides the Inspector value
 
         InputAction m_move; // WASD / arrows / left stick
         InputAction m_sprint; // Shift / left stick press
-        InputAction m_crouch; // Ctrl / gamepad east button
+        InputAction m_crouch; // Space / gamepad east button (follows the crouch mode, Hold by default)
+        InputAction m_crouchToggle; // C (always toggles)
         InputAction m_attack; // Left click / gamepad west button
         InputAction m_switchWeapon; // Q / gamepad right shoulder
         InputAction m_interact; // E / gamepad north button (pick up, doors)
@@ -33,6 +34,7 @@ namespace LastFrame.Player // Player scripts of Last Frame
         public bool SprintHeld { get; private set; } // True while the run key is held
         public bool CrouchHeld { get; private set; } // True while the crouch key is held
         public bool CrouchPressedThisFrame { get; private set; } // True only on the frame the crouch key goes down
+        public bool CrouchTogglePressedThisFrame { get; private set; } // True only on the frame C goes down
         public bool AttackPressedThisFrame { get; private set; } // True only on the frame left click goes down
         public bool SwitchWeaponPressedThisFrame { get; private set; } // True only on the frame Q goes down
         public bool InteractPressedThisFrame { get; private set; } // True only on the frame E goes down
@@ -62,9 +64,11 @@ namespace LastFrame.Player // Player scripts of Last Frame
             m_sprint.AddBinding("<Gamepad>/leftStickPress"); // Gamepad stick click
 
             m_crouch = new InputAction("Crouch", InputActionType.Button); // Crouch action
-            m_crouch.AddBinding("<Keyboard>/leftCtrl"); // Left Ctrl (GDD)
-            m_crouch.AddBinding("<Keyboard>/rightCtrl"); // Right Ctrl
+            m_crouch.AddBinding("<Keyboard>/space"); // Space holds (team decision 04/12: Ctrl + W closed the browser tab in WebGL)
             m_crouch.AddBinding("<Gamepad>/buttonEast"); // Gamepad B / Circle
+
+            m_crouchToggle = new InputAction("CrouchToggle", InputActionType.Button); // Crouch toggle action
+            m_crouchToggle.AddBinding("<Keyboard>/c"); // C toggles (team decision 04/12)
 
             m_attack = new InputAction("Attack", InputActionType.Button); // Attack action
             m_attack.AddBinding("<Mouse>/leftButton"); // Left click (GDD)
@@ -87,6 +91,7 @@ namespace LastFrame.Player // Player scripts of Last Frame
             m_move.Enable(); // Start reading movement
             m_sprint.Enable(); // Start reading run
             m_crouch.Enable(); // Start reading crouch
+            m_crouchToggle.Enable(); // Start reading crouch toggle
             m_attack.Enable(); // Start reading attack
             m_switchWeapon.Enable(); // Start reading weapon switch
             m_interact.Enable(); // Start reading interact
@@ -99,12 +104,13 @@ namespace LastFrame.Player // Player scripts of Last Frame
             m_move.Disable(); // Stop reading movement
             m_sprint.Disable(); // Stop reading run
             m_crouch.Disable(); // Stop reading crouch
+            m_crouchToggle.Disable(); // Stop reading crouch toggle
             m_attack.Disable(); // Stop reading attack
             m_switchWeapon.Disable(); // Stop reading weapon switch
             m_interact.Disable(); // Stop reading interact
             m_pointer.Disable(); // Stop reading mouse position
             Move = Vector2.zero; // No movement while disabled
-            SprintHeld = CrouchHeld = CrouchPressedThisFrame = false; // No buttons while disabled
+            SprintHeld = CrouchHeld = CrouchPressedThisFrame = CrouchTogglePressedThisFrame = false; // No buttons while disabled
             AttackPressedThisFrame = SwitchWeaponPressedThisFrame = InteractPressedThisFrame = false; // No attack, switch or interact while disabled
         }
 
@@ -114,6 +120,7 @@ namespace LastFrame.Player // Player scripts of Last Frame
             m_move?.Dispose(); // Release movement action
             m_sprint?.Dispose(); // Release run action
             m_crouch?.Dispose(); // Release crouch action
+            m_crouchToggle?.Dispose(); // Release crouch toggle action
             m_attack?.Dispose(); // Release attack action
             m_switchWeapon?.Dispose(); // Release weapon switch action
             m_interact?.Dispose(); // Release interact action
@@ -127,6 +134,7 @@ namespace LastFrame.Player // Player scripts of Last Frame
             SprintHeld = m_sprint.IsPressed(); // Run key state
             CrouchHeld = m_crouch.IsPressed(); // Crouch key state
             CrouchPressedThisFrame = m_crouch.WasPressedThisFrame(); // Crouch key just pressed
+            CrouchTogglePressedThisFrame = m_crouchToggle.WasPressedThisFrame(); // C just pressed
             AttackPressedThisFrame = m_attack.WasPressedThisFrame(); // Left click just pressed
             SwitchWeaponPressedThisFrame = m_switchWeapon.WasPressedThisFrame(); // Q just pressed
             InteractPressedThisFrame = m_interact.WasPressedThisFrame(); // E just pressed
