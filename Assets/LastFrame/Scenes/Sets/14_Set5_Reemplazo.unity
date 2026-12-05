@@ -12559,6 +12559,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 729248888}
     m_Modifications:
+    - target: {fileID: 2898730661372124645, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 2b7a5d8a75fcc074c9ff8dd40d3f7137, type: 3}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.a
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4140696486474282603, guid: dafa491223f721947981e248735c4c6a, type: 3}
       propertyPath: m_boss
       value: 
@@ -12569,7 +12589,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6684624847466374372, guid: dafa491223f721947981e248735c4c6a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -11
+      value: -10.28
       objectReference: {fileID: 0}
     - target: {fileID: 6684624847466374372, guid: dafa491223f721947981e248735c4c6a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -12577,7 +12597,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6684624847466374372, guid: dafa491223f721947981e248735c4c6a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 56.5
+      value: 55.44
       objectReference: {fileID: 0}
     - target: {fileID: 6684624847466374372, guid: dafa491223f721947981e248735c4c6a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -12607,6 +12627,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6828301773698058989, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6828301773698058989, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6828301773698058989, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6828301773698058989, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6828301773698058989, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6828301773698058989, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6916963749729711779, guid: dafa491223f721947981e248735c4c6a, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4289916415
@@ -12619,13 +12663,42 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 7423425092626798843, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 9073905419026152879, guid: 44f7829fb52a29840a6e6d31f7f20f97, type: 3}
+    - target: {fileID: 7423425092626798843, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7423425092626798843, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7423425092626798843, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8676647898533329762, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2898730661372124645, guid: dafa491223f721947981e248735c4c6a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 1651715959684268987, guid: dafa491223f721947981e248735c4c6a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -28738,6 +28811,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 729248888}
     m_Modifications:
+    - target: {fileID: 1651715959684268987, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 2a124f29a6e22fa4aafdf550b8b175d6, type: 3}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.a
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4140696486474282603, guid: dafa491223f721947981e248735c4c6a, type: 3}
       propertyPath: m_boss
       value: 
@@ -28798,13 +28891,22 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2898730661372124645, guid: dafa491223f721947981e248735c4c6a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 1651715959684268987, guid: dafa491223f721947981e248735c4c6a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -49426,6 +49528,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 729248888}
     m_Modifications:
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b6f9171c61181254c99edcf743b67582, type: 3}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.a
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4140696486474282603, guid: dafa491223f721947981e248735c4c6a, type: 3}
       propertyPath: m_boss
       value: 
@@ -49486,13 +49604,22 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2898730661372124645, guid: dafa491223f721947981e248735c4c6a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 1651715959684268987, guid: dafa491223f721947981e248735c4c6a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -51905,6 +52032,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 729248888}
     m_Modifications:
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 8cf8ecd26ac08474393763af15d0399d, type: 3}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.a
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3052371790817270635, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4140696486474282603, guid: dafa491223f721947981e248735c4c6a, type: 3}
       propertyPath: m_boss
       value: 
@@ -51965,13 +52108,22 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847111911482564543, guid: dafa491223f721947981e248735c4c6a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2898730661372124645, guid: dafa491223f721947981e248735c4c6a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 1651715959684268987, guid: dafa491223f721947981e248735c4c6a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}

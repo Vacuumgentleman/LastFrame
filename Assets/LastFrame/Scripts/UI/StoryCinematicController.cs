@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using LastFrame.Core;
 
 namespace LastFrame.UI
 {
@@ -38,13 +39,27 @@ namespace LastFrame.UI
         private TMP_Text skipHint; // "Mantén Espacio para saltar" with a progress bar
         private float skipHeld; // Seconds held
 
+        [Header("Optional Final Screen")] // From Lau-UI2 (05/12)
+        [SerializeField] private GameObject finalScreen;
+        [SerializeField] private TMP_Text onAirLabel;
+        [SerializeField] private TMP_Text recoveredTapesLabel;
+        [SerializeField] private TMP_Text finalContinueHint;
+
+        [Header("Final Screen Animation")]
+        [SerializeField] private float pulseSpeed = 1.5f;
+        [SerializeField] private float minimumAlpha = 0.55f;
+
         private bool canContinue;
         private bool isLeaving;
+        private bool showingFinalScreen;
 
         private void Start()
         {
             storyGroup.alpha = 0f;
             continueHint.gameObject.SetActive(false);
+
+            if (finalScreen != null)
+                finalScreen.SetActive(false);
 
             skipHint = Instantiate(continueHint, continueHint.transform.parent); // Same look as the continue hint
             skipHint.name = "SkipHint";
@@ -62,6 +77,12 @@ namespace LastFrame.UI
 
         private void Update()
         {
+            if (showingFinalScreen && onAirLabel != null)
+            {
+                float pulse = (Mathf.Sin(Time.unscaledTime * pulseSpeed) + 1f) / 2f;
+                onAirLabel.alpha = Mathf.Lerp(minimumAlpha, 1f, pulse);
+            }
+
             if (isLeaving) return;
 
             bool holding = UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.spaceKey.isPressed; // Hold Space
@@ -98,7 +119,33 @@ namespace LastFrame.UI
                 }
             }
 
-            continueHint.gameObject.SetActive(true);
+            if (finalScreen != null)
+            {
+                yield return Fade(1f, 0f);
+
+                storyIllustration.gameObject.SetActive(false);
+                storyText.transform.parent.gameObject.SetActive(false);
+
+                if (recoveredTapesLabel != null)
+                    recoveredTapesLabel.text = $"Cintas recuperadas: {SetFlow.LastRunTapes}/5";
+
+                if (finalContinueHint != null)
+                    finalContinueHint.gameObject.SetActive(false);
+
+                finalScreen.SetActive(true);
+                showingFinalScreen = true;
+
+                yield return Fade(0f, 1f);
+                yield return new WaitForSecondsRealtime(1.2f);
+
+                if (finalContinueHint != null)
+                    finalContinueHint.gameObject.SetActive(true);
+            }
+            else
+            {
+                continueHint.gameObject.SetActive(true);
+            }
+
             canContinue = true;
         }
 

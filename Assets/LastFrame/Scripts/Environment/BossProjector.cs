@@ -29,6 +29,10 @@ namespace LastFrame.Level // Level pieces of Last Frame
         [SerializeField] Transform m_screen; // Projection point
 
         [Header("Look (placeholder)")]
+        [Header("Projector Sprites")]
+        [SerializeField] Sprite m_readySprite;
+        [SerializeField] Sprite m_activeSprite;
+        [SerializeField] Sprite m_usedSprite;
         [SerializeField] SpriteRenderer m_body; // Empty = child Visual/Sprite
         [SerializeField] SpriteRenderer m_outline; // Empty = child Visual/Outline
         [SerializeField] TextMeshPro m_prompt; // Empty = child Visual/Prompt
@@ -74,8 +78,29 @@ namespace LastFrame.Level // Level pieces of Last Frame
         // Shows the state and listens for E while Ollie is close.
         void Update()
         {
-            if (m_body) m_body.color = Used ? m_usedColor : m_readyColor; // Spent or ready
-            if (m_screenLight) m_screenLight.enabled = Time.time < m_lightUntil; // Memory playing
+
+            bool isProjecting = Time.time < m_lightUntil;
+
+            if (m_body)
+            {
+                Sprite stateSprite = isProjecting
+                    ? m_activeSprite
+                    : (Used ? m_usedSprite : m_readySprite);
+
+                if (stateSprite != null)
+                {
+                    m_body.sprite = stateSprite;
+                    m_body.color = Color.white;
+                }
+                else
+                {
+                    m_body.color = Used ? m_usedColor : m_readyColor;
+                }
+            }
+
+            if (m_screenLight)
+                m_screenLight.enabled = isProjecting;
+
             PlayerInputReader player = FindPlayer(); // Ollie
             bool near = player && IsNear(player.transform.position); // In range?
             string text = Used ? m_usedPrompt : (CanUse ? m_readyPrompt : m_noTapePrompt); // What to say
