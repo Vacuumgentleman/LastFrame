@@ -59,6 +59,9 @@ namespace LastFrame.Level // Level pieces of Last Frame
         public string LockReason => !MemoryTape.HasTapeOfThisSet ? m_lockedPrompt : ExtraLockReason?.Invoke(); // First missing thing
         public bool IsOpen => LockReason == null; // The tape (and the set extra) opens it
 
+        /// <summary>Drops the letter-effect tags from the prompt (set by the 3D door look).</summary>
+        public bool PlainPrompt { get; set; }
+
         // Finds the optional children and hides the prompt and outline.
         void Awake()
         {
@@ -120,7 +123,8 @@ namespace LastFrame.Level // Level pieces of Last Frame
             if (text == m_lastPrompt) return; // Same text
             m_lastPrompt = text; // Remember
             var animator = m_prompt.GetComponent<Febucci.TextAnimatorForUnity.TextMeshPro.TextAnimator_TMP>(); // Optional letter effects
-            if (animator) animator.SetText(text); else m_prompt.text = text; // With or without Text Animator
+            if (PlainPrompt && text != null) text = System.Text.RegularExpressions.Regex.Replace(text, @"</?(bounce|wave|shake|wiggle|rainb|fade|pend|incr|dangle|swing|rot|slide)\b[^>]*>", ""); // Steady letters (05/12: they scattered and could not be read)
+            if (animator) animator.SetText(text); else m_prompt.text = text; // With or without Text Animator (it owns the mesh: never just disable it)
         }
 
         // Shows or hides the outline and the prompt.

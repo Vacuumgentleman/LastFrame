@@ -92,7 +92,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         void OnDestroy()
         {
             if (s_instance == this) s_instance = null; // Unregister
-            if (m_running) { Time.timeScale = m_savedTimeScale; GameplayLock.IsLocked = false; } // Never leave the game frozen
+            if (m_running) { Time.timeScale = m_savedTimeScale; GameplayLock.IsLocked = false; RestoreHud(); } // Never leave the game frozen or the HUD hidden
         }
 
         // ---------- Public API ----------
@@ -133,6 +133,9 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         }
 
         // Tape number = set number in the scene name ("10_Set1_Tutorial" -> 1). 0 if the scene is not a set.
+        // Caption under each memory picture, by set (05/12: asked by the team instead of Vaquera, Detective, Exploradora, Pirata).
+        static readonly string[] k_tapeMemories = { "Recuerdos de producción", "Recuerdo de una investigación", "Recuerdos de una aventura en peligro", "Escape" };
+
         static int TapeNumber()
         {
             var m = System.Text.RegularExpressions.Regex.Match(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, @"Set(\d+)");
@@ -222,8 +225,9 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
 
         IEnumerator TapeSequence(string memory)
         {
-            string subtitle = string.IsNullOrEmpty(memory) ? "La salida se abrió" : "<i>" + memory + "</i>"; // Name of the memory
             int number = TapeNumber(); // 05/12: each tape shows its memory picture
+            if (number >= 1 && number <= k_tapeMemories.Length) memory = k_tapeMemories[number - 1]; // 05/12, fifth pass: what each tape holds (the old character names stay in the scenes)
+            string subtitle = string.IsNullOrEmpty(memory) ? "La salida se abrió" : "<i>" + memory + "</i>"; // Name of the memory
             var picture = number > 0 ? Resources.Load<Texture2D>("Cintas/Cinta_" + number) : null;
             if (picture) yield return MemoryPicture(picture, "<bounce>¡Recuerdo recuperado!</bounce>", "Cinta " + number + (string.IsNullOrEmpty(memory) ? "" : " · " + subtitle), 3.4f);
             else yield return Splash("<bounce>¡Recuerdo recuperado!</bounce>", subtitle, 1.8f); // Card
@@ -304,12 +308,14 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             m_savedTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f; // What to restore
             Time.timeScale = 0f; // Freeze the level
             GameplayLock.IsLocked = true; // No input
+            CollectHud(); // Hidden while the bars are in
         }
 
         void End()
         {
             Time.timeScale = m_savedTimeScale; // Resume
             GameplayLock.IsLocked = false; // Input back
+            RestoreHud(); // HUD back
         }
 
         // ---------- Helpers ----------
@@ -343,6 +349,31 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         {
             m_barTop.anchorMin = new Vector2(0f, 1f - h); // Grows down from the top
             m_barBottom.anchorMax = new Vector2(1f, h); // Grows up from the bottom
+            float k = m_letterbox > 0f ? Mathf.Clamp01(h / m_letterbox) : 0f; // 0 = gameplay, 1 = cinematic
+            for (int i = 0; i < m_hud.Count; i++) if (m_hud[i].group) m_hud[i].group.alpha = m_hud[i].alpha * (1f - k); // HUD fades with the bars
+        }
+
+        // 05/12, fourth pass: in cinematic mode nothing of the HUD may peek past the bars (heart, weapons, tapes).
+        // Every other screen canvas fades out with the bars and comes back when they leave.
+        struct HiddenCanvas { public CanvasGroup group; public float alpha; }
+        readonly List<HiddenCanvas> m_hud = new List<HiddenCanvas>();
+
+        void CollectHud()
+        {
+            m_hud.Clear();
+            foreach (var c in FindObjectsByType<Canvas>())
+            {
+                if (!c.isRootCanvas || c.renderMode == RenderMode.WorldSpace || !c.isActiveAndEnabled) continue;
+                if (c.transform.IsChildOf(transform)) continue; // Our own bars and texts
+                var g = c.GetComponent<CanvasGroup>(); if (!g) g = c.gameObject.AddComponent<CanvasGroup>();
+                m_hud.Add(new HiddenCanvas { group = g, alpha = g.alpha });
+            }
+        }
+
+        void RestoreHud()
+        {
+            foreach (var h in m_hud) if (h.group) h.group.alpha = h.alpha;
+            m_hud.Clear();
         }
 
         float GameplayFov()

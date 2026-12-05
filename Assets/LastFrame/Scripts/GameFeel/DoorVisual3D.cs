@@ -33,6 +33,47 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             m_wasOpen = m_door && m_door.IsOpen; // Already open (editor test)
             m_t = m_wasOpen ? 1f : 0f;
             Apply();
+            HideOldOutlineAndStylePrompt();
+        }
+
+        // 05/12, fourth pass: the yellow outline of the old sprite door lit up in the doorway when Ollie came close,
+        // and the prompt above the door scattered its letters (per-letter effects, default font). The outline object is
+        // only switched off (kept in the prefab); the prompt gets the game font, cream letters and an ink outline.
+        void HideOldOutlineAndStylePrompt()
+        {
+            if (!m_door) return;
+            var outline = m_door.transform.Find("Visual/Outline");
+            if (outline) outline.gameObject.SetActive(false);
+            var promptT = m_door.transform.Find("Visual/Prompt");
+            var prompt = promptT ? promptT.GetComponent<TMPro.TextMeshPro>() : null;
+            if (!prompt) return;
+            m_door.PlainPrompt = true; // Steady letters (Text Animator stays on: it owns the mesh, switching it off drew white blocks)
+            var fonts = UIFonts.Get();
+            if (fonts && fonts.Body) prompt.font = fonts.Body;
+            prompt.fontStyle = TMPro.FontStyles.Normal;
+            prompt.fontSize = 4.5f;
+            prompt.color = new Color(1f, 0.95f, 0.82f);
+            prompt.alignment = TMPro.TextAlignmentOptions.Center;
+            prompt.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
+            UIJuice.Outline(prompt, 0.14f, new Color32(26, 20, 34, 255)); // Thin: a thick outline fills this atlas's letters
+            // It hung behind the door (outside the room, over the wall); now in front of the leaf, facing the camera.
+            Vector3 fwd = m_door.transform.forward; fwd.y = 0f; fwd.Normalize();
+            var ollie = FindAnyObjectByType<LastFrame.Player.PlayerMovement>(); // The level is on Ollie's side of the door
+            if (ollie && Vector3.Dot(ollie.transform.position - m_door.transform.position, fwd) > 0f) fwd = -fwd;
+            Vector3 room = m_door.transform.position - fwd * 0.5f; // Room side of the doorway
+            m_prompt = promptT; m_promptPos = room + Vector3.up * 2.7f;
+            LateUpdate();
+        }
+
+        Transform m_prompt; Vector3 m_promptPos; // Door prompt, pinned in world space
+
+        // The old placeholder root turns to face the camera, which swung the prompt behind the sign: pin it every frame.
+        void LateUpdate()
+        {
+            if (!m_prompt) return;
+            m_prompt.position = m_promptPos;
+            var cam = Camera.main;
+            if (cam) m_prompt.rotation = cam.transform.rotation;
         }
 
         void Update()

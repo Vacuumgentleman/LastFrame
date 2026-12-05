@@ -227,7 +227,10 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 
             // Smell: a rise means a fresher scent node (e.g. Ollie bleeding ink).
             bool smelled = m_smellSenses.DidSmell(m_ollieTarget, m_suspicionAwareness, out float smell, out Vector3 scentPos, out _); // Ollie's trail
-            if (smelled && smell > m_prevSmellAwareness + 0.01f) Investigate(scentPos, EnemyStimulus.Smelled); // Follow the trail
+            // 05/12, fifth pass: a fresher scent node arrives almost every frame on a trail, so the sniffer kept re-aiming at
+            // the trail and never went to what it heard (it looked deaf). A noise, an alarm or a glimpse now wins over the trail.
+            bool busyWithSomethingElse = State == EnemyState.Investigate && LastStimulus != EnemyStimulus.Smelled && LastStimulus != EnemyStimulus.None;
+            if (smelled && smell > m_prevSmellAwareness + 0.01f && !busyWithSomethingElse) Investigate(scentPos, EnemyStimulus.Smelled); // Follow the trail
             m_prevSmellAwareness = smelled ? smell : 0f; // Remember for next frame
         }
 

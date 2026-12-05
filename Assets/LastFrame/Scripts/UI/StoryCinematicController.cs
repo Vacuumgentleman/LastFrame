@@ -115,6 +115,21 @@ namespace LastFrame.UI
             skipHint.fontStyle = FontStyles.Bold; skipHint.color = new Color(1f, 0.95f, 0.85f);
             LastFrame.GameFeel.UIJuice.Outline(skipHint, 0.25f, new Color32(30, 18, 34, 255));
             LastFrame.GameFeel.UIJuice.ContinueHint(continueHint);
+            LiftSubtitles();
+        }
+
+        // 05/12, fifth pass: the subtitle sat at the bottom edge and the bigger "Pulsa cualquier tecla" footer ran into it.
+        // The dark band grows and the line moves up, leaving the footer its own row at the bottom.
+        private void LiftSubtitles()
+        {
+            var band = storyText.transform.parent as RectTransform;
+            if (band && band.name == "SubtitleBackground" && band.sizeDelta.y < 260f) band.sizeDelta = new Vector2(band.sizeDelta.x, 260f);
+            var line = (RectTransform)storyText.transform;
+            line.anchoredPosition = new Vector2(line.anchoredPosition.x, 30f); // Above the band centre, clear of the footer
+            line.sizeDelta = new Vector2(line.sizeDelta.x, Mathf.Max(line.sizeDelta.y, 150f));
+            var hint = (RectTransform)continueHint.transform;
+            hint.sizeDelta = new Vector2(Mathf.Max(hint.sizeDelta.x, 1400f), 60f);
+            hint.anchoredPosition = new Vector2(hint.anchoredPosition.x, 42f);
         }
 
         // Gentle hand-drawn wobble, Ollie in gold.

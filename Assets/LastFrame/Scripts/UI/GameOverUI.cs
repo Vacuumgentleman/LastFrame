@@ -91,6 +91,8 @@ namespace LastFrame.UI
                 ? timeUpColor
                 : erasedColor;
 
+            StyleForReading(); // 05/12, fifth pass
+
             LastFrame.GameFeel.UIJuice.ContinueHint(continueHint); // Readable footer (05/12)
 
             gameObject.SetActive(true);
@@ -100,6 +102,56 @@ namespace LastFrame.UI
         public void Hide()
         {
             gameObject.SetActive(false);
+        }
+
+        // 05/12, fifth pass: the dark brown italic line (default font) sank into the sepia drawing and could not be read.
+        // Now: Last Frame font, cream letters with an ink outline over a soft dark band behind the title and the line.
+        // The drawing and the layout of the panel are not touched; erasedColor stays in the Inspector but is not used.
+        private void StyleForReading()
+        {
+            var fonts = LastFrame.GameFeel.UIFonts.Get();
+            var cream = new Color(1f, 0.95f, 0.82f);
+            var ink = new Color32(26, 20, 34, 255);
+
+            if (fonts && fonts.Body) narrativeText.font = fonts.Body;
+            narrativeText.fontStyle = FontStyles.Normal;
+            narrativeText.fontSize = 40f;
+            narrativeText.color = cream;
+            narrativeText.lineSpacing = 4f;
+            LastFrame.GameFeel.UIJuice.Outline(narrativeText, 0.16f, ink);
+
+            defeatTitle.color = cream;
+            LastFrame.GameFeel.UIJuice.Outline(defeatTitle, 0.2f, ink);
+
+            if (transform.Find("Banda de lectura (auto)")) return; // Already built
+            var band = new GameObject("Banda de lectura (auto)", typeof(RectTransform), typeof(Image));
+            var rt = (RectTransform)band.transform;
+            rt.SetParent(transform, false);
+            rt.SetSiblingIndex(defeatIllustration.transform.GetSiblingIndex() + 1); // Over the drawing, under the texts
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
+            rt.pivot = new Vector2(0.5f, 1f);
+            rt.anchoredPosition = new Vector2(0f, -40f);
+            rt.sizeDelta = new Vector2(1500f, 300f);
+            var image = band.GetComponent<Image>();
+            image.sprite = SoftBand();
+            image.color = new Color(0.1f, 0.07f, 0.12f, 0.72f);
+            image.raycastTarget = false;
+        }
+
+        // A rectangle that fades out toward its edges, so the band has no hard border over the drawing.
+        private static Sprite SoftBand()
+        {
+            const int w = 64, h = 32;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, name = "SoftBand (auto)" };
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float fx = Mathf.Clamp01(Mathf.Min(x, w - 1 - x) / (w * 0.22f));
+                    float fy = Mathf.Clamp01(Mathf.Min(y, h - 1 - y) / (h * 0.35f));
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, fx) * Mathf.SmoothStep(0f, 1f, fy)));
+                }
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f));
         }
     }
 }

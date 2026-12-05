@@ -366,24 +366,38 @@ namespace LastFrame.EditorTools // Editor tools of Last Frame
         // The endless inkwell must read from the top camera: open floor between the crate and the boxes, bigger, a name label and a blue light.
         static void EndlessInkLook(GameObject well)
         {
-            if (!well || well.transform.Find("Luz del tintero")) return;
+            // Second look (05/12): the first one turned on the flat sprite and its outline on top of the 3D inkwell
+            // (black square behind it), the label crossed the bottle and the light washed it pink. Now: only the 3D bottle,
+            // a bit bigger, the label above it in the game font, and a soft blue light.
+            if (!well) return;
             Undo.RecordObject(well.transform, "Inkwell"); well.transform.position = new Vector3(9.7f, 0.04f, 53.2f);
             var visual = well.transform.Find("Visual");
             if (visual)
             {
-                Undo.RecordObject(visual, "Inkwell"); visual.localScale *= 1.5f;
-                foreach (Transform c in visual) if (c.name == "Sprite" || c.name == "Outline" || c.name == "Model3D") { Undo.RecordObject(c.gameObject, "Inkwell"); c.gameObject.SetActive(true); }
+                Undo.RecordObject(visual, "Inkwell"); visual.localScale = Vector3.one * 1.25f;
+                foreach (Transform c in visual)
+                {
+                    if (c.name == "Sprite" || c.name == "Outline") { Undo.RecordObject(c.gameObject, "Inkwell"); c.gameObject.SetActive(false); }
+                    if (c.name == "Model3D") { Undo.RecordObject(c.gameObject, "Inkwell"); c.gameObject.SetActive(true); }
+                }
                 var label = visual.Find("TypeLabel");
                 if (label)
                 {
                     Undo.RecordObject(label.gameObject, "Inkwell"); label.gameObject.SetActive(true);
-                    var tmp = label.GetComponent<TMP_Text>(); if (tmp) { Undo.RecordObject(tmp, "Inkwell"); tmp.text = "TINTA INFINITA"; tmp.color = new Color(0.6f, 0.8f, 1f); }
+                    Undo.RecordObject(label, "Inkwell"); label.localPosition = new Vector3(0f, 2.2f, -1.5f);
+                    var tmp = label.GetComponent<TMP_Text>();
+                    if (tmp)
+                    {
+                        Undo.RecordObject(tmp, "Inkwell"); tmp.text = "Tinta infinita"; tmp.color = new Color(0.78f, 0.9f, 1f); tmp.fontStyle = FontStyles.Bold;
+                        var fonts = AssetDatabase.LoadAssetAtPath<UIFonts>(k_fontsAsset); if (fonts && fonts.Body) tmp.font = fonts.Body;
+                    }
                 }
             }
-            var lg = new GameObject("Luz del tintero"); Undo.RegisterCreatedObjectUndo(lg, "Inkwell");
-            lg.transform.SetParent(well.transform, false); lg.transform.localPosition = new Vector3(0f, 1.6f, 0f);
-            var l = lg.AddComponent<Light>(); l.type = LightType.Point; l.range = 3.5f; l.intensity = 2.5f; l.color = new Color(0.45f, 0.65f, 1f);
-            s_log.Add($"  endless inkwell: open floor at {well.transform.position}, bigger, label and light");
+            var lt = well.transform.Find("Luz del tintero");
+            if (!lt) { var lg = new GameObject("Luz del tintero"); Undo.RegisterCreatedObjectUndo(lg, "Inkwell"); lg.transform.SetParent(well.transform, false); lg.AddComponent<Light>(); lt = lg.transform; }
+            lt.localPosition = new Vector3(0f, 1.2f, 0f);
+            var l = lt.GetComponent<Light>(); Undo.RecordObject(l, "Inkwell"); l.type = LightType.Point; l.range = 2.2f; l.intensity = 0.9f; l.color = new Color(0.55f, 0.72f, 1f);
+            s_log.Add($"  endless inkwell look: 3D bottle only, label above, soft light");
         }
 
         static void EnsureFolder(string path)

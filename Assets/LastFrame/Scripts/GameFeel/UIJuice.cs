@@ -62,7 +62,9 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         public static void Outline(TMP_Text text, float width, Color color)
         {
             if (!text || !text.font) return;
-            if (!text.fontSharedMaterial) text.fontSharedMaterial = text.font.material; // Never enabled yet
+            var shared = text.fontSharedMaterial;
+            if (!shared || (shared.HasProperty(ShaderUtilities.ID_MainTex) && shared.GetTexture(ShaderUtilities.ID_MainTex) != text.font.atlasTexture))
+                text.fontSharedMaterial = text.font.material; // Never enabled yet, or the font was just swapped (the old atlas drew white blocks)
             var mat = text.fontMaterial; // Instance for this text only
             if (!mat) return;
             mat.EnableKeyword(ShaderUtilities.Keyword_Outline);

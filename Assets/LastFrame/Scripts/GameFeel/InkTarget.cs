@@ -63,11 +63,11 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             var popups = FeelPopups.Instance; var fonts = UIFonts.Get();
             if (fonts && fonts.Body) m_hintText.font = fonts.Body; else if (popups && popups.Font) m_hintText.font = popups.Font;
             m_hintText.fontSize = 3.2f; m_hintText.alignment = TextAlignmentOptions.Center; m_hintText.textWrappingMode = TextWrappingModes.NoWrap;
-            m_hintText.color = new Color(0.55f, 0.75f, 1f); LastFrame.GameFeel.UIJuice.Outline(m_hintText, 0.22f, new Color32(20, 14, 28, 255));
+            m_hintText.color = new Color(0.55f, 0.75f, 1f); LastFrame.GameFeel.UIJuice.Outline(m_hintText, 0.14f, new Color32(20, 14, 28, 255));
             m_hintText.rectTransform.sizeDelta = new Vector2(8f, 1.5f);
             var anim = hg.AddComponent<Febucci.TextAnimatorForUnity.TextMeshPro.TextAnimator_TMP>();
             if (UIJuice.Settings) anim.sharedSettings = UIJuice.Settings; else if (popups && popups.AnimatorSettings) anim.sharedSettings = popups.AnimatorSettings;
-            anim.SetText(m_hint);
+            anim.SetText(m_hint.Replace("<bounce>", "<bounce a=0.2>")); // 05/12: the full bounce scattered the letters next to the door
             hg.SetActive(false);
             m_hitFeedback = BuildFeedback();
             SetLit(0.18f); // Dim until hit

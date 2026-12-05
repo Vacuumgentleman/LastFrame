@@ -120,7 +120,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         void HandleSign(InkTarget sign)
         {
             string missing = MissingWeapon();
-            Hint(missing == null ? "<rainb>¡La salida se abrió!</rainb>" : "<bounce>¡Al aire!</bounce>  " + missing, m_goodColor);
+            Hint(missing == null ? "<bounce>¡La salida se abrió!</bounce>" : "<bounce>¡Al aire!</bounce>  " + missing, m_goodColor);
         }
 
         // Near the exit for the first time (05/12, second pass): show with the camera how to get out —
@@ -175,7 +175,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         IEnumerator Praise()
         {
             yield return new WaitForSecondsRealtime(0.7f); // After "¡Borrado!"
-            Hint("<rainb>¡Así se hace!</rainb>", m_goodColor); // Well done
+            Hint("<bounce>¡Así se hace!</bounce>", m_goodColor); // Well done
         }
 
         void Hint(string text) => Hint(text, m_hintColor);
