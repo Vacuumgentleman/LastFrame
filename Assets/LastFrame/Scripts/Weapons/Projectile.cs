@@ -32,6 +32,14 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
         }
 
         // Calls OnHit once on the first collision.
+        /// <summary>Hits once (collision or aim assist). Later calls do nothing.</summary>
+        protected void HitOnce(Collider other, Vector3 point)
+        {
+            if (m_hasHit) return; // Already handled
+            m_hasHit = true; // Mark as handled
+            OnHit(other, point); // Child decides what happens
+        }
+
         void OnCollisionEnter(Collision collision)
         {
             if (m_hasHit) return; // Already handled

@@ -34,13 +34,14 @@ namespace LastFrame.UI
 
             bool hasRank = !string.IsNullOrEmpty(rank);
 
-            rankValue.text = hasRank ? rank : "";
+            LastFrame.GameFeel.UIJuice.SetText(rankValue, hasRank ? "<bounce>" + rank + "</bounce>" : "");
             rankContainer.SetActive(hasRank);
 
-            continueHint.text =
-                "Pulsa cualquier tecla para continuar";
+            LastFrame.GameFeel.UIJuice.ContinueHint(continueHint); // Readable footer (05/12)
 
             gameObject.SetActive(true);
+            LastFrame.GameFeel.UIJuice.Pop(timeValue.transform); LastFrame.GameFeel.UIJuice.Pop(detectionValue.transform); LastFrame.GameFeel.UIJuice.Pop(enemiesValue.transform); // Numbers stamp in (Feel)
+            if (hasRank) LastFrame.GameFeel.UIJuice.Pop(rankValue.transform, 1.4f, 0.55f); // Rank stamp
         }
 
         public void Hide()

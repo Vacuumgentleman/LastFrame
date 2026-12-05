@@ -9,7 +9,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
 {
     /// <summary>
     /// Order of the sets and what Ollie keeps between them (issue #10, first step of the GameManager #5).
-    /// GDD: set 1 is the tutorial, sets 2, 3 and 4 come in random order (6 runs), set 5 is always the last one.
+    /// Fixed order (team decision 05/12): 1 tutorial -> 2 -> 3 -> 4 -> 5 boss. The old random order of sets 2-4 stays behind k_randomMiddleSets.
     /// Ink is kept from set to set (GDD) and the tapes count for the HUD film counter (x/5).
     /// Static on purpose: it must survive scene loads. When the GameManager (#5) exists it can call these methods.
     /// </summary>
@@ -17,7 +17,8 @@ namespace LastFrame.Core // Shared scripts of Last Frame
     {
         public const string FirstSet = "10_Set1_Tutorial"; // Tutorial
         public const string LastSet = "14_Set5_Reemplazo"; // The Replacement
-        static readonly string[] k_middleSets = { "11_Set2_Props", "12_Set3_Iluminado", "13_Set4_Camaras" }; // Random order
+        static readonly string[] k_middleSets = { "11_Set2_Props", "12_Set3_Iluminado", "13_Set4_Camaras" }; // Played in this order
+        static readonly bool k_randomMiddleSets = false; // True = old GDD shuffle of sets 2-4 (kept, not deleted)
         static readonly string[] k_afterLastSet = { "21_Ending", "22_Results", "01_MainMenu" }; // First one in Build Settings wins
         public const string MainMenu = "01_MainMenu"; // Game over goes back here (GDD)
 
@@ -82,15 +83,15 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             SceneManager.LoadScene(next); // Go
         }
 
-        // Random order: set 1, then sets 2-4 shuffled, then set 5. If the game started in a middle set (editor), that set goes first.
+        // Run order: set 1, then sets 2-4 (fixed, or shuffled if k_randomMiddleSets), then set 5. If the game started in a middle set (editor), that set goes first.
         static void BuildOrder(string current)
         {
             var middle = new List<string>(k_middleSets); // Sets to shuffle
             s_order = new List<string>(); // New run
             if (current == FirstSet || !IsSet(current)) s_order.Add(FirstSet); // Normal start
             else if (middle.Remove(current)) s_order.Add(current); // Started in a middle set from the editor
-            for (int i = middle.Count - 1; i > 0; i--) { int j = Random.Range(0, i + 1); (middle[i], middle[j]) = (middle[j], middle[i]); } // Fisher-Yates shuffle
-            if (current != LastSet) s_order.AddRange(middle); // Random middle sets
+            if (k_randomMiddleSets) for (int i = middle.Count - 1; i > 0; i--) { int j = Random.Range(0, i + 1); (middle[i], middle[j]) = (middle[j], middle[i]); } // Fisher-Yates shuffle
+            if (current != LastSet) s_order.AddRange(middle); // Middle sets
             s_order.Add(LastSet); // Always last
             Debug.Log("[SetFlow] Run order: " + string.Join(" -> ", s_order)); // Debug
         }

@@ -63,7 +63,7 @@ namespace LastFrame.Audio // Sound of Last Frame
         float m_musicTarget, m_chaseTarget, m_ambienceTarget; // Fade targets (0-1 of their volume)
         Transform m_ollie; PlayerMovement m_movement; CharacterController m_ollieController; // Ollie (steps, distance)
         float m_stepTimer; // Time to her next step
-        readonly HashSet<int> m_hooked = new HashSet<int>(); // Objects already listened to
+        readonly HashSet<Object> m_hooked = new HashSet<Object>(); // Objects already listened to
         readonly Dictionary<EnemyAI, EnemyState> m_enemyStates = new Dictionary<EnemyAI, EnemyState>(); // Last state per guard
         readonly Dictionary<EnemyAI, float> m_enemyStepTimers = new Dictionary<EnemyAI, float>(); // Guards' step timers
         float m_nextScan; // Next look for new objects (reinforcements, runtime UI)
@@ -249,7 +249,7 @@ namespace LastFrame.Audio // Sound of Last Frame
 
         // ---------- Hooks to scene objects ----------
 
-        bool Hook(Object o) => o && m_hooked.Add(o.GetInstanceID()); // True the first time
+        bool Hook(Object o) => o && m_hooked.Add(o); // True the first time
 
         void ScanScene()
         {

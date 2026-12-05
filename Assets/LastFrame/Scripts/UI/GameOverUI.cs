@@ -68,7 +68,7 @@ namespace LastFrame.UI
                 ) * 0.5f;
 
                 continueHint.alpha = Mathf.Lerp(
-                    minimumHintAlpha, 1f, pulse
+                    Mathf.Max(minimumHintAlpha, 0.8f), 1f, pulse // Never fades out of sight (05/12)
                 );
             }
         }
@@ -79,22 +79,22 @@ namespace LastFrame.UI
                 ? timeUpSprite
                 : erasedSprite;
 
-            defeatTitle.text = byTime
-                ? "SE ACABÓ EL TIEMPO"
-                : "BORRADA";
+            LastFrame.GameFeel.UIJuice.SetText(defeatTitle, byTime
+                ? "<wave a=0.5>¡SE ACABÓ EL TIEMPO!</wave>"
+                : "<shake a=0.6>¡BORRADA!</shake>"); // Animated title (Text Animator, moves while paused)
 
-            narrativeText.text = byTime
-                ? "La última puerta se cerró...\ny el estudio quedó en silencio."
-                : "Borraron sus trazos...\ny el estudio continuó dibujando sin ella.";
+            LastFrame.GameFeel.UIJuice.SetText(narrativeText, byTime
+                ? "<wiggle a=0.15>" + "La última puerta se cerró...\ny el estudio quedó en silencio." + "</wiggle>"
+                : "<wiggle a=0.15>" + "Borraron sus trazos...\ny el estudio continuó dibujando sin ella." + "</wiggle>"); // Gentle hand-drawn wobble
 
             narrativeText.color = byTime
                 ? timeUpColor
                 : erasedColor;
 
-            continueHint.text =
-                "Pulsa cualquier tecla para continuar";
+            LastFrame.GameFeel.UIJuice.ContinueHint(continueHint); // Readable footer (05/12)
 
             gameObject.SetActive(true);
+            LastFrame.GameFeel.UIJuice.Pop(defeatTitle.transform, 1.25f, 0.45f); // Title stamps in (Feel)
         }
 
         public void Hide()
