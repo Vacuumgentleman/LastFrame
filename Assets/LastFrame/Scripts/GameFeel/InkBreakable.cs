@@ -20,6 +20,8 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         [SerializeField] BreakWith m_breakWith = BreakWith.Ink; // Set 1 boxes: Corrector (second pass)
         [SerializeField, Min(1)] int m_hits = 1; // Hits needed
         [SerializeField] Transform m_visual; // What wobbles and disappears (empty = first child)
+        [Tooltip("05/12: optional pickup left where the stack breaks (heart, ink...).")]
+        [SerializeField] GameObject m_dropOnBreak; // PF_Pickup_Heart / PF_Pickup_Ink
 
         public bool IsBroken { get; private set; } // True once broken
         public BreakWith Needs => m_breakWith; // Read by the tutorial hints
@@ -47,7 +49,16 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             }
             m_hits--;
             if (m_hits > 0) { m_hitFeedback.PlayFeedbacks(transform.position, 1f); return; }
+            Break();
+        }
+
+        /// <summary>Breaks it whatever hit it (the boss charging into it, scripted events).</summary>
+        public void Smash() { if (!IsBroken) Break(); }
+
+        void Break()
+        {
             IsBroken = true;
+            if (m_dropOnBreak) Instantiate(m_dropOnBreak, new Vector3(transform.position.x, 0f, transform.position.z), Quaternion.identity); // Reward inside
             m_breakFeedback.PlayFeedbacks(transform.position, 1f);
             foreach (var c in GetComponentsInChildren<Collider>()) c.enabled = false; // Path free
             var obstacle = GetComponent<NavMeshObstacle>(); if (obstacle) obstacle.enabled = false;

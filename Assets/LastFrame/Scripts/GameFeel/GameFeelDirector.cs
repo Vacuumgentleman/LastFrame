@@ -52,7 +52,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         Transform m_ollieVisual; // Billboard root that squashes
         SpriteRenderer m_ollieSprite; // Drawing that flashes
 
-        MMF_Player m_stun, m_hurt, m_death, m_kill, m_takedown, m_detected, m_crouch, m_stand, m_swing, m_penShot, m_pickup, m_bossHit; // Feel players
+        MMF_Player m_stun, m_hurt, m_death, m_kill, m_takedown, m_detected, m_crouch, m_stand, m_swing, m_penShot, m_pickup, m_bossHit, m_bossImpact, m_bossImpactHeavy, m_bossRoar; // Feel players
         readonly HashSet<EnemyAI> m_hookedEnemies = new HashSet<EnemyAI>(); // Enemies already listened to
         float m_nextScan; // Next search for new enemies
         float m_lastMissPopup; // Avoids spamming the same hint
@@ -329,6 +329,22 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             AddShake(m_bossHit, 0.4f, 3f, 28f);
             AddChromatic(m_bossHit, 0.4f, 1f);
             m_bossHit.Initialization();
+
+            // 05/12 boss fight (BossMoveset): a swing or spear landing, a hit on Ollie or a charge into a wall, the roar between phases.
+            m_bossImpact = NewPlayer(Holder("Feel · Boss impact"));
+            AddShake(m_bossImpact, 0.18f, 1.2f, 30f);
+            m_bossImpact.Initialization();
+            m_bossImpactHeavy = NewPlayer(Holder("Feel · Boss impact heavy"));
+            AddFreeze(m_bossImpactHeavy, 0.06f);
+            AddShake(m_bossImpactHeavy, 0.35f, 2.6f, 26f);
+            AddChromatic(m_bossImpactHeavy, 0.3f, 0.7f);
+            m_bossImpactHeavy.Initialization();
+            m_bossRoar = NewPlayer(Holder("Feel · Boss roar"));
+            AddShake(m_bossRoar, 1.1f, 2.2f, 18f);
+            AddZoom(m_bossRoar, -5f, 0.8f);
+            AddChromatic(m_bossRoar, 0.9f, 0.8f);
+            AddVignette(m_bossRoar, 1.2f, 0.4f, new Color(0.55f, 0.08f, 0.1f));
+            m_bossRoar.Initialization();
         }
 
         GameObject Holder(string name)
@@ -435,5 +451,11 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
 
         /// <summary>Plays a short "something happened here" punch (used by cinematics and the tutorial).</summary>
         public void PunchAt(Vector3 position) => Play(m_pickup, position); // Reuse the pickup punch
+
+        /// <summary>Boss fight: a blow lands (heavy = it hit Ollie or slammed a wall).</summary>
+        public void BossImpact(Vector3 position, bool heavy) => Play(heavy ? m_bossImpactHeavy : m_bossImpact, position);
+
+        /// <summary>Boss fight: the roar between phases.</summary>
+        public void BossRoar(Vector3 position) => Play(m_bossRoar, position);
     }
 }

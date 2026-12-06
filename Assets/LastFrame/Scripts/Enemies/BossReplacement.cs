@@ -49,6 +49,10 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         [SerializeField] SpriteRenderer m_sprite; // Feedback
         [SerializeField] Color m_hurtColor = new Color(0.4f, 0.35f, 0.9f); // Ink blue flash
         [SerializeField] Color m_stunColor = new Color(0.5f, 0.58f, 0.95f); // Projector-light blue while hypnotized
+        [Tooltip("05/12: Osqui's boned boss. When set, hurt / stun tints go to the whole rig and the death clip plays before the dissolve.")]
+        [SerializeField] BossRigAnimator m_rig; // Animated boss (empty = old flat sprite)
+        [Tooltip("05/12: attacks, phases, roar and intro of the fight. Empty = fights like a guard with more health.")]
+        [SerializeField] BossMoveset m_moveset; // Fight choreography
 
         float m_invulnerableUntil; // Time when it can take damage again
         float m_stunnedUntil; // Time when the stun ends
@@ -73,11 +77,20 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public event Action OnDefeated; // Last tape and ending (#12)
         public event Action<int> OnReinforcementsCalled; // Guards called (HUD hint, sound)
 
+        public UnityEngine.AI.NavMeshAgent NavAgent => Agent; // For BossMoveset
+        public float PhaseChaseSpeed => ChaseSpeed; // Speed of the current phase
+        public float PhaseAttackCooldown => AttackCooldown; // Cooldown of the current phase
+        public void KeepHunting(Transform target) => KeepChasing(target); // BossMoveset: always knows where Ollie is
+
+        protected override float DissolveDelay => m_rig && m_rig.HasDeathClip ? m_rig.DeathTime + 0.4f : 0f; // Death clip, then the puddle
+
         // Full health and first phase.
         protected override void Awake()
         {
             base.Awake(); // Enemy setup (senses, agent)
             Health = m_maxHealth; // Full
+            if (!m_rig) m_rig = GetComponentInChildren<BossRigAnimator>(true); // Animated boss, if any
+            if (!m_moveset) m_moveset = GetComponent<BossMoveset>(); // Fight choreography, if any
             if (!m_sprite) m_sprite = GetComponentInChildren<SpriteRenderer>(); // Default drawing
             if (m_sprite) m_baseColor = m_sprite.color; // Rest color
             UpdatePhase(); // Phase 0
@@ -96,6 +109,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (m_frozeAgent && Agent && Agent.isOnNavMesh) { Agent.isStopped = false; m_frozeAgent = false; } // Resume once after a stun
             if (m_goingToWatch) { WalkToProjection(); return; } // Drawn by the memory: ignores Ollie on the way
             Tint(Time.time < m_invulnerableUntil ? m_hurtColor : m_baseColor); // Flash after a hit
+            if (m_moveset && m_moveset.TickFight()) return; // The fight drives it (attacks, roar)
             base.Update(); // Patrol / investigate / chase
         }
 
@@ -103,6 +117,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public void Stun(float seconds)
         {
             if (IsDefeated || seconds <= 0f) return; // Nothing to do
+            if (m_moveset) m_moveset.Interrupt(); // Any attack is cut
             m_stunnedUntil = Mathf.Max(m_stunnedUntil, Time.time + seconds); // Extend, never shorten
             OnStunned?.Invoke(seconds); // Listeners
         }
@@ -111,6 +126,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public void WatchProjection(Vector3 screenPoint, float seconds)
         {
             if (IsDefeated || seconds <= 0f) return; // Nothing to do
+            if (m_moveset) m_moveset.Interrupt(); // The memory beats any attack
             m_watchPoint = screenPoint; // Destination
             m_watchSeconds = seconds; // Stun once there
             m_watchGiveUpAt = Time.time + m_watchWalkTimeout; // Safety
@@ -174,12 +190,13 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             int called = Mathf.Min(count, guards.Count); // As many as exist
             for (int i = 0; i < called; i++) guards[i].HearAlarm(target); // Go to Ollie
             Debug.Log($"[BossReplacement] called {called} reinforcements", this); // Console
-            OnReinforcementsCalled?.Invoke(called); // Listeners
+            if (called > 0) OnReinforcementsCalled?.Invoke(called); // Listeners (05/12: none left after the arena door rule, so no call sound)
         }
 
         // Beaten: drops the last tape and dissolves like any enemy.
         void Defeat()
         {
+            if (m_moveset) m_moveset.Interrupt(); // No more attacks
             if (m_dropOnDefeat) Instantiate(m_dropOnDefeat, new Vector3(transform.position.x, 0f, transform.position.z), Quaternion.identity); // Last tape
             OnDefeated?.Invoke(); // Ending (#12)
             Debug.Log("[BossReplacement] defeated", this); // Console
@@ -189,6 +206,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         // Tints the drawing (no-op without a sprite).
         void Tint(Color c)
         {
+            if (m_rig) { m_rig.SetTint(c == m_baseColor ? Color.white : c); return; } // Whole rig
             if (m_sprite && m_sprite.color != c) m_sprite.color = c; // Apply only on change
         }
     }

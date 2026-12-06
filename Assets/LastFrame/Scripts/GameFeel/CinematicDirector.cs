@@ -135,6 +135,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         // Tape number = set number in the scene name ("10_Set1_Tutorial" -> 1). 0 if the scene is not a set.
         // Caption under each memory picture, by set (05/12: asked by the team instead of Vaquera, Detective, Exploradora, Pirata).
         static readonly string[] k_tapeMemories = { "Recuerdos de producción", "Recuerdo de una investigación", "Recuerdos de una aventura en peligro", "Escape" };
+        const string k_lastTapeMemory = "Te sientes completa"; // Tape 5 (El Reemplazo drops it)
 
         static int TapeNumber()
         {
@@ -184,6 +185,13 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             yield return Shot(look - dir * m_shotDistance * distanceScale, look, caption, hold); // Frame it
         }
 
+        /// <summary>05/12: fades the whole screen to black (before loading the ending from a sequence).</summary>
+        public IEnumerator FadeToBlack(float seconds)
+        {
+            for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime) { m_fade.alpha = Mathf.Clamp01(t / seconds); yield return null; }
+            m_fade.alpha = 1f;
+        }
+
         /// <summary>Back to the gameplay camera (the blend runs while still paused).</summary>
         public IEnumerator ReturnToPlayer()
         {
@@ -227,8 +235,11 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         {
             int number = TapeNumber(); // 05/12: each tape shows its memory picture
             if (number >= 1 && number <= k_tapeMemories.Length) memory = k_tapeMemories[number - 1]; // 05/12, fifth pass: what each tape holds (the old character names stay in the scenes)
+            else if (number == k_tapeMemories.Length + 1) memory = k_lastTapeMemory; // 05/12: the boss tape said "Vaquera" (old name in its prefab)
             string subtitle = string.IsNullOrEmpty(memory) ? "La salida se abrió" : "<i>" + memory + "</i>"; // Name of the memory
-            var picture = number > 0 ? Resources.Load<Texture2D>("Cintas/Cinta_" + number) : null;
+            // 05/12: the picture files were numbered backwards (Cinta_4 = bocetos de producción ... Cinta_1 = escape en helicóptero), so tape N shows Cinta_(5-N). The files stay as they are.
+            int pictureNumber = number >= 1 && number <= k_tapeMemories.Length ? k_tapeMemories.Length + 1 - number : number;
+            var picture = number > 0 ? Resources.Load<Texture2D>("Cintas/Cinta_" + pictureNumber) : null;
             if (picture) yield return MemoryPicture(picture, "<bounce>¡Recuerdo recuperado!</bounce>", "Cinta " + number + (string.IsNullOrEmpty(memory) ? "" : " · " + subtitle), 3.4f);
             else yield return Splash("<bounce>¡Recuerdo recuperado!</bounce>", subtitle, 1.8f); // Card
             var door = FindAnyObjectByType<SetDoor>(); // Exit of the set

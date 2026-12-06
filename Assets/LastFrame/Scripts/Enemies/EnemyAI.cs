@@ -415,6 +415,15 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             StartCoroutine(Dissolve());
         }
 
+        // 05/12: the boss fight (BossMoveset) always knows where Ollie is: keeps the "!" state, the HUD eye and the chase tint.
+        protected void KeepChasing(Transform target)
+        {
+            if (!target || State == EnemyState.Dead) return;
+            m_target = target; m_targetPosition = target.position; m_lastSeenTime = Time.time;
+            if (State != EnemyState.Chase) { State = EnemyState.Chase; OnStateChanged?.Invoke(State); } // No GoTo: the moveset moves it
+        }
+
+        protected virtual float DissolveDelay => 0f; // 05/12: seconds before flattening (the boss plays its death clip first)
         protected NavMeshAgent Agent => m_agent; // For derived enemies (stop it while stunned)
         protected float ChaseSpeed { get => m_chaseSpeed; set => m_chaseSpeed = value; } // Boss phases make it faster
         protected float AttackCooldown { get => m_attackCooldown; set => m_attackCooldown = value; } // Boss phases hit more often
@@ -426,6 +435,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_senses.enabled = false; // Stop sensing
             if (m_hearingSenses) m_hearingSenses.enabled = false; // Stop hearing too
             if (m_smellSenses) m_smellSenses.enabled = false; // Stop smelling too
+            if (DissolveDelay > 0f) yield return new WaitForSeconds(DissolveDelay); // Let a death animation play
             Vector3 start = transform.localScale; // Normal size
             Vector3 end = new Vector3(start.x * 1.3f, 0.05f, start.z * 1.3f); // Puddle size
             float t = 0f; // Animation time
