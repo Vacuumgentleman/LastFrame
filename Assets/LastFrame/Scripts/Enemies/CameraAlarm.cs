@@ -22,6 +22,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         [SerializeField] float m_repeatTime = 2f; // Re-send interval
         [Tooltip("Seconds the camera must keep seeing Ollie before it calls anyone (time to step out of its view).")]
         [SerializeField] float m_confirmTime = 1f; // A glance is not an alarm
+        [Tooltip("05/12, fourth pass: cameras detected too slowly. Fraction of the original time they need: scales both the Senses awareness they need and the confirm time (1 = old behaviour).")]
+        [SerializeField, Range(0.1f, 1f)] float m_detectionTimeScale = 0.4f; // Faster cameras
         [Tooltip("No alarm while Ollie is still this close to where the level starts (meters). Tests found a P3 camera that watched the spawn point and got her erased before the player touched anything.")]
         [SerializeField] float m_safeStartRadius = 5f; // Spawn safe zone
         [Tooltip("Red light on the camera (optional): dim while watching, bright while it sees Ollie, blinking after an alarm.")]
@@ -61,11 +63,11 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         {
             if (m_sentry == null) return; // Nothing to read
             // Only Ollie counts: SomethingWasDetected is true for any target the camera sees (also other guards), which sent guards after her when she was not even in view
-            bool detecting = ((MonoBehaviour)m_sentry).isActiveAndEnabled && m_senses && m_ollieTarget && m_senses.DidSee(m_ollieTarget, Mathf.Max(1, Mathf.RoundToInt(m_sentry.RequiredAwarness())), out _, out _, out _); // Camera sees her
+            bool detecting = ((MonoBehaviour)m_sentry).isActiveAndEnabled && m_senses && m_ollieTarget && m_senses.DidSee(m_ollieTarget, Mathf.Max(1, Mathf.RoundToInt(m_sentry.RequiredAwarness() * m_detectionTimeScale)), out _, out _, out _); // Camera sees her (sooner)
             m_wasDetecting = detecting; // Remember for next frame (debug)
             m_seenFor = detecting ? m_seenFor + Time.deltaTime : 0f; // Continuous sighting
             UpdateLed(detecting); // Red light: dim, bright while it sees her, blinking after an alarm
-            if (!detecting || m_seenFor < m_confirmTime) return; // Quiet, or only a glance so far
+            if (!detecting || m_seenFor < m_confirmTime * m_detectionTimeScale) return; // Quiet, or only a glance so far
             if (Time.time < m_nextAlarmTime) return; // Already sent recently (also when detection flickers on and off)
 
             if (!m_ollie) { var ollie = FindAnyObjectByType<PlayerMovement>(); if (ollie) { m_ollie = ollie.transform; m_ollieStart = m_ollie.position; } } // Find Ollie once
@@ -83,7 +85,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (!m_led) return; // No light model
             if (m_ledBlock == null) m_ledBlock = new MaterialPropertyBlock(); // Reused
             float level = 0.55f; // Idle glow (visible from the top-down camera)
-            if (seeing) level = Mathf.Lerp(0.6f, 1f, Mathf.Clamp01(m_seenFor / Mathf.Max(0.01f, m_confirmTime))); // Confirming
+            if (seeing) level = Mathf.Lerp(0.6f, 1f, Mathf.Clamp01(m_seenFor / Mathf.Max(0.01f, m_confirmTime * m_detectionTimeScale))); // Confirming
             if (Time.time < m_nextAlarmTime && m_nextAlarmTime > 0f) level = Mathf.Repeat(Time.time * 6f, 1f) < 0.5f ? 1.3f : 0.35f; // Alarm blink
             Color c = new Color(1f, 0.12f, 0.1f) * level; // Red
             m_ledBlock.SetColor("_BaseColor", c); m_ledBlock.SetColor("_Color", c); m_ledBlock.SetColor("_EmissionColor", c * 2f); // URP Lit / Unlit / emission

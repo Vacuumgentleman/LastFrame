@@ -9,7 +9,8 @@ namespace LastFrame.Level // Level pieces of Last Frame
     /// <summary>
     /// A film projector in set 5 (boss fight, option A, issue #11). Ollie presses E to play one of her memories:
     /// El Reemplazo walks to the screen, stands hypnotized for a few seconds and can take one hit (BossReplacement).
-    /// Single use: each projector is one phase of the fight. The visual is a placeholder (art goes in the same slots).
+    /// 05/12: a projector is spent only when the boss takes a hit during its memory. A missed memory recharges after
+    /// m_rechargeSeconds (or at once with Recharge(), e.g. an ink button), so the fight can always be finished.
     /// </summary>
     public class BossProjector : MonoBehaviour // Memory projector
     {
@@ -21,6 +22,9 @@ namespace LastFrame.Level // Level pieces of Last Frame
         [SerializeField] string m_readyPrompt = "E · Proyectar recuerdo"; // Ready
         [SerializeField] string m_noTapePrompt = "Necesitas una cinta"; // No tape left
         [SerializeField] string m_usedPrompt = ""; // Already played (empty = no prompt)
+        [Tooltip("05/12: seconds before a missed memory can be played again.")]
+        [SerializeField] float m_rechargeSeconds = 5f; // Retry time after a miss
+        [SerializeField] string m_rechargingPrompt = "Rebobinando…"; // While it recharges
 
         [Header("Links")]
         [Tooltip("Empty = the first boss in the scene.")]
@@ -29,6 +33,10 @@ namespace LastFrame.Level // Level pieces of Last Frame
         [SerializeField] Transform m_screen; // Projection point
 
         [Header("Look (placeholder)")]
+        [Header("Projector Sprites")]
+        [SerializeField] Sprite m_readySprite;
+        [SerializeField] Sprite m_activeSprite;
+        [SerializeField] Sprite m_usedSprite;
         [SerializeField] SpriteRenderer m_body; // Empty = child Visual/Sprite
         [SerializeField] SpriteRenderer m_outline; // Empty = child Visual/Outline
         [SerializeField] TextMeshPro m_prompt; // Empty = child Visual/Prompt
@@ -44,6 +52,10 @@ namespace LastFrame.Level // Level pieces of Last Frame
         static PlayerInputReader s_player; // Ollie (cached)
         static int s_used; // Projectors used in this scene (for the tape rule)
         float m_lightUntil; // Time when the screen light goes off
+        static BossProjector s_lastPlayed; // Gets the credit when the boss is hit
+        bool m_waiting; // Its memory is playing and no hit landed yet
+        float m_readyAt; // Time when a missed memory can be played again
+        float m_playedAt; // Time of the last projection
 
         /// <summary>True once its memory has been played.</summary>
         public bool Used { get; private set; } // Single use
@@ -51,16 +63,18 @@ namespace LastFrame.Level // Level pieces of Last Frame
         public event Action<BossProjector> OnProjected; // Music, dialogue, HUD
 
         // True when Ollie may play a memory here.
-        public bool CanUse => !Used && (!m_requiresCollectedTape || s_used < Core.SetFlow.TapesCollected); // Tape rule
+        public bool CanUse => !Used && !m_waiting && !Recharging && !(s_lastPlayed && s_lastPlayed.m_waiting) && (!m_requiresCollectedTape || s_used < Core.SetFlow.TapesCollected); // Tape rule
+        /// <summary>True while a missed memory rewinds.</summary>
+        public bool Recharging => Time.time < m_readyAt; // Retry timer
 
         // Resets the per-scene counter when a scene starts.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() { s_used = 0; s_player = null; } // Domain reload off safe
+        static void ResetStatics() { s_used = 0; s_player = null; s_lastPlayed = null; s_missTipShown = false; } // Domain reload off safe
 
         // Finds the optional children and hides the prompt and outline.
         void Awake()
         {
-            s_used = 0; // New scene, new fight
+            s_used = 0; s_missTipShown = false; // New scene, new fight
             Transform visual = transform.Find("Visual"); // Placeholder root
             if (!m_body && visual) { var t = visual.Find("Sprite"); if (t) m_body = t.GetComponent<SpriteRenderer>(); } // Default body
             if (!m_outline && visual) { var t = visual.Find("Outline"); if (t) m_outline = t.GetComponent<SpriteRenderer>(); } // Default outline
@@ -71,14 +85,66 @@ namespace LastFrame.Level // Level pieces of Last Frame
             ShowNear(false); // Hidden until Ollie comes
         }
 
+        void OnDestroy() { if (m_boss) m_boss.OnHealthChanged -= BossHit; } // Clean listener
+
+        // The boss lost health: the latest memory did its job and that projector is spent.
+        void BossHit(int health, int max)
+        {
+            if (!m_waiting || s_lastPlayed != this) return; // Not this memory
+            m_waiting = false; Used = true; s_used++; // Spent for good
+            m_lightUntil = Mathf.Min(m_lightUntil, Time.time + 0.6f); // Light off soon
+        }
+
+        // A playing memory that ended without a hit starts rewinding.
+        void TickWaiting()
+        {
+            if (!m_waiting) return; // Nothing pending
+            bool watching = m_boss && !m_boss.IsDefeated && (m_boss.IsGoingToWatch || m_boss.IsStunned); // Memory still working
+            if (watching || Time.time < m_playedAt + 0.5f) return; // Give it time to start
+            m_waiting = false; // Missed
+            m_lightUntil = 0f; // Dark
+            if (m_boss && m_boss.IsDefeated) return; // Fight over
+            m_readyAt = Time.time + m_rechargeSeconds; // Rewind
+            if (!s_missTipShown) { s_missTipShown = true; LastFrame.GameFeel.ScreenToast.Show("El proyector se rebobina: espera o dispárale <wave>tinta</wave> al botón REBOBINAR", new Color(0.55f, 0.8f, 1f), 3.2f); }
+        }
+        static bool s_missTipShown; // First miss explains the rewind
+
+        /// <summary>Makes a missed projector ready at once (ink buttons, tests). Spent projectors stay spent.</summary>
+        public void Recharge() { if (!Used && !m_waiting) m_readyAt = 0f; }
+
+        /// <summary>Recharges every projector of the scene (wired to the arena ink button).</summary>
+        public void RechargeAll() { foreach (var p in FindObjectsByType<BossProjector>()) p.Recharge(); }
+
         // Shows the state and listens for E while Ollie is close.
         void Update()
         {
-            if (m_body) m_body.color = Used ? m_usedColor : m_readyColor; // Spent or ready
-            if (m_screenLight) m_screenLight.enabled = Time.time < m_lightUntil; // Memory playing
+
+            TickWaiting(); // Missed memories rewind
+            bool isProjecting = Time.time < m_lightUntil;
+
+            if (m_body)
+            {
+                Sprite stateSprite = isProjecting
+                    ? m_activeSprite
+                    : (Used || Recharging ? m_usedSprite : m_readySprite);
+
+                if (stateSprite != null)
+                {
+                    m_body.sprite = stateSprite;
+                    m_body.color = Color.white;
+                }
+                else
+                {
+                    m_body.color = Used || Recharging ? m_usedColor : m_readyColor;
+                }
+            }
+
+            if (m_screenLight)
+                m_screenLight.enabled = isProjecting;
+
             PlayerInputReader player = FindPlayer(); // Ollie
             bool near = player && IsNear(player.transform.position); // In range?
-            string text = Used ? m_usedPrompt : (CanUse ? m_readyPrompt : m_noTapePrompt); // What to say
+            string text = Used || m_waiting ? m_usedPrompt : Recharging ? m_rechargingPrompt + " " + Mathf.CeilToInt(m_readyAt - Time.time) : (CanUse ? m_readyPrompt : m_noTapePrompt); // What to say
             ShowNear(near && !string.IsNullOrEmpty(text)); // Outline and prompt
             if (!near) return; // Nothing else to do
             if (m_prompt) m_prompt.text = text; // Prompt
@@ -91,8 +157,10 @@ namespace LastFrame.Level // Level pieces of Last Frame
         {
             if (!CanUse) return false; // Spent or no tape
             if (!m_boss) m_boss = FindFirstObjectByType<BossReplacement>(); // Default boss
-            Used = true; // Single use
-            s_used++; // One tape spent
+            if (m_boss) { m_boss.OnHealthChanged -= BossHit; m_boss.OnHealthChanged += BossHit; } // Spent only on a hit
+            m_waiting = true; // Memory playing
+            m_playedAt = Time.time; // For the miss check
+            s_lastPlayed = this; // This one gets the hit
             m_lightUntil = Time.time + m_stunSeconds + 3f; // Light while the boss walks and watches
             Vector3 point = m_screen ? m_screen.position : transform.position + transform.forward * 3f; // Projection point
             if (m_boss && !m_boss.IsDefeated) m_boss.WatchProjection(point, m_stunSeconds); // The boss comes to watch

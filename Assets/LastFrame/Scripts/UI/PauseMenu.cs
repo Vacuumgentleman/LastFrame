@@ -158,7 +158,7 @@ namespace LastFrame.UI // UI scripts of Last Frame
         // True on the frame Esc or the gamepad Start button goes down.
         static bool PausePressed()
         {
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) return true; // Keyboard
+            if (Keyboard.current != null && (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.pKey.wasPressedThisFrame)) return true; // Esc or P (in browser fullscreen Esc only leaves fullscreen)
             return Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame; // Gamepad
         }
 
@@ -180,7 +180,7 @@ namespace LastFrame.UI // UI scripts of Last Frame
             m_continue.onClick.AddListener(Resume); // Back to the set
             var quit = PlaceholderUI.NewButton("Btn_SalirMenu", canvas, new Vector2(0.51f, 0.11f), new Vector2(0.71f, 0.2f), "Salir al menú", new Color(0.3f, 0.28f, 0.32f), PlaceholderUI.Paper); // Secondary action
             quit.onClick.AddListener(QuitToMenu); // Ends the run
-            PlaceholderUI.NewText("Ayuda", canvas, new Vector2(0f, 0.04f), new Vector2(1f, 0.09f), 28, new Color(1f, 1f, 1f, 0.55f), "Esc · continuar"); // Hint
+            PlaceholderUI.NewText("Ayuda", canvas, new Vector2(0f, 0.04f), new Vector2(1f, 0.09f), 28, new Color(1f, 1f, 1f, 0.55f), "P / Esc · continuar"); // Hint
             m_root.SetActive(false); // Hidden until SetPaused
         }
     }

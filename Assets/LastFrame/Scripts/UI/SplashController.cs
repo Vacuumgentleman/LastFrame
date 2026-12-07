@@ -1,6 +1,8 @@
 
 using System.Collections;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using LastFrame.Core;
@@ -12,23 +14,39 @@ namespace LastFrame.UI
     {
         [Header("UI")]
         [SerializeField] private CanvasGroup splashGroup;
+        [SerializeField] private TMP_Text startHint;
+        [SerializeField] private Image startUnderline;
 
         [Header("Animation")]
         [SerializeField] private float fadeInDuration = 1f;
-        [SerializeField] private float holdDuration = 2f;
+        [SerializeField] private float hintFadeDuration = 0.6f;
+        [SerializeField] private float underlineDuration = 0.9f;
         [SerializeField] private float fadeOutDuration = 1f;
 
+        [Header("Hint Pulse")]
+        [SerializeField] private float pulseSpeed = 0.7f;
+
+        [Range(0f, 1f)]
+        [SerializeField] private float minimumAlpha = 0.45f;
+
+        private bool isReady;
         private bool isLeaving;
+        private float pulseTime;
 
         private void Start()
         {
             splashGroup.alpha = 0f;
+            startHint.alpha = 0f;
+            startUnderline.fillAmount = 0f;
+
             StartCoroutine(PlaySplash());
         }
 
         private void Update()
         {
-            if (isLeaving) return;
+            if (!isReady || isLeaving) return;
+
+            AnimateHint();
 
             bool keyboardPressed =
                 Keyboard.current != null &&
@@ -45,7 +63,8 @@ namespace LastFrame.UI
 
             if (keyboardPressed || mousePressed || gamepadPressed)
             {
-                GoToMenu();
+                isLeaving = true;
+                StartCoroutine(GoToMenu());
             }
         }
 
@@ -53,11 +72,60 @@ namespace LastFrame.UI
         {
             yield return Fade(0f, 1f, fadeInDuration);
 
-            yield return new WaitForSecondsRealtime(holdDuration);
+            float elapsed = 0f;
 
-            yield return Fade(1f, 0f, fadeOutDuration);
+            while (elapsed < hintFadeDuration)
+            {
+                elapsed += Time.unscaledDeltaTime;
 
-            GoToMenu();
+                float progress = Mathf.Clamp01(
+                    elapsed / hintFadeDuration
+                );
+
+                startHint.alpha = Mathf.SmoothStep(
+                    0f, 1f, progress
+                );
+
+                yield return null;
+            }
+
+            startHint.alpha = 1f;
+
+            elapsed = 0f;
+
+            while (elapsed < underlineDuration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+
+                float progress = Mathf.Clamp01(
+                    elapsed / underlineDuration
+                );
+
+                startUnderline.fillAmount = Mathf.SmoothStep(
+                    0f, 1f, progress
+                );
+
+                yield return null;
+            }
+
+            startUnderline.fillAmount = 1f;
+
+            pulseTime = 0f;
+            isReady = true;
+        }
+
+        private void AnimateHint()
+        {
+            pulseTime += Time.unscaledDeltaTime;
+
+            float wave = (
+                Mathf.Cos(pulseTime * pulseSpeed * Mathf.PI * 2f)
+                + 1f
+            ) * 0.5f;
+
+            startHint.alpha = Mathf.Lerp(
+                minimumAlpha, 1f, wave
+            );
         }
 
         private IEnumerator Fade(float from, float to, float duration)
@@ -68,7 +136,9 @@ namespace LastFrame.UI
             {
                 elapsed += Time.unscaledDeltaTime;
 
-                float progress = Mathf.Clamp01(elapsed / duration);
+                float progress = Mathf.Clamp01(
+                    elapsed / duration
+                );
 
                 splashGroup.alpha = Mathf.SmoothStep(
                     from, to, progress
@@ -80,13 +150,13 @@ namespace LastFrame.UI
             splashGroup.alpha = to;
         }
 
-        private void GoToMenu()
+        private IEnumerator GoToMenu()
         {
-            if (isLeaving) return;
+            isReady = false;
 
-            isLeaving = true;
-
-            StopAllCoroutines();
+            yield return Fade(
+                splashGroup.alpha, 0f, fadeOutDuration
+            );
 
             SceneManager.LoadScene(SetFlow.MainMenu);
         }

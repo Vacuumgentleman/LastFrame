@@ -84,15 +84,26 @@ namespace Senses2026
         // ----------------------------------------------
         // Registration
         // ----------------------------------------------
+        // LastFrame patch (05/12/2026): Stealth registers on every OnEnable (Ollie's crouch toggles it) and unregisters
+        // only once on destroy, so copies of a destroyed Ollie stayed in this queue (it survives scene loads). Each frame
+        // the update threw on that copy and every Senses after it (guards, cameras) stopped updating: deaf and blind
+        // after a death or a set change. Registration is now once per script, and destroyed scripts are skipped and removed.
         public void RegisterUpdate(IUpdate script)
         {
+            if (script == null) return;
+            if (UpdateRemovalQueue.Remove(script) && UpdateQueue.Contains(script)) return; // Cancelled a pending removal
+            if (UpdateQueue.Contains(script) || UpdateAddQueue.Contains(script)) return; // Already registered
             UpdateAddQueue.Add(script);
         }
 
         public void UnegisterUpdate(IUpdate script)
         {
+            UpdateAddQueue.Remove(script);
             UpdateRemovalQueue.Add(script);
         }
+
+        // A Unity object that was destroyed still passes "!= null" through the interface.
+        static bool IsDead(IUpdate script) => script == null || (script is Object unityObject && unityObject == null);
 
         // ----------------------------------------------
         // UNITY
@@ -142,8 +153,8 @@ namespace Senses2026
                 {
                     IUpdate obj = UpdateQueue[i];
 
-                    if (obj != null)
-                        obj.PerformUpdate(dt);
+                    if (IsDead(obj)) { UpdateRemovalQueue.Add(obj); continue; } // LastFrame: drop destroyed scripts
+                    obj.PerformUpdate(dt);
                 }
 
                 return;
@@ -160,11 +171,10 @@ namespace Senses2026
                     m_currentSpreadIndex = 0;
 
                 IUpdate target = UpdateQueue[m_currentSpreadIndex];
+                m_currentSpreadIndex++; // LastFrame: advance first, so one failing script cannot freeze the ones after it
 
-                if (target != null)
-                    target.PerformUpdate(dt);
-
-                m_currentSpreadIndex++;
+                if (IsDead(target)) { UpdateRemovalQueue.Add(target); continue; } // LastFrame: drop destroyed scripts
+                target.PerformUpdate(dt);
             }
         }
 
