@@ -4,7 +4,7 @@
 
 <br/>
 
-<a href="https://thevacuumgentleman.itch.io/last-frame"><img src="https://img.shields.io/badge/▶_JUGAR_GRATIS-itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white" alt="Jugar en itch.io" height="42"/></a>
+<a href="https://thevacuumgentleman.itch.io/last-frame"><img src="https://img.shields.io/badge/▶_JUGAR_GRATIS-itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white" alt="Jugar en itch.io" width="300"/></a>
 
 <br/><br/>
 
@@ -252,7 +252,7 @@ Proyecto final del bootcamp **Jr Unity Developer** de **Generation Colombia**, h
 
 <br/><br/>
 
-<a href="https://thevacuumgentleman.itch.io/last-frame"><img src="https://img.shields.io/badge/▶_JUGAR_AHORA-itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white" alt="Jugar en itch.io" height="38"/></a>
+<a href="https://thevacuumgentleman.itch.io/last-frame"><img src="https://img.shields.io/badge/▶_JUGAR_AHORA-itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white" alt="Jugar en itch.io" width="280"/></a>
 
 <br/><br/>
 
