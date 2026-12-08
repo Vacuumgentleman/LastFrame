@@ -70,7 +70,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             p.Root.transform.localScale = Vector3.one * scale; // Base size
             var cam = Camera.main; if (cam) p.Root.transform.rotation = cam.transform.rotation; // Face the camera
             p.Text.color = color; // Tint
-            p.Animator.SetText(text); // Letters with their effects
+            p.Animator.SetText(text.Replace("<shake>", "<shake a=0.25>")); // Letters with their effects (a full shake scatters letters this small)
             p.Rise.InitialPosition = position; // From here
             p.Rise.DestinationPosition = position + Vector3.up * m_rise; // Up
             p.Rise.AnimatePositionDuration = life; // How long it floats
@@ -117,6 +117,8 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             rise.Mode = MMF_Position.Modes.AtoB;
             rise.Space = MMF_Position.Spaces.World;
             rise.RelativePosition = false;
+            rise.DeterminePositionsOnPlay = true; // Starts where it is shown (without this, Feel keeps the old position and every text floats at (0, 0, 0))
+            rise.AllowAdditivePlays = true; // A reused popup starts over
             rise.AnimatePositionDuration = m_life;
             rise.AnimatePositionTween = new MMTweenType(MMTween.MMTweenCurve.EaseOutCubic);
             rise.Timing.TimescaleMode = TimescaleModes.Unscaled;

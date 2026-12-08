@@ -12,7 +12,8 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
     /// <summary>
     /// Ollie's correction fluid: a stealth takedown (team decision 05/12).
     /// It only erases an enemy from behind (more than 120 degrees from its front), crouched and without being seen.
-    /// Any other hit is a miss: no damage, but the swing still happens and the game tells her why (tutorial, feedback).
+    /// Any other hit on a guard (seen, from the front or standing) needs two: the first one freezes it, the second one erases it (Daniel, 08/12).
+    /// All of them are silent. With m_openHitsToErase = 0 those hits do nothing and the game tells her why (rule of 05/12).
     /// The boss can also be hit while it is stunned watching a memory (it is not looking at her).
     /// The old rule (one hit kills from any side, team decision 26/11) stays behind m_requireStealth.
     /// </summary>
@@ -25,6 +26,9 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
         [SerializeField] bool m_requireStealth = true; // Stealth takedown only
         [Tooltip("Ollie must be crouched for the takedown.")]
         [SerializeField] bool m_requireCrouch = true; // GDD stealth: sneaking
+        [Tooltip("Hits that erase a guard without stealth (seen, from the front or standing). 0 = they do nothing (rule of 05/12).")]
+        [SerializeField] int m_openHitsToErase = 2; // Last resort when she is discovered
+        [SerializeField] float m_staggerTime = 1f; // Seconds a guard stays frozen after a hit that does not erase it
         [SerializeField] int m_damage = 1; // Damage points (boss health)
         [SerializeField] LayerMask m_hitLayers = ~0; // What can be hit
 
@@ -80,6 +84,13 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
             bool stunnedBoss = best is BossReplacement boss && boss.IsStunned; // Boss hypnotized by a memory
             LastWasBackstab = (fromBehind && !alerted && crouched) || stunnedBoss; // Stealth takedown
 
+            if (m_requireStealth && !LastWasBackstab && m_openHitsToErase > 0 && best is EnemyAI guard && !(best is BossReplacement)) // No stealth: last resort, it takes more hits
+            {
+                if (guard.TakeOpenHit(owner, m_openHitsToErase, m_staggerTime)) // Enough hits
+                    best.TakeDamage(new DamageInfo { Type = DamageType.Corrector, Amount = m_damage, InstantKill = true, Silent = true, HitPoint = bestTransform.position, Origin = owner.position, Source = owner.gameObject }); // Erased, silently
+                return true; // Swing done
+            }
+
             if (m_requireStealth && !LastWasBackstab) // Rule broken: no damage, tell her why
             {
                 MeleeMissReason reason = alerted ? MeleeMissReason.Seen : !fromBehind ? MeleeMissReason.NotFromBehind : MeleeMissReason.NotCrouched; // First rule that failed
@@ -99,6 +110,18 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
             });
             OnTakedown?.Invoke(bestTransform, bestTransform.position + Vector3.up); // Feedback
             return true; // Attack done
+        }
+
+        /// <summary>True if a swing toward that target would touch it from where Ollie is (hints).</summary>
+        public bool Reaches(Transform target)
+        {
+            Transform owner = Owner; // Ollie
+            Vector3 to = target.position - owner.position; // Toward the target
+            to.y = 0f; // Flat
+            Vector3 center = owner.position + Vector3.up * 0.9f + to.normalized * (m_range * 0.5f); // Same sphere as the attack
+            int count = Physics.OverlapSphereNonAlloc(center, m_range, m_hits, m_hitLayers, QueryTriggerInteraction.Ignore); // What it would touch
+            for (int i = 0; i < count; i++) if (m_hits[i].transform.IsChildOf(target)) return true; // The target or a part of it
+            return false; // Too far
         }
 
         // Draws the hit area in the Scene view when the player is selected.

@@ -21,9 +21,14 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         static readonly bool k_randomMiddleSets = false; // True = old GDD shuffle of sets 2-4 (kept, not deleted)
         static readonly string[] k_afterLastSet = { "21_Ending", "22_Results", "01_MainMenu" }; // First one in Build Settings wins
         public const string MainMenu = "01_MainMenu"; // Game over goes back here (GDD)
+        /// <summary>Times Ollie may retry the same set before the game over. 0 = every death ends the run (rule until 08/12).</summary>
+        public static readonly int RetriesPerSet = 2; // Two retries = three tries per set
 
         static List<string> s_order; // Order of this run (null until needed)
         static int s_carriedInk = -1; // Ink when leaving the last set (-1 = nothing to carry)
+        static string s_currentSet; // Set being played (null = none yet)
+        static int s_retriesUsed; // Retries spent in the current set
+        static int s_tapesAtSetStart; // Tapes she had when she entered the current set
 
         /// <summary>Tapes picked up in this run (HUD x/5).</summary>
         public static int TapesCollected { get; private set; } // Run total
@@ -49,10 +54,27 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             s_order = null; // New random order next time
             s_carriedInk = -1; // Nothing to carry
             TapesCollected = 0; // No tapes
+            s_currentSet = null; // The next set starts with all its retries
+            s_retriesUsed = 0; // None spent
+            s_tapesAtSetStart = 0; // No tapes
         }
 
         /// <summary>True if the scene is one of the 5 sets.</summary>
         public static bool IsSet(string sceneName) => sceneName == FirstSet || sceneName == LastSet || System.Array.IndexOf(k_middleSets, sceneName) >= 0; // Set check
+
+        /// <summary>Retries left in the set being played (0 outside the sets).</summary>
+        public static int RetriesLeft => IsSet(SceneManager.GetActiveScene().name) ? Mathf.Max(0, RetriesPerSet - s_retriesUsed) : 0; // For the game over
+
+        /// <summary>Spends a retry and restarts the set as Ollie entered it: same ink, full hearts, and the tape of this try is lost.</summary>
+        public static void RetrySet()
+        {
+            string set = SceneManager.GetActiveScene().name; // This set
+            s_currentSet = set; // Same set: the count is not reset on load
+            s_retriesUsed++; // One less
+            TapesCollected = s_tapesAtSetStart; // The tape has to be found again
+            Debug.Log($"[SetFlow] Retry {s_retriesUsed}/{RetriesPerSet} of {set} (tapes {TapesCollected}, ink {s_carriedInk})"); // Debug
+            SceneManager.LoadScene(set); // The ink is given back in OnSceneLoaded
+        }
 
         /// <summary>Name of the scene after this one (builds the random order the first time).</summary>
         public static string NextSceneFrom(string current)
@@ -103,6 +125,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (mode != LoadSceneMode.Single || !IsSet(scene.name)) return; // Only the sets
+            if (scene.name != s_currentSet) { s_currentSet = scene.name; s_retriesUsed = 0; s_tapesAtSetStart = TapesCollected; } // New set: all its retries
             if (s_carriedInk >= 0) { var ink = Object.FindFirstObjectByType<InkAmmo>(); if (ink) ink.SetInk(s_carriedInk); } // Ink kept (GDD)
             if (TapesCollected > 0) { var hud = Object.FindFirstObjectByType<HUDController>(); if (hud) hud.AddFilm(TapesCollected); } // HUD starts at 0 in every scene
         }

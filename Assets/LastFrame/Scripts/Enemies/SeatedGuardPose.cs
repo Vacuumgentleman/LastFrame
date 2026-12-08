@@ -29,6 +29,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         Vector3 m_visualBase; // Normal local position of the drawing
         Vector3 m_visualScale; // Normal local scale of the drawing
         float m_seated; // 0 standing .. 1 seated
+        CapsuleCollider m_seatBody; // Where the drawing sits: the guard's own capsule stays in front of the chair (08/12)
 
         void Awake()
         {
@@ -39,6 +40,14 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_post = transform.position;
             if (m_visual) { m_visualBase = m_visual.localPosition; m_visualScale = m_visual.localScale; }
             m_seated = 1f; // Starts sitting
+            if (m_seat) // Body that can be hit on the chair
+            {
+                var body = new GameObject("Cuerpo sentado"); // Child: its hits reach the guard
+                body.layer = gameObject.layer; // Same layer
+                body.transform.SetParent(transform, false); // Moves with it
+                m_seatBody = body.AddComponent<CapsuleCollider>(); // Inside the chair, so it blocks nobody
+                m_seatBody.radius = 0.45f; m_seatBody.height = 1.4f; m_seatBody.center = new Vector3(0f, 0.7f, 0f); // Size of the drawing
+            }
         }
 
         void LateUpdate()
@@ -53,10 +62,12 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             float before = m_seated;
             m_seated = Mathf.MoveTowards(m_seated, calm ? 1f : 0f, Time.deltaTime * m_blendSpeed);
             if (m_wallGuard) m_wallGuard.enabled = m_seated <= 0f && !finishing; // Only while standing and walking on its own
+            if (m_seatBody) m_seatBody.enabled = m_seated > 0.5f && m_ai.State != EnemyState.Dead; // Only while it sits
             if (before <= 0f && m_seated <= 0f) return; // Standing: leave the drawing to the Feel squash and the rig
             float k = Mathf.SmoothStep(0f, 1f, m_seated);
             Vector3 toSeat = Vector3.zero;
             if (m_seat) { Vector3 seat = m_seat.TryGetComponent<Renderer>(out var r) ? r.bounds.center : m_seat.position; toSeat = seat - transform.position; toSeat.y = 0f; }
+            if (m_seatBody) m_seatBody.transform.localPosition = transform.InverseTransformVector(toSeat); // On the chair
             m_visual.localPosition = m_visualBase + transform.InverseTransformVector(toSeat * k + Vector3.up * (m_seatHeight * k));
             m_visual.localScale = new Vector3(m_visualScale.x, m_visualScale.y * Mathf.Lerp(1f, m_seatedScaleY, k), m_visualScale.z);
         }
@@ -64,6 +75,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         void OnDisable()
         {
             if (m_visual) { m_visual.localPosition = m_visualBase; m_visual.localScale = m_visualScale; } // Leave the drawing as it was
+            if (m_seatBody) m_seatBody.enabled = false; // Not sitting any more
             if (m_wallGuard) m_wallGuard.enabled = true;
         }
     }
