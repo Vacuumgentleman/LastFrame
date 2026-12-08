@@ -25,11 +25,13 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         float m_t; // 0 closed .. 1 open
         bool m_wasOpen; // Previous frame state
         MaterialPropertyBlock m_block; // Sign color without new materials
+        Collider[] m_leafColliders; // Solid parts of the leaf
 
         void Awake()
         {
             if (!m_door) m_door = GetComponentInParent<SetDoor>(); // Same object or parent
             m_block = new MaterialPropertyBlock();
+            if (m_hinge) m_leafColliders = m_hinge.GetComponentsInChildren<Collider>(); // Leaf and push bar
             m_wasOpen = m_door && m_door.IsOpen; // Already open (editor test)
             m_t = m_wasOpen ? 1f : 0f;
             Apply();
@@ -90,6 +92,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             float eased = 1f - Mathf.Pow(1f - m_t, 3f); // Ease out
             float overshoot = Mathf.Sin(m_t * Mathf.PI) * 0.08f; // Small swing past the end
             if (m_hinge) m_hinge.localRotation = Quaternion.Euler(0f, m_openAngle * (eased + overshoot * (m_t < 1f ? 1f : 0f)), 0f); // Swing
+            SetLeafSolid(m_t <= 0f); // Solid only while fully closed
             Color c = Color.Lerp(m_lockedColor, m_openColor, m_t); // Sign color
             if (m_sign)
             {
@@ -101,6 +104,13 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
                 m_sign.SetPropertyBlock(m_block);
             }
             if (m_signLight) m_signLight.color = c; // Light spill
+        }
+
+        // The open leaf swings into the room and trapped Ollie against the set 1 boxes, so it only blocks while closed.
+        void SetLeafSolid(bool solid)
+        {
+            if (m_leafColliders == null) return; // No hinge, or a script reload in play mode
+            foreach (Collider leaf in m_leafColliders) if (leaf) leaf.enabled = solid; // On = blocks the way
         }
     }
 }

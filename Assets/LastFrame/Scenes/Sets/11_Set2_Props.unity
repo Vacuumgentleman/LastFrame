@@ -7347,6 +7347,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Panel de alarma (tinta o corrector)
       objectReference: {fileID: 0}
+    - target: {fileID: 5692453396912722228, guid: 4355e7373c01d724daea0fa8e75ffb32, type: 3}
+      propertyPath: m_Size.y
+      value: 0.68571436
+      objectReference: {fileID: 0}
+    - target: {fileID: 5692453396912722228, guid: 4355e7373c01d724daea0fa8e75ffb32, type: 3}
+      propertyPath: m_Center.y
+      value: 1.557143
+      objectReference: {fileID: 0}
     - target: {fileID: 6076289929915845301, guid: 4355e7373c01d724daea0fa8e75ffb32, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.4
@@ -15865,7 +15873,7 @@ Transform:
   m_GameObject: {fileID: 662113276}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6, y: 0, z: 52.6}
+  m_LocalPosition: {x: -6, y: 0, z: 53.5}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -19302,7 +19310,7 @@ Transform:
   m_GameObject: {fileID: 724404510}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12.8, y: 0, z: 52.6}
+  m_LocalPosition: {x: -13.4, y: 0, z: 53.4}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -20587,7 +20595,7 @@ Transform:
   m_GameObject: {fileID: 799924034}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.09584575, z: -0, w: 0.9953962}
-  m_LocalPosition: {x: 5.05, y: 0, z: 5.05}
+  m_LocalPosition: {x: 5.05, y: 0, z: 7.6}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -23422,7 +23430,7 @@ Transform:
   m_GameObject: {fileID: 951935717}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12, y: 0, z: 44}
+  m_LocalPosition: {x: 12, y: 0, z: 42.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -39699,7 +39707,7 @@ Transform:
   m_GameObject: {fileID: 1696539156}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 12, y: 0, z: 44.5}
+  m_LocalPosition: {x: 12.98, y: 0, z: 44.5}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -41888,7 +41896,7 @@ Transform:
   m_GameObject: {fileID: 1807305475}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12, y: 0, z: 53.1}
+  m_LocalPosition: {x: -12.5, y: 0, z: 53.42}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -43205,7 +43213,7 @@ Transform:
   m_GameObject: {fileID: 1890595428}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.25881907, z: -0, w: 0.9659259}
-  m_LocalPosition: {x: 4, y: 0, z: 3.5}
+  m_LocalPosition: {x: 3.3, y: 0, z: 3.5}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -46159,6 +46167,7 @@ GameObject:
   - component: {fileID: 2049082611}
   - component: {fileID: 2049082613}
   - component: {fileID: 2049082612}
+  - component: {fileID: 2049082614}
   m_Layer: 0
   m_Name: Metal
   m_TagString: Untagged
@@ -46238,6 +46247,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2049082610}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &2049082614
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2049082610}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 8.333333, z: 1}
+  m_Center: {x: 0, y: 3.6666665, z: 0}
 --- !u!1 &2057562149
 GameObject:
   m_ObjectHideFlags: 0
