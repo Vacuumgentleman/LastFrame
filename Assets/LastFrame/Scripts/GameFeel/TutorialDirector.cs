@@ -148,10 +148,18 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
                 if (b.IsBroken) continue;
                 Vector3 d = b.transform.position - m_player.position; d.y = 0f;
                 if (d.sqrMagnitude > 49f) continue;
+                if (!CanSee(b)) continue; // In the next room, behind a wall
                 m_boxHintShown = true;
                 CinematicDirector.Play(ExitLesson(b));
                 return;
             }
+        }
+
+        // True if there is no wall between Ollie and the boxes.
+        bool CanSee(InkBreakable box)
+        {
+            Vector3 up = Vector3.up * 2f; // Above the furniture
+            return !Physics.Linecast(m_player.position + up, box.transform.position + up, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore) || hit.transform.GetComponentInParent<InkBreakable>(); // Free, or only boxes
         }
 
         IEnumerator ExitLesson(InkBreakable box)
