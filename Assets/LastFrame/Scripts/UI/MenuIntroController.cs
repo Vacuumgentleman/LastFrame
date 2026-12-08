@@ -27,6 +27,8 @@ public class MenuIntroController : MonoBehaviour
     [SerializeField] private float zoomDuration = 1.8f;
 
     private static bool introPlayed;
+    private float skipHeld; // Seconds Space has been held (05/12: hold Space to skip)
+    private bool introRunning; // True while the countdown and zoom play
 
     private Vector2 originalPosition;
     private Vector3 originalScale;
@@ -51,7 +53,25 @@ public class MenuIntroController : MonoBehaviour
             return;
         }
 
+        introRunning = true;
         StartCoroutine(PlayIntro());
+    }
+
+    // Hold Space to skip the countdown and the zoom.
+    private void Update()
+    {
+        if (!introRunning) return;
+        var k = UnityEngine.InputSystem.Keyboard.current;
+        skipHeld = k != null && k.spaceKey.isPressed ? skipHeld + Time.unscaledDeltaTime : 0f;
+        if (skipHeld < 0.6f) return;
+        StopAllCoroutines();
+        introRunning = false;
+        if (audioSource) audioSource.Stop();
+        countdownText.gameObject.SetActive(false);
+        if (countdownSweep != null) countdownSweep.SetActive(false);
+        menuViewport.localScale = originalScale;
+        menuViewport.anchoredPosition = originalPosition;
+        FinishIntro();
     }
 
     private IEnumerator PlayIntro()
@@ -154,6 +174,8 @@ public class MenuIntroController : MonoBehaviour
 
     private void FinishIntro()
     {
+        introRunning = false; // Done (played or skipped)
+        introPlayed = true; // Not again this session
         menuViewport.localScale = originalScale;
         menuViewport.anchoredPosition = originalPosition;
 

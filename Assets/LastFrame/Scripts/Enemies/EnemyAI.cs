@@ -227,7 +227,10 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 
             // Smell: a rise means a fresher scent node (e.g. Ollie bleeding ink).
             bool smelled = m_smellSenses.DidSmell(m_ollieTarget, m_suspicionAwareness, out float smell, out Vector3 scentPos, out _); // Ollie's trail
-            if (smelled && smell > m_prevSmellAwareness + 0.01f) Investigate(scentPos, EnemyStimulus.Smelled); // Follow the trail
+            // 05/12, fifth pass: a fresher scent node arrives almost every frame on a trail, so the sniffer kept re-aiming at
+            // the trail and never went to what it heard (it looked deaf). A noise, an alarm or a glimpse now wins over the trail.
+            bool busyWithSomethingElse = State == EnemyState.Investigate && LastStimulus != EnemyStimulus.Smelled && LastStimulus != EnemyStimulus.None;
+            if (smelled && smell > m_prevSmellAwareness + 0.01f && !busyWithSomethingElse) Investigate(scentPos, EnemyStimulus.Smelled); // Follow the trail
             m_prevSmellAwareness = smelled ? smell : 0f; // Remember for next frame
         }
 
@@ -412,6 +415,15 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             StartCoroutine(Dissolve());
         }
 
+        // 05/12: the boss fight (BossMoveset) always knows where Ollie is: keeps the "!" state, the HUD eye and the chase tint.
+        protected void KeepChasing(Transform target)
+        {
+            if (!target || State == EnemyState.Dead) return;
+            m_target = target; m_targetPosition = target.position; m_lastSeenTime = Time.time;
+            if (State != EnemyState.Chase) { State = EnemyState.Chase; OnStateChanged?.Invoke(State); } // No GoTo: the moveset moves it
+        }
+
+        protected virtual float DissolveDelay => 0f; // 05/12: seconds before flattening (the boss plays its death clip first)
         protected NavMeshAgent Agent => m_agent; // For derived enemies (stop it while stunned)
         protected float ChaseSpeed { get => m_chaseSpeed; set => m_chaseSpeed = value; } // Boss phases make it faster
         protected float AttackCooldown { get => m_attackCooldown; set => m_attackCooldown = value; } // Boss phases hit more often
@@ -423,6 +435,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_senses.enabled = false; // Stop sensing
             if (m_hearingSenses) m_hearingSenses.enabled = false; // Stop hearing too
             if (m_smellSenses) m_smellSenses.enabled = false; // Stop smelling too
+            if (DissolveDelay > 0f) yield return new WaitForSeconds(DissolveDelay); // Let a death animation play
             Vector3 start = transform.localScale; // Normal size
             Vector3 end = new Vector3(start.x * 1.3f, 0.05f, start.z * 1.3f); // Puddle size
             float t = 0f; // Animation time

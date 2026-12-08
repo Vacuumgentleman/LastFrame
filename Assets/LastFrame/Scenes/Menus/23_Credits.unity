@@ -177,6 +177,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &20883722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197,10 +199,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#E2BD73><size=34>USO DE INTELIGENCIA ARTIFICIAL</size></color>\n\n<color=#F1DFC0><size=32>Durante
-    el desarrollo de Last Frame se utilizaron herramientas de inteligencia artificial
-    como apoyo en la creaci\xF3n de recursos visuales, la conceptualizaci\xF3n art\xEDstica
-    y la asistencia t\xE9cnica.</size></color>"
+  m_text: "<color=#E2BD73><size=34>USO DE INTELIGENCIA ARTIFICIAL</size></color>\n\n<color=#F1DFC0><size=32>Durante el desarrollo de Last Frame se utilizaron herramientas de inteligencia artificial como apoyo en la creaci\xF3n de recursos visuales, la conceptualizaci\xF3n art\xEDstica y la asistencia t\xE9cnica.</size></color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
   m_sharedMaterial: {fileID: 1567043343005692972, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
@@ -250,7 +249,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -338,6 +337,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 200
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &52018860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -408,7 +409,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -496,6 +497,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &144288918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -516,8 +519,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#E2BD73><size=34>UI/UX Designer \xB7 3D Modeler 3D</size></color>\n<color=#F1DFC0><size=48>Laura
-    Mu\xF1oz Perez</size></color>"
+  m_text: "<color=#E2BD73><size=34>UI/UX Designer \xB7 3D Modeler 3D</size></color>\n<color=#F1DFC0><size=48>Laura Mu\xF1oz Perez</size></color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
   m_sharedMaterial: {fileID: 1567043343005692972, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
@@ -567,7 +569,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -610,12 +612,12 @@ GameObject:
   - component: {fileID: 153879410}
   - component: {fileID: 153879409}
   m_Layer: 0
-  m_Name: Canvas
+  m_Name: "Canvas \xB7 cr\xE9ditos anteriores de Lau (desactivados 05-12)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &153879408
 RectTransform:
   m_ObjectHideFlags: 0
@@ -694,6 +696,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -806,7 +809,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -894,6 +897,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &214986514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -914,10 +919,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#E2BD73><size=34>A nuestras instructoras</size></color>\n\n<color=#F1DFC0><size=48>Paola
-    Ball\xE9n\nNatalia Hern\xE1ndez\nAlejandra Cardona</size></color>\n\n<color=#F1DFC0><size=32><i>Por
-    compartir sus conocimientos, creer en nuestras capacidades y acompa\xF1arnos
-    durante este camino.</i></size></color>"
+  m_text: "<color=#E2BD73><size=34>A nuestras instructoras</size></color>\n\n<color=#F1DFC0><size=48>Paola Ball\xE9n\nNatalia Hern\xE1ndez\nAlejandra Cardona</size></color>\n\n<color=#F1DFC0><size=32><i>Por compartir sus conocimientos, creer en nuestras capacidades y acompa\xF1arnos durante este camino.</i></size></color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
   m_sharedMaterial: {fileID: 1567043343005692972, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
@@ -967,7 +969,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -1104,7 +1106,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -1224,6 +1226,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &477501365
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1244,8 +1248,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#E2BD73><size=34>Programmer \xB7 Game Design Document</size></color>\n<color=#F1DFC0><size=48>Daniel
-    Esteban Ardila Alzate</size></color>"
+  m_text: "<color=#E2BD73><size=34>Programmer \xB7 Game Design Document</size></color>\n<color=#F1DFC0><size=48>Daniel Esteban Ardila Alzate</size></color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
   m_sharedMaterial: {fileID: 1567043343005692972, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
@@ -1295,7 +1298,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -1432,7 +1435,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -1462,6 +1465,57 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 576913951}
   m_CullTransparentMesh: 1
+--- !u!1 &647461260
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 647461262}
+  - component: {fileID: 647461261}
+  m_Layer: 0
+  m_Name: "Cr\xE9ditos animados The Strokes (05-12)"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &647461261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647461260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c32b2001c128be4bb3277d2089e6fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastFrame.UI.CreditsRoll
+  m_filmFrame: {fileID: 21300000, guid: 662dc15a2a262e242a3da05d6e6f82df, type: 3}
+  m_olivia: {fileID: 21300000, guid: 8097c71e65bd5104ba5d1b6be2ed5293, type: 3}
+  m_background: {r: 0.09, g: 0.06, b: 0.11, a: 1}
+  m_gold: {r: 0.89, g: 0.74, b: 0.45, a: 1}
+  m_paper: {r: 0.95, g: 0.87, b: 0.75, a: 1}
+  m_lineStagger: 0.32
+  m_lineIn: 0.55
+--- !u!4 &647461262
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647461260}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &664908766
 GameObject:
   m_ObjectHideFlags: 0
@@ -1520,6 +1574,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &664908769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1543,8 +1599,7 @@ MonoBehaviour:
   m_text: '<color=#E2BD73><size=48>Generation Colombia</size></color>
 
 
-    <color=#F1DFC0><size=32><i>Por
-    brindarnos la oportunidad de aprender, crecer y convertir nuestras ideas en realidad.</i></size></color>'
+    <color=#F1DFC0><size=32><i>Por brindarnos la oportunidad de aprender, crecer y convertir nuestras ideas en realidad.</i></size></color>'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
   m_sharedMaterial: {fileID: 1567043343005692972, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
@@ -1594,7 +1649,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -1714,6 +1769,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &796141563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1734,8 +1791,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#E2BD73><size=34>TIPOGRAF\xCDAS</size></color>\n<color=#F1DFC0><size=48>Caprasimo\nDynaPuff\nDancing
-    Script\n</size></color>\n<color=#F1DFC0><size=28><i>SIL Open Font License 1.1</i></size></color>"
+  m_text: "<color=#E2BD73><size=34>TIPOGRAF\xCDAS</size></color>\n<color=#F1DFC0><size=48>Caprasimo\nDynaPuff\nDancing Script\n</size></color>\n<color=#F1DFC0><size=28><i>SIL Open Font License 1.1</i></size></color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
   m_sharedMaterial: {fileID: 1567043343005692972, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
@@ -1785,7 +1841,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -1873,6 +1929,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &841705662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1893,8 +1951,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#E2BD73><size=34>Project Manager \xB7 Programmer\nSound Designer</size></color>\n<color=#F1DFC0><size=48>Juan
-    Sebastian Gravini Contreras</size></color>"
+  m_text: "<color=#E2BD73><size=34>Project Manager \xB7 Programmer\nSound Designer</size></color>\n<color=#F1DFC0><size=48>Juan Sebastian Gravini Contreras</size></color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
   m_sharedMaterial: {fileID: 1567043343005692972, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
@@ -1944,7 +2001,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -2204,7 +2261,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -2367,6 +2424,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &1072222412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2389,8 +2448,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: '<color=#E2BD73><size=34>Game Artist</size></color>
 
-    <color=#F1DFC0><size=48>Oscar
-    Alberto Pinedo Camacho</size></color>'
+    <color=#F1DFC0><size=48>Oscar Alberto Pinedo Camacho</size></color>'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
   m_sharedMaterial: {fileID: 1567043343005692972, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
@@ -2440,7 +2498,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -2634,7 +2692,7 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1231335584}
   m_Enabled: 1
-  serializedVersion: 12
+  serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 1.5
@@ -2686,7 +2744,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 0
   m_LightUnit: 1
   m_LuxAtDistance: 1
@@ -2896,12 +2954,12 @@ GameObject:
   - component: {fileID: 1329177858}
   - component: {fileID: 1329177859}
   m_Layer: 0
-  m_Name: CreditsManager
+  m_Name: "CreditsManager \xB7 cr\xE9ditos anteriores (desactivados 05-12)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1329177858
 Transform:
   m_ObjectHideFlags: 0
@@ -3045,7 +3103,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -3165,6 +3223,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &1391188841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3235,7 +3295,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -3323,6 +3383,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &1441964927
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3343,8 +3405,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#F1DFC0><size=40><i>Gracias por acompa\xF1ar a Ollie\nhasta su
-    \xFAltimo fotograma.</i></size></color>"
+  m_text: "<color=#F1DFC0><size=40><i>Gracias por acompa\xF1ar a Ollie\nhasta su \xFAltimo fotograma.</i></size></color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
   m_sharedMaterial: {fileID: 1567043343005692972, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}
@@ -3394,7 +3455,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -3531,7 +3592,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -3619,6 +3680,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 150
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &1556783332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3689,7 +3752,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -3964,7 +4027,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -4014,6 +4077,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 100
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1678144083
 GameObject:
   m_ObjectHideFlags: 0
@@ -4121,7 +4186,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -4368,7 +4433,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -4580,7 +4645,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -4684,3 +4749,4 @@ SceneRoots:
   - {fileID: 279749332}
   - {fileID: 2137817577}
   - {fileID: 1835674030}
+  - {fileID: 647461262}

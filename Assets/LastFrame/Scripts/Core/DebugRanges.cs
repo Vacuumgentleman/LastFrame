@@ -22,9 +22,10 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             LineMaterial = m_lineMaterial; // Share the material
         }
 
-        // F3 shows or hides all debug ranges.
+        // F3 shows or hides all debug ranges (Editor only: in the browser F3 opens "Find in page").
         void Update()
         {
+            if (!Application.isEditor) return; // Builds: no F3 toggle
             if (Keyboard.current != null && Keyboard.current.f3Key.wasPressedThisFrame) Visible = !Visible; // Toggle
         }
 

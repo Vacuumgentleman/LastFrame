@@ -15,6 +15,8 @@ namespace LastFrame.Collectibles // Pickups of Last Frame
         [Header("Pick up")]
         [SerializeField] float m_radius = 1.2f; // Distance on the floor to pick it up (meters)
         [SerializeField] string m_promptText = "E"; // Shown when Ollie can pick it up
+        [Tooltip("Seconds until it comes back after being picked up. 0 = once (default). Set 1 inkwell next to the ON AIR sign: infinite (05/12).")]
+        [SerializeField, Min(0f)] float m_respawnAfter = 0f; // > 0 = infinite pickup
 
         [Header("Look (placeholder)")]
         [Tooltip("Child that floats. Empty = child named \"Visual\".")]
@@ -37,6 +39,7 @@ namespace LastFrame.Collectibles // Pickups of Last Frame
         float m_phase; // Random float phase so pickups do not move in sync
 
         public bool IsCollected { get; private set; } // True once picked up
+        string m_lastPrompt; // Last text sent to the prompt (Text Animator restarts its effects on every set)
 
         /// <summary>Any pickup was collected (pickup, player). For the GameManager (#5), sound or stats.</summary>
         public static event Action<Collectible, GameObject> OnAnyCollected; // Global notice
@@ -65,9 +68,9 @@ namespace LastFrame.Collectibles // Pickups of Last Frame
             if (m_prompt) // Prompt above the pickup
             {
                 m_prompt.gameObject.SetActive(near); // Only when near
-                if (near) m_prompt.text = can ? m_promptText : CannotCollectText; // "E" or the reason
+                if (near) SetPrompt(can ? m_promptText : CannotCollectText); // "E" or the reason (only when it changes: Text Animator)
             }
-            if (can && player.InteractPressedThisFrame) Collect(player.gameObject); // Picked up with E
+            if (can && player.InteractPressedThisFrame && !LastFrame.Core.GameplayLock.IsLocked) Collect(player.gameObject); // Picked up with E (not during a cinematic)
         }
 
         /// <summary>Picks it up without the E key (tests, scripted events). Returns false if it was refused.</summary>
@@ -87,6 +90,15 @@ namespace LastFrame.Collectibles // Pickups of Last Frame
         /// <summary>What the pickup does to the player.</summary>
         protected abstract void OnCollect(GameObject player);
 
+        // Sends a new prompt text only when it changed, so Text Animator effects keep playing.
+        void SetPrompt(string text)
+        {
+            if (text == m_lastPrompt) return; // Same text
+            m_lastPrompt = text; // Remember
+            var animator = m_prompt.GetComponent<Febucci.TextAnimatorForUnity.TextMeshPro.TextAnimator_TMP>(); // Optional letter effects
+            if (animator) animator.SetText(text); else m_prompt.text = text; // With or without Text Animator
+        }
+
         // Applies the effect, plays the sound, raises the events and hides the pickup.
         void Collect(GameObject player)
         {
@@ -95,7 +107,18 @@ namespace LastFrame.Collectibles // Pickups of Last Frame
             if (m_sound) AudioSource.PlayClipAtPoint(m_sound, transform.position, m_volume); // Pickup sound
             OnCollected?.Invoke(player); // Local listeners
             OnAnyCollected?.Invoke(this, player); // GameManager and others
+            if (m_respawnAfter > 0f) { StartCoroutine(Respawn()); return; } // Infinite pickup: hide and come back
             gameObject.SetActive(false); // Gone from the set
+        }
+
+        // Infinite pickup (05/12): hides the visual and the prompt, then comes back.
+        System.Collections.IEnumerator Respawn()
+        {
+            if (m_visual) m_visual.gameObject.SetActive(false);
+            if (m_prompt) m_prompt.gameObject.SetActive(false);
+            yield return new WaitForSeconds(m_respawnAfter);
+            IsCollected = false; m_lastPrompt = null;
+            if (m_visual) m_visual.gameObject.SetActive(true);
         }
 
         // True when Ollie is within the radius on the floor and roughly at the same height.

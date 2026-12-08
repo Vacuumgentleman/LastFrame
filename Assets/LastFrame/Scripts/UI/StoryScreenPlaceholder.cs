@@ -32,9 +32,13 @@ namespace LastFrame.UI // UI scripts of Last Frame
         void Start()
         {
             Root = PlaceholderUI.NewCanvas(transform, Color.black); // Black overlay
-            m_text = PlaceholderUI.NewText("Story", Root, new Vector2(0.15f, 0.42f), new Vector2(0.85f, 0.85f), 46, PlaceholderUI.Paper); // Lines
-            m_prompt = PlaceholderUI.NewText("Prompt", Root, new Vector2(0.25f, 0.05f), new Vector2(0.75f, 0.11f), 26,
-                new Color(PlaceholderUI.Paper.r, PlaceholderUI.Paper.g, PlaceholderUI.Paper.b, 0.6f), "[ Cinemática provisional ]   Pulsa cualquier tecla para continuar"); // Hint
+            m_text = PlaceholderUI.NewText("Story", Root, new Vector2(0.12f, 0.42f), new Vector2(0.88f, 0.88f), 46, PlaceholderUI.Paper); // Lines
+            m_prompt = PlaceholderUI.NewText("Prompt", Root, new Vector2(0.15f, 0.04f), new Vector2(0.85f, 0.12f), 34, PlaceholderUI.Paper); // Hint
+            // 05/12, fifth pass: the default font and the grey "[ Cinemática provisional ]" footer looked unfinished.
+            var fonts = LastFrame.GameFeel.UIFonts.Get();
+            if (fonts && fonts.Body) m_text.font = fonts.Body; // Last Frame font
+            LastFrame.GameFeel.UIJuice.Outline(m_text, 0.12f, new Color32(26, 20, 34, 255)); // Soft ink edge
+            LastFrame.GameFeel.UIJuice.ContinueHint(m_prompt); // Same footer as the other screens
             m_prompt.gameObject.SetActive(false); // Hidden until the end
             StartCoroutine(Play()); // Sequence
         }

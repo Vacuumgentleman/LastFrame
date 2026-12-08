@@ -30,6 +30,9 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         [SerializeField] bool m_showFastZone = true; // Inner arc on/off
         [Tooltip("Show it even with the F3 debug view off (security cameras: the player must see where they look).")]
         [SerializeField] bool m_alwaysVisible = false; // Cameras: gameplay info, not debug
+        [Tooltip("Enemies (05/12): a soft filled cone on the floor instead of the debug outline. Always visible, like the cameras.")]
+        [SerializeField] bool m_filledForEnemies = true; // Gameplay look for enemies
+        [SerializeField, Range(0f, 1f)] float m_fillAlpha = 0.34f; // Opacity at the tip (fades toward the edge)
 
         Senses m_senses; // Cached Senses
         EnemyAI m_ai; // Optional state source
@@ -41,6 +44,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         Stealth m_ollieStealth; // Ollie's stealth (shrinks the fast zone)
         float[] m_rayLength; // Last computed visible length of each ray
         float m_nextRefresh; // When to recalculate
+        Mesh m_fillMesh; MeshRenderer m_fillRenderer; Color m_shownColor; bool m_filled; float m_fastRadius; // Filled cone (enemies)
+        Vector3[] m_fillVerts; Color[] m_fillColors; // Reused buffers
 
         public float TargetHeight => m_ollie ? m_ollie.center.y * m_ollie.transform.lossyScale.y : m_defaultTargetHeight; // Middle of Ollie's body now
 
@@ -54,15 +59,18 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_line = DebugRanges.CreateLine(transform, "VisionCone", m_lineWidth); // Cone child
             m_fastLine = DebugRanges.CreateLine(transform, "VisionConeFast", m_lineWidth * 0.6f); // Inner arc child
             m_rayLength = new float[m_rays + 1]; // One length per ray
+            m_filled = m_filledForEnemies && m_ai; // Cameras keep their Senses FOV mesh and outline
+            if (m_filled) BuildFill();
         }
 
         // Redraws the cone from the enemy's position and facing.
         void LateUpdate()
         {
             bool alive = !m_ai || m_ai.State != EnemyState.Dead; // Hide when erased
-            bool show = (DebugRanges.Visible || m_alwaysVisible) && alive && m_senses.enabled && (!m_ai || m_ai.UseVision); // Debug on, sensing and not blind
+            bool show = (DebugRanges.Visible || m_alwaysVisible || m_filled) && alive && m_senses.enabled && (!m_ai || m_ai.UseVision); // Debug on, sensing and not blind
             m_line.enabled = show; // Toggle line
-            m_fastLine.enabled = show && m_showFastZone; // Toggle inner arc
+            m_fastLine.enabled = show && m_showFastZone && !m_filled; // Toggle inner arc (the filled cone shades it instead)
+            if (m_fillRenderer) m_fillRenderer.enabled = show;
             if (!show) return; // Nothing to draw
 
             if (!m_ollie) { var ollie = FindAnyObjectByType<PlayerMovement>(); if (ollie) { m_ollie = ollie.GetComponent<CharacterController>(); m_ollieStealth = ollie.GetComponent<Stealth>(); } } // Find Ollie once
@@ -75,6 +83,13 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             float angle = m_senses.Central_VisionAngle; // Full angle
             if (Time.time >= m_nextRefresh) { m_nextRefresh = Time.time + m_refreshTime; ClipRays(angle, radius); } // Recalculate the clipping
             Draw(angle, radius); // Lines from the cached lengths
+            if (m_filled) // Soft cone, smooth color change, thin soft rim instead of the thick debug outline
+            {
+                m_shownColor = Color.Lerp(m_shownColor, c, Time.deltaTime * 8f);
+                Color rim = Color.Lerp(m_shownColor, Color.white, 0.3f); rim.a = 0.16f; // Barely-there edge (05/12: the hard rim still read as the debug outline)
+                m_line.startColor = m_line.endColor = rim; m_line.widthMultiplier = 0.02f;
+                DrawFill(angle);
+            }
         }
 
         // Floor height under the viewer: an enemy stands on it; a camera is up on a pole, so it looks for the floor below (once).
@@ -134,6 +149,57 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             return false; // Clear line
         }
 
+        // Filled cone (05/12): mesh child on the floor, vertex colors (Sprites/Default: unlit, transparent, both sides).
+        void BuildFill()
+        {
+            var go = new GameObject("VisionConeFill · " + name); // World space, no parent: the enemy's scale and rotation do not bend it
+            m_fillMesh = new Mesh { name = "VisionConeFill" }; m_fillMesh.MarkDynamic();
+            go.AddComponent<MeshFilter>().sharedMesh = m_fillMesh;
+            m_fillRenderer = go.AddComponent<MeshRenderer>();
+            var shader = Shader.Find("Sprites/Default");
+            if (shader) m_fillRenderer.sharedMaterial = new Material(shader) { name = "VisionConeFill (auto)", renderQueue = 2900 }; // Before the sprites: the enemy is drawn over its own cone (05/12: the light crossed the TV guard)
+            m_fillRenderer.sortingOrder = -50; // Under every sprite
+            m_fillRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; m_fillRenderer.receiveShadows = false;
+            int n = m_rays + 1; // Rays
+            m_fillVerts = new Vector3[1 + n * 2]; m_fillColors = new Color[m_fillVerts.Length]; // Tip, then a near and a far point per ray
+            var tris = new int[m_rays * 9]; int t = 0;
+            for (int i = 0; i < m_rays; i++)
+            {
+                int n0 = 1 + i * 2, f0 = n0 + 1, n1 = n0 + 2, f1 = n0 + 3;
+                tris[t++] = 0; tris[t++] = n0; tris[t++] = n1; // Inner fan (fast zone)
+                tris[t++] = n0; tris[t++] = f0; tris[t++] = f1; tris[t++] = n0; tris[t++] = f1; tris[t++] = n1; // Outer band
+            }
+            m_fillMesh.vertices = m_fillVerts; m_fillMesh.colors = m_fillColors; m_fillMesh.triangles = tris;
+            m_shownColor = m_calmColor;
+        }
+
+        void OnDestroy() { if (m_fillRenderer) Destroy(m_fillRenderer.gameObject); if (m_fillMesh) Destroy(m_fillMesh); } // The fill has no parent
+        void OnDisable() { if (m_fillRenderer) m_fillRenderer.enabled = false; }
+
+        // Fills the mesh in world space (its object sits at the origin): stronger near the enemy and in the fast zone, fading to the edge.
+        void DrawFill(float fullAngle)
+        {
+            Vector3 floor = new Vector3(transform.position.x, FloorY() + 0.025f, transform.position.z);
+            Vector3 forward = transform.forward; forward.y = 0f; forward.Normalize();
+            bool chasing = m_ai && m_ai.State == EnemyState.Chase;
+            float pulse = chasing ? 0.85f + 0.15f * Mathf.Sin(Time.time * 10f) : 1f; // Alert: it throbs
+            float a0 = m_fillAlpha * pulse;
+            Color baseC = Color.Lerp(m_shownColor, Color.white, 0.3f); baseC.a = 1f; // Softer than the debug colors
+            m_fillVerts[0] = floor + forward * 0.45f; // Tip at the enemy's front, not inside its body m_fillColors[0] = new Color(baseC.r, baseC.g, baseC.b, a0 * 0.6f);
+            for (int i = 0; i <= m_rays; i++)
+            {
+                float a = Mathf.Lerp(-fullAngle * 0.5f, fullAngle * 0.5f, i / (float)m_rays);
+                Vector3 dir = Quaternion.Euler(0f, a, 0f) * forward;
+                float len = m_rayLength[i];
+                float near = len * 0.4f; // Gradient midpoint always inside the cone (short cones looked flat and solid)
+                m_fillVerts[1 + i * 2] = floor + dir * near;
+                m_fillVerts[2 + i * 2] = floor + dir * len;
+                m_fillColors[1 + i * 2] = new Color(baseC.r, baseC.g, baseC.b, a0 * 0.7f); // Strong near the enemy
+                m_fillColors[2 + i * 2] = new Color(baseC.r, baseC.g, baseC.b, 0f); // Fades out at the edge
+            }
+            m_fillMesh.vertices = m_fillVerts; m_fillMesh.colors = m_fillColors; m_fillMesh.RecalculateBounds();
+        }
+
         // Draws the outer cone and the inner fast arc from the cached ray lengths.
         void Draw(float fullAngle, float radius)
         {
@@ -149,6 +215,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             float stealth = m_ollieStealth ? m_ollieStealth.ProvideTotalStealthBuff() : 0f; // Ollie's stealth now
             float keep = 1f - stealth; // Share of awareness that still gets through
             float fastRadius = m_ai ? m_ai.InstantSpotReach : (keep > 0.5f ? radius * Mathf.Sqrt(1f - 0.5f / keep) : 0f); // Enemy AI: the instant-spot zone; else Senses half-speed zone
+            m_fastRadius = fastRadius; // Shaded in the filled cone
             m_fastLine.loop = false; // Open arc
             m_fastLine.positionCount = m_rays + 1; // One point per ray
             m_fastLine.enabled &= fastRadius > 0.05f; // Hide when too stealthy

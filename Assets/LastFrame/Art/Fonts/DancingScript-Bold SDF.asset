@@ -81,15 +81,15 @@ MonoBehaviour:
   m_FontFeatureTable:
     m_MultipleSubstitutionRecords: []
     m_LigatureSubstitutionRecords:
-    - m_ComponentGlyphIDs: 2700000027000000
+    - m_ComponentGlyphIDs: 2700000027000000u
       m_LigatureGlyphID: 451
-    - m_ComponentGlyphIDs: 2700000049000000
+    - m_ComponentGlyphIDs: 2700000049000000u
       m_LigatureGlyphID: 351
-    - m_ComponentGlyphIDs: 2000000020000000
+    - m_ComponentGlyphIDs: 2000000020000000u
       m_LigatureGlyphID: 448
-    - m_ComponentGlyphIDs: 2f00000023000000
+    - m_ComponentGlyphIDs: 2f00000023000000u
       m_LigatureGlyphID: 457
-    - m_ComponentGlyphIDs: 2a0000002d000000
+    - m_ComponentGlyphIDs: 2a0000002d000000u
       m_LigatureGlyphID: 452
     m_GlyphPairAdjustmentRecords:
     - m_FirstAdjustmentRecord:

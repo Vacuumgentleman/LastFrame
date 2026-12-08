@@ -57,6 +57,7 @@ namespace LastFrame.UI
         [SerializeField] WeaponType m_currentWeapon = WeaponType.Corrector; //almacena el arma equipada
 
         public WeaponType CurrentWeapon => m_currentWeapon;
+        bool m_unarmed; // True while Ollie has no weapon (tutorial start): the weapon icon is hidden
 
 
         [Header("Ammo (bottom right)")]
@@ -125,7 +126,8 @@ namespace LastFrame.UI
             else if (weapon is CorrectorMelee)
                 m_currentWeapon = WeaponType.Corrector;
             else
-                return;
+                m_unarmed = true; // Tutorial: no weapon found yet (05/12)
+            if (weapon) m_unarmed = false; // A weapon is in her hands
 
             RefreshWeapon();
         }
@@ -223,12 +225,13 @@ namespace LastFrame.UI
             if (m_meleeIcon != null)
             {
                 m_meleeIcon.sprite = m_currentWeapon == WeaponType.Corrector ? m_correctorSprite : m_plumaSprite; m_meleeIcon.color = Color.white;
+                m_meleeIcon.enabled = !m_unarmed; // Hidden until the first weapon is found
             }
 
             if (m_meleeCooldownOverlay != null)
             {
                 m_meleeCooldownOverlay.gameObject.SetActive(
-                    m_currentWeapon == WeaponType.Corrector
+                    m_currentWeapon == WeaponType.Corrector && !m_unarmed
                 );
             }
         }

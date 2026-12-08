@@ -100,6 +100,12 @@ namespace LastFrame.UI
             }
         }
 
+        /// <summary>05/12: hides the bar until the boss shows up (BossEntrance).</summary>
+        public void SetVisible(bool on)
+        {
+            if (bossPanel && boss != null && !boss.IsDefeated) bossPanel.SetActive(on);
+        }
+
         private void HandleHealth(int current, int max)
         {
             currentHealth = current;

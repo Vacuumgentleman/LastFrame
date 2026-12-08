@@ -45,9 +45,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         void LateUpdate()
         {
             if (!m_ai || !m_label || m_ai.State == EnemyState.Dead) return; // Nothing to show
-            string symbol = m_ai.State == EnemyState.Chase ? "!" : m_ai.State == EnemyState.Investigate ? "?" + ReasonText(m_ai.LastStimulus) : ""; // GDD symbols
-            string awareness = m_showAwareness && m_ai.SeeAwareness > 0f ? $"\n<size=35%>{m_ai.SeeAwareness:0}/{m_ai.AlertAwareness}</size>" : ""; // e.g. "34/50"
-            m_label.text = symbol + awareness; // Final label
+            string symbol = m_ai.State == EnemyState.Chase ? "!" : m_ai.State == EnemyState.Investigate ? "?" : ""; // GDD symbols (05/12: only ? and !, no reason or numbers)
+            m_label.text = symbol; // 05/12: the awareness numbers (m_showAwareness) and the reason text are no longer shown to the player
         }
 
         // Short debug text for the reason the enemy is investigating.
