@@ -144,7 +144,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
 
             PlayerInputReader player = FindPlayer(); // Ollie
             bool near = player && IsNear(player.transform.position); // In range?
-            string text = Used || m_waiting ? m_usedPrompt : Recharging ? m_rechargingPrompt + " " + Mathf.CeilToInt(m_readyAt - Time.time) : (CanUse ? m_readyPrompt : m_noTapePrompt); // What to say
+            string text = Used || m_waiting ? m_usedPrompt : Recharging ? m_rechargingPrompt + " " + Mathf.CeilToInt(m_readyAt - Time.time) : (CanUse ? LastFrame.GameFeel.KeyIcons.Prompt(m_readyPrompt) : m_noTapePrompt); // What to say
             ShowNear(near && !string.IsNullOrEmpty(text)); // Outline and prompt
             if (!near) return; // Nothing else to do
             if (m_prompt) m_prompt.text = text; // Prompt

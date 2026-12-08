@@ -15,6 +15,15 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         public static string P => Icon("P"); // Pause
         public static string Click => Icon("CLIC", 190); // Attack
 
+        /// <summary>Prompt of something she uses with E ("E", "E · Salir"...): the letter becomes the drawing of the key.</summary>
+        public static string Prompt(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text; // Nothing
+            text = text.Replace("<bounce>E</bounce>", "E"); // Old letter effect
+            if (text == "E") return E; // Only the key
+            return text.StartsWith("E · ") ? E + " " + text.Substring(4) : text; // Key and action
+        }
+
         // Rich text tag of one key, bigger than the letters around it.
         static string Icon(string key, int size = 150) => $"<size={size}%><sprite=\"LF_Keys\" name=\"{key}\"></size>"; // Size in percent of the text
     }

@@ -173,7 +173,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
                 float dist = (w.transform.position - box.transform.position).sqrMagnitude;
                 if (dist < best && dist < 144f) { best = dist; well = w; }
             }
-            if (well) yield return cine.ShotOf(well.transform.position, "<bounce>Tintero sin fondo</bounce>: pulsa <wave>E</wave> para recargar\n<size=75%>Vuelve las veces que quieras</size>", 2.4f, 0.6f, 45f, 0.4f);
+            if (well) yield return cine.ShotOf(well.transform.position, "<bounce>Tintero sin fondo</bounce>: pulsa " + KeyIcons.E + " para recargar\n<size=75%>Vuelve las veces que quieras</size>", 2.4f, 0.6f, 45f, 0.4f);
             yield return cine.ReturnToPlayer();
         }
 
