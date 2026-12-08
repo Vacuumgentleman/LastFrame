@@ -60,6 +60,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         [Tooltip("If the sprite wall guard blocks the enemy this long near its destination, the point counts as reached (it is behind a wall from the camera view).")]
         [SerializeField] float m_giveUpBlockedTime = 0.5f; // Seconds blocked before giving up on a point
         [SerializeField] float m_giveUpExtraDistance = 1.5f; // Extra distance accepted when blocked (meters)
+        [Tooltip("Walking without advancing this long (a gap where it does not fit): it gives up on that point and looks around there.")]
+        [SerializeField] float m_giveUpStuckTime = 2f; // Seconds without advancing
 
         NavMeshAgent m_agent; // Cached NavMeshAgent
         SpriteWallGuard m_wallGuard; // Optional: keeps the sprite out of walls (issue #27)
@@ -68,6 +70,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         Vector3 m_postPosition; // Where a guard without route stands (its start)
         Quaternion m_postRotation; // Where it looks while standing guard
         float m_stateTimer; // Generic timer used by each state
+        Vector3 m_stuckFrom; // Where it was when it last advanced
+        float m_stuckTime; // Seconds without advancing
         float m_lastSeenTime; // Time when Ollie was last seen
         float m_nextAttackTime; // Time when the eraser can hit again
         Vector3 m_targetPosition; // Where the enemy is going (noise or last seen position)
@@ -166,6 +170,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (State == EnemyState.Dead) return; // Dead enemies do nothing
 
             Sense(); // Update target info from Senses
+            GiveUpIfStuck(); // Never walk in place forever
 
             switch (State) // Run the active state
             {
@@ -378,6 +383,20 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_agent.speed = speed; // Movement speed
             m_agent.isStopped = false; // Make sure it moves
             m_agent.SetDestination(position); // Path to the point
+        }
+
+        // Patrolling or investigating without advancing: drops the path, so this spot counts as the destination (it looks around and goes on).
+        void GiveUpIfStuck()
+        {
+            bool walking = (State == EnemyState.Patrol || State == EnemyState.Investigate) && m_agent.isOnNavMesh && m_agent.hasPath && !m_agent.isStopped && m_agent.remainingDistance > m_arriveDistance; // Should be moving
+            Vector3 moved = transform.position - m_stuckFrom; // Since it last advanced
+            moved.y = 0f; // Flat
+            if (!walking || moved.magnitude > 0.3f) { m_stuckFrom = transform.position; m_stuckTime = 0f; return; } // Fine
+            m_stuckTime += Time.deltaTime; // Count
+            if (m_stuckTime < m_giveUpStuckTime) return; // Still trying
+            m_stuckTime = 0f; // Start over
+            m_agent.ResetPath(); // No path = arrived
+            Debug.Log($"[EnemyAI] {name} got stuck at {transform.position} and gave up on that point", this); // Debug
         }
 
         // True when the agent reached its destination.
