@@ -64,6 +64,44 @@ namespace LastFrame.Level // Level pieces of Last Frame
         /// <summary>A memory starts playing on this projector.</summary>
         public event Action<BossProjector> OnProjected; // Music, dialogue, HUD
 
+        // ---------- New fight (BossInkFight): the projectors are the prize, not the way to hurt it ----------
+
+        /// <summary>The new fight drives the projectors.</summary>
+        public static bool Scripted { get; set; } // Off = old rules
+        bool m_lit; // Showing its memory for good
+        string m_question; // Prompt while it waits for Ollie (null = nothing to do)
+        Action m_answer; // What E does
+
+        /// <summary>Where its memory is seen.</summary>
+        public Vector3 ScreenPoint => m_screen ? m_screen.position : transform.position;
+
+        /// <summary>Turns it on and leaves its memory on screen.</summary>
+        public void TurnOn()
+        {
+            if (m_lit) return; // Already on
+            m_lit = true; // For good
+            OnProjected?.Invoke(this); // Rattle
+        }
+
+        /// <summary>Waits for Ollie to press E here (the end of the fight).</summary>
+        public void Ask(string prompt, Action answer) { m_question = prompt; m_answer = answer; }
+
+        // Its look and the last question.
+        void UpdateScripted()
+        {
+            if (m_body && m_activeSprite && m_readySprite) { m_body.sprite = m_lit ? m_activeSprite : m_readySprite; m_body.color = Color.white; } // On or off
+            if (m_screenLight) m_screenLight.enabled = m_lit; // Memory
+            PlayerInputReader player = FindPlayer(); // Ollie
+            bool near = m_answer != null && player && IsNear(player.transform.position) && !Core.GameplayLock.IsLocked; // Something to do here
+            ShowNear(near); // Prompt
+            if (!near) return; // Far
+            if (m_prompt) m_prompt.text = LastFrame.GameFeel.KeyIcons.Prompt(m_question); // E
+            if (!player.InteractPressedThisFrame) return; // Waiting
+            var answer = m_answer; m_answer = null; // Only once
+            ShowNear(false); // Done
+            answer(); // Go
+        }
+
         // True when Ollie may play a memory here.
         public bool CanUse => !Used && !m_waiting && !Recharging && !(s_lastPlayed && s_lastPlayed.m_waiting) && (!m_requiresCollectedTape || s_used < Core.SetFlow.TapesCollected); // Tape rule
         /// <summary>True while a missed memory rewinds.</summary>
@@ -71,7 +109,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
 
         // Resets the per-scene counter when a scene starts.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() { s_used = 0; s_player = null; s_lastPlayed = null; s_missTipShown = false; } // Domain reload off safe
+        static void ResetStatics() { s_used = 0; s_player = null; s_lastPlayed = null; s_missTipShown = false; Scripted = false; } // Domain reload off safe
 
         // Finds the optional children and hides the prompt and outline.
         void Awake()
@@ -147,7 +185,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
         // Shows the state and listens for E while Ollie is close.
         void Update()
         {
-
+            if (Scripted) { UpdateScripted(); return; } // New fight
             TickWaiting(); // Missed memories rewind
             bool isProjecting = Time.time < m_lightUntil;
 

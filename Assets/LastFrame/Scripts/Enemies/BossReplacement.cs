@@ -53,6 +53,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         [SerializeField] BossRigAnimator m_rig; // Animated boss (empty = old flat sprite)
         [Tooltip("05/12: attacks, phases, roar and intro of the fight. Empty = fights like a guard with more health.")]
         [SerializeField] BossMoveset m_moveset; // Fight choreography
+        [Tooltip("08/12 prototype. On = \"Mancha la copia\" (three acts, the ink blinds it). Off = the old fight with the four projectors.")]
+        [SerializeField] bool m_useInkFight = true; // Which fight
 
         float m_invulnerableUntil; // Time when it can take damage again
         float m_stunnedUntil; // Time when the stun ends
@@ -62,6 +64,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         Vector3 m_watchPoint; // Where it stops to watch
         float m_watchSeconds; // Stun length once it arrives
         float m_watchGiveUpAt; // Time when it stops walking and watches anyway
+        BossInkFight m_inkFight; // New fight (null = old one)
         SpriteWallGuard m_wallGuard; // Keeps its head out of the walls
         float m_wallGuardBackAt; // Time when the guard works again
         Vector3 m_wallHeldAt; // Where the wall was holding it
@@ -70,10 +73,14 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public int Health { get; private set; } // Current health
         public int MaxHealth => m_maxHealth; // Max health (HUD bar)
         public int PhaseIndex { get; private set; } = -1; // Current phase (0-based)
-        public string PhaseName => PhaseIndex >= 0 && PhaseIndex < m_phases.Length ? m_phases[PhaseIndex].Name : ""; // Debug / HUD
+        public string PhaseName => m_inkFight ? m_inkFight.ActName : PhaseIndex >= 0 && PhaseIndex < m_phases.Length ? m_phases[PhaseIndex].Name : ""; // Debug / HUD
         public bool IsStunned => Time.time < m_stunnedUntil; // True while stunned
         public bool IsGoingToWatch => m_goingToWatch; // True while walking to a projection
         public bool IsDefeated => State == EnemyState.Dead; // True once beaten
+        public BossInkFight InkFight => m_inkFight; // New fight, or null
+        public bool IsOpen => IsStunned || (m_inkFight && m_moveset && m_moveset.IsDizzy); // Any hit counts now
+        public bool IsInvulnerable => Time.time < m_invulnerableUntil; // Grace time after a hit
+        protected override bool CanErase => !m_inkFight; // New fight: only attacks warned on the floor
 
         public event Action<int, int> OnHealthChanged; // (current, max) for the HUD bar
         public event Action<int> OnPhaseChanged; // New phase index (music, attacks, dialogue)
@@ -92,13 +99,16 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         protected override void Awake()
         {
             base.Awake(); // Enemy setup (senses, agent)
+            var fight = GetComponent<BossInkFight>(); // Maybe in the prefab
+            if (!fight) fight = gameObject.AddComponent<BossInkFight>(); // Or added here
+            if (m_useInkFight) { m_inkFight = fight; m_maxHealth = BossInkFight.Lives; } // As many lives as Ollie
             Health = m_maxHealth; // Full
             if (!m_rig) m_rig = GetComponentInChildren<BossRigAnimator>(true); // Animated boss, if any
             if (!m_moveset) m_moveset = GetComponent<BossMoveset>(); // Fight choreography, if any
             if (!m_sprite) m_sprite = GetComponentInChildren<SpriteRenderer>(); // Default drawing
             if (m_sprite) m_baseColor = m_sprite.color; // Rest color
             m_wallGuard = GetComponent<SpriteWallGuard>(); // Optional
-            UpdatePhase(); // Phase 0
+            if (m_inkFight) PhaseIndex = 0; else UpdatePhase(); // Phase 0
         }
 
         // Stunned: stands still and does not sense; otherwise behaves like any enemy.
@@ -109,10 +119,11 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (IsStunned) // Projector memory, etc.
             {
                 if (Agent && Agent.isOnNavMesh) { Agent.isStopped = true; Agent.velocity = Vector3.zero; m_frozeAgent = true; } // Frozen
-                Tint(m_stunColor); // Grey
+                Tint(m_inkFight ? m_baseColor : m_stunColor); // Grey (new fight: its own colours, so the ink stains are seen)
                 return; // No sensing, no attacks
             }
             if (m_frozeAgent && Agent && Agent.isOnNavMesh) { Agent.isStopped = false; m_frozeAgent = false; } // Resume once after a stun
+            if (m_inkFight) { Tint(IsInvulnerable && Time.timeScale > 0f ? m_hurtColor : m_baseColor); m_inkFight.TickBoss(); return; } // New fight
             if (m_goingToWatch) { WalkToProjection(); return; } // Drawn by the memory: ignores Ollie on the way
             Tint(Time.time < m_invulnerableUntil ? m_hurtColor : m_baseColor); // Flash after a hit
             if (m_moveset && m_moveset.TickFight()) return; // The fight drives it (attacks, roar)
@@ -172,6 +183,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public override void TakeDamage(DamageInfo info)
         {
             if (IsDefeated) return; // Already beaten
+            if (m_inkFight) { m_inkFight.TakeHit(info); return; } // New fight
             if (Time.time < m_invulnerableUntil) return; // Grace time after a hit
             if (m_onlyVulnerableWhenStunned && !IsStunned) return; // Option A: only while a memory is projected
             Health = Mathf.Max(0, Health - Mathf.Max(1, info.Amount)); // At least one point per hit
@@ -181,6 +193,38 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             Debug.Log($"[BossReplacement] hit by {info.Type}: {Health}/{m_maxHealth}", this); // Console
             if (Health <= 0) { Defeat(); return; } // Beaten
             UpdatePhase(); // Maybe a new phase
+        }
+
+        // ---------- New fight (BossInkFight decides, the boss obeys) ----------
+
+        /// <summary>Guard behaviour for this frame: patrols, hears, sees and chases.</summary>
+        public void RunBrain() => base.Update(); // Like any enemy
+        /// <summary>Searches around these points.</summary>
+        public void Search(Transform[] points, float speed, float wait) => SetRoute(points, speed, wait); // Route
+        /// <summary>Loses Ollie and goes back to searching.</summary>
+        public void LoseOllie() => Forget(); // Calm
+        /// <summary>Speed while it chases.</summary>
+        public void SetChaseSpeed(float speed) => ChaseSpeed = speed; // Per act
+        /// <summary>Ends the stun now.</summary>
+        public void WakeUp() => m_stunnedUntil = 0f; // Awake
+        /// <summary>The last life is gone and the show is over: dissolves and drops the tape.</summary>
+        public void Beat() => Defeat(); // Same end as the old fight
+
+        /// <summary>Takes one life (the bar, the hit feedback) without dying.</summary>
+        public void LoseLife()
+        {
+            Health = Mathf.Max(0, Health - 1); // One less
+            m_invulnerableUntil = Time.time + m_hitInvulnerability; // Grace time
+            m_stunnedUntil = 0f; // Awake
+            OnHealthChanged?.Invoke(Health, m_maxHealth); // HUD bar and feedback
+            Debug.Log($"[BossReplacement] {Health}/{m_maxHealth} lives left", this); // Console
+        }
+
+        /// <summary>Starts an act (bar label, sound).</summary>
+        public void SetAct(int index)
+        {
+            PhaseIndex = index; // Wind-up times and label
+            OnPhaseChanged?.Invoke(index); // Listeners
         }
 
         // Picks the deepest phase whose threshold the health has crossed and applies its values.

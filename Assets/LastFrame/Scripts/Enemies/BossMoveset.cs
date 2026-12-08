@@ -105,6 +105,45 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         /// <summary>True once the fight has started.</summary>
         public bool FightStarted => m_started;
 
+        // ---------- New fight (BossInkFight picks the moves) ----------
+
+        bool m_exposed; // Its attack already came out: it cannot block
+        /// <summary>A move is playing.</summary>
+        public bool IsBusy => m_move != Move.None;
+        /// <summary>It crashed into something and cannot defend itself.</summary>
+        public bool IsDizzy => m_move == Move.Dizzy;
+        /// <summary>In the middle of an attack that already came out.</summary>
+        public bool IsExposed => m_exposed || IsDizzy;
+
+        /// <summary>Numbers of the new fight: longer charges, more time to hit it back.</summary>
+        public void Tune(float chargeLength, float dizzyTime, float sweepRecover, string dizzyTip, float sweepWindup)
+        {
+            m_chargeLength = chargeLength; m_dizzyTime = dizzyTime; m_sweepRecover = sweepRecover; m_dizzyTip = dizzyTip; m_sweepWindup = new[] { sweepWindup }; // Replace the old ones
+        }
+
+        /// <summary>Swings the spear if Ollie is close. True if it started.</summary>
+        public bool TrySweep()
+        {
+            if (IsBusy || !FindOllie() || Time.time < m_sweepReady || Flat(m_ollie.position - transform.position).magnitude > m_sweepTrigger) return false; // Not now
+            Begin(Move.Sweep, Sweep(false)); // Go
+            return true;
+        }
+
+        /// <summary>Charges at Ollie if she is not too close and nothing is in between. True if it started.</summary>
+        public bool TryCharge(float minDistance)
+        {
+            if (IsBusy || !FindOllie() || Flat(m_ollie.position - transform.position).magnitude < minDistance) return false; // Not now
+            if (!HasLineTo(m_ollie.position)) return false; // Something in between
+            if (NavMesh.Raycast(transform.position, transform.position + DirTo(m_ollie.position) * 2.5f, out _, NavMesh.AllAreas)) return false; // No room to run
+            Begin(Move.Charge, Charge(false)); // Go
+            return true;
+        }
+
+        /// <summary>Walks to a point.</summary>
+        public void Walk(Vector3 point, float speed) { if (!IsBusy) WalkTo(point, speed); } // Not during a move
+        /// <summary>Stands still.</summary>
+        public void Halt() => Stop(); // No path
+
         void Awake()
         {
             m_boss = GetComponent<BossReplacement>();
@@ -147,7 +186,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public void Interrupt()
         {
             if (m_moveRoutine != null) StopCoroutine(m_moveRoutine);
-            m_moveRoutine = null; m_move = Move.None;
+            m_moveRoutine = null; m_move = Move.None; m_exposed = false;
             m_telegraph?.Hide();
             if (m_rig) m_rig.StopPerforming();
         }
@@ -196,7 +235,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 
         void HandlePhase(int phase)
         {
-            if (phase <= 0 || !m_started || m_boss.IsDefeated) return; // Phase 1 is the start
+            if (phase <= 0 || !m_started || m_boss.IsDefeated || m_boss.InkFight) return; // Phase 1 is the start
             Interrupt();
             Begin(Move.Roar, Roar());
             m_sweepReady = m_throwReady = m_chargeReady = 0f; // New phase: everything ready after the roar
@@ -220,6 +259,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
                 yield return null;
             }
             m_telegraph.Hide(); Flash(-1f);
+            m_exposed = true; // Out of guard
             if (m_rig) m_rig.SetMoveSpeed(1.8f); // Swing
             Sound(SoundIds.CorrectorSwing, 0.7f);
             yield return new WaitForSeconds(0.12f); // Spear reaches the arc
@@ -287,6 +327,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
                 yield return null;
             }
             m_telegraph.Hide(); Flash(-1f);
+            m_exposed = true; // Out of guard
             if (m_rig) m_rig.Perform(m_rig.WalkState, 3f, 3f);
             bool hit = false; float travelled = 0f;
             while (travelled < length - 0.05f)
@@ -377,7 +418,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 
         void End()
         {
-            m_move = Move.None; m_moveRoutine = null;
+            m_move = Move.None; m_moveRoutine = null; m_exposed = false;
             m_nextDecision = Time.time + 0.15f; // A breath before the next decision
             if (m_agent && m_agent.isOnNavMesh) m_agent.isStopped = false;
         }
@@ -497,7 +538,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         // ---------- Floor warning ----------
 
         // A flat mesh on the floor (Sprites/Default: unlit, transparent, vertex colours): a faint full shape and a stronger part that fills up.
-        class Telegraph
+        internal class Telegraph
         {
             readonly GameObject m_go; readonly Mesh m_mesh; readonly MeshRenderer m_renderer; readonly float m_y;
             readonly List<Vector3> m_v = new List<Vector3>(); readonly List<Color> m_c = new List<Color>(); readonly List<int> m_t = new List<int>();

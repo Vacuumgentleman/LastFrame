@@ -338,6 +338,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 
             if (m_agent.isOnNavMesh) { m_agent.isStopped = true; m_agent.ResetPath(); m_agent.velocity = Vector3.zero; } // Stop in front of her (do not push her)
             FaceTarget(m_target.position); // Look at Ollie while hitting
+            if (!CanErase) return; // Another script attacks for it (boss)
             if (Time.time < m_nextAttackTime) return; // Cooling down
 
             m_nextAttackTime = Time.time + m_attackCooldown; // Start cooldown
@@ -466,6 +467,23 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (State != EnemyState.Chase) { State = EnemyState.Chase; OnStateChanged?.Invoke(State); } // No GoTo: the moveset moves it
         }
 
+        // Sets the route while playing (boss: it searches around Ollie).
+        protected void SetRoute(Transform[] points, float speed, float wait)
+        {
+            m_patrolPoints = points; m_patrolIndex = 0; // New route
+            m_patrolSpeed = speed; m_waitAtPoint = wait; // Pace
+        }
+
+        // Forgets Ollie and goes back to its route (boss: the lights go out).
+        protected void Forget()
+        {
+            if (State == EnemyState.Dead) return; // Erased
+            m_senses.ResetAwarness(); // Nothing seen
+            SeeAwareness = m_prevSeeAwareness = 0f; m_seeingNow = false; // Nothing remembered
+            SetState(EnemyState.Patrol); // Back to the route
+        }
+
+        protected virtual bool CanErase => true; // False = the basic eraser hit is off
         protected virtual float DissolveDelay => 0f; // 05/12: seconds before flattening (the boss plays its death clip first)
         protected NavMeshAgent Agent => m_agent; // For derived enemies (stop it while stunned)
         protected float ChaseSpeed { get => m_chaseSpeed; set => m_chaseSpeed = value; } // Boss phases make it faster

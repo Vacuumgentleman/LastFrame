@@ -154,6 +154,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         void HandleTakedown(Transform target, Vector3 point)
         {
             Play(m_takedown, point); // Hit-stop, slow motion, zoom punch, lens bump
+            if (target && (target.GetComponent<BossCopy>() || (target.TryGetComponent(out BossReplacement boss) && boss.InkFight))) return; // New boss fight: it says its own words
             FeelPopups.Show("<bounce>¡Borrado!</bounce>", point + Vector3.up * 1.2f, m_goodColor, 1.1f); // Reward
         }
 
@@ -162,6 +163,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             if (reason == MeleeMissReason.Nothing) return; // Air swing: the swing squash is enough
             if (Time.unscaledTime - m_lastMissPopup < 1.6f) return; // Not every click (the last one is still on screen)
             m_lastMissPopup = Time.unscaledTime;
+            if (target && target.TryGetComponent(out BossReplacement boss) && boss.InkFight) { ScreenToast.Show("Primero <wave>mánchalo</wave> con tinta", m_inkColor, 2.4f); return; } // New boss fight: the ink opens it
             string text = reason == MeleeMissReason.Seen ? "<shake>¡Te vio!</shake>" // Already chasing her
                         : reason == MeleeMissReason.NotFromBehind ? "<wave>¡Por detrás!</wave>" // Facing it
                         : "<wave>¡Agáchate!</wave> <size=70%>(C o Espacio)</size>"; // Standing up
@@ -190,7 +192,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             if (boss) boss.OnStunned += seconds => // Boss hypnotized by a memory: the camera leans in so it reads
             {
                 Play(m_stun, boss.transform.position); // Zoom, lens, aberration, slow motion
-                ScreenToast.Show("<wiggle>¡Aturdido!</wiggle>  ¡Bórralo con el <bounce>corrector</bounce>!", m_goodColor, 3f); // What to do now, big on the screen (05/12)
+                if (!boss.InkFight) ScreenToast.Show("<wiggle>¡Aturdido!</wiggle>  ¡Bórralo con el <bounce>corrector</bounce>!", m_goodColor, 3f); // What to do now, big on the screen (05/12)
             };
             enemy.OnStaggered += () => // Corrector hit without stealth: it freezes, one more erases it (08/12)
             {

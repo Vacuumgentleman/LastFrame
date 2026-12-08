@@ -119,6 +119,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (m_moveset) m_moveset.enabled = true;
             SetBossBar(true);
             m_done = true; m_playing = false;
+            if (m_boss.InkFight) m_boss.InkFight.Begin(); // New fight
             Debug.Log("[BossEntrance] El Reemplazo appeared: the fight starts", this);
         }
 
@@ -178,6 +179,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             director.HideCaption();
             if (GameFeelDirector.Instance) GameFeelDirector.Instance.BossRoar(center);
             yield return director.Hold(0.6f);
+            if (m_boss.InkFight) yield return m_boss.InkFight.Opening(); // New fight: lights out
             if (m_rig) { m_rig.StopPerforming(); m_rig.UseUnscaledTime(false); }
             Destroy(fx.root, 3f);
             yield return director.ReturnToPlayer();
