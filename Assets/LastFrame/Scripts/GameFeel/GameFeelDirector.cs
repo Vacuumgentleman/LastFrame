@@ -191,6 +191,12 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
                 Play(m_stun, boss.transform.position); // Zoom, lens, aberration, slow motion
                 ScreenToast.Show("<wiggle>¡Aturdido!</wiggle>  ¡Bórralo con el <bounce>corrector</bounce>!", m_goodColor, 3f); // What to do now, big on the screen (05/12)
             };
+            enemy.OnStaggered += () => // Corrector hit without stealth: it freezes, one more erases it (08/12)
+            {
+                Play(squash, enemy.transform.position); // Squash and ink tint
+                Play(m_kill, enemy.transform.position); // Hit-stop and shake
+                FeelPopups.Show("<shake>¡Otro golpe!</shake>", enemy.transform.position + Vector3.up * 2.2f, m_goodColor, 1.1f); // What to do now
+            };
             enemy.OnStateChanged += state =>
             {
                 if (!enemy) return; // Destroyed

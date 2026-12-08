@@ -85,8 +85,8 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
                 cine.ShowCaption("Luego <bounce>clic izquierdo</bounce> para borrarlo"); // How to strike
                 yield return cine.Hold(2.2f);
                 cine.HideCaption();
-                cine.ShowCaption("<shake>De frente no funciona</shake>"); // Rule
-                yield return cine.Hold(1.6f);
+                cine.ShowCaption("De frente necesitas <shake>dos golpes</shake>"); // Rule (08/12)
+                yield return cine.Hold(2f);
                 cine.HideCaption();
             }
             yield return cine.ReturnToPlayer(); // Back to Ollie

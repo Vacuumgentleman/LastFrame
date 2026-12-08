@@ -72,6 +72,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         float m_stateTimer; // Generic timer used by each state
         Vector3 m_stuckFrom; // Where it was when it last advanced
         float m_stuckTime; // Seconds without advancing
+        int m_openHits; // Corrector hits taken face to face (not a takedown)
+        float m_staggeredUntil; // Frozen by one of those hits until this time
         float m_lastSeenTime; // Time when Ollie was last seen
         float m_nextAttackTime; // Time when the eraser can hit again
         Vector3 m_targetPosition; // Where the enemy is going (noise or last seen position)
@@ -108,6 +110,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public bool SomethingWasDetected() => State == EnemyState.Chase; // True while it has seen her and chases
         public event Action<EnemyState> OnStateChanged; // For the "?" / "!" label and audio
         public event Action<GameObject> OnAttack; // Raised when the eraser hits
+        public event Action OnStaggered; // An open corrector hit froze it for a moment (feedback)
+        public bool IsStaggered => Time.time < m_staggeredUntil; // Frozen by an open corrector hit
         public static event Action OnEnemyErased;
 
         // Caches components and the faction filter.
@@ -168,6 +172,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         protected virtual void Update()
         {
             if (State == EnemyState.Dead) return; // Dead enemies do nothing
+
+            if (IsStaggered) return; // Frozen by a corrector hit
 
             Sense(); // Update target info from Senses
             GiveUpIfStuck(); // Never walk in place forever
@@ -405,6 +411,24 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (!m_agent.isOnNavMesh || m_agent.pathPending) return false; // Still calculating
             if (m_agent.remainingDistance <= m_arriveDistance) return true; // Close enough
             return m_wallGuard && m_wallGuard.BlockedTime >= m_giveUpBlockedTime && m_agent.remainingDistance <= m_arriveDistance + m_giveUpExtraDistance; // Point is in the blocked band near a wall
+        }
+
+        /// <summary>Corrector hit without stealth (08/12): freezes the enemy for a moment, then it chases her. Returns true when it already took enough hits to be erased.</summary>
+        public bool TakeOpenHit(Transform attacker, int hitsToErase, float staggerTime)
+        {
+            if (State == EnemyState.Dead) return false; // Already erased
+            m_openHits++; // One more
+            if (m_openHits >= hitsToErase) return true; // The corrector erases it
+            m_staggeredUntil = Time.time + staggerTime; // Frozen
+            m_target = attacker; // It knows who hit it
+            m_targetPosition = attacker.position; // And where
+            m_lastSeenTime = m_staggeredUntil; // It starts looking for her when it recovers
+            m_nextAttackTime = Mathf.Max(m_nextAttackTime, m_staggeredUntil + 0.3f); // No eraser hit right away
+            LastStimulus = EnemyStimulus.Seen; // Reason
+            if (State != EnemyState.Chase) SetState(EnemyState.Chase); // "!"
+            if (m_agent.isOnNavMesh) { m_agent.isStopped = true; m_agent.ResetPath(); m_agent.velocity = Vector3.zero; } // Stop
+            OnStaggered?.Invoke(); // Feedback
+            return false; // Still alive
         }
 
         // Receives a hit from Ollie: one ink drop or one corrector hit erases the enemy (team decision 26/11).
