@@ -4606,6 +4606,7 @@ GameObject:
   m_Component:
   - component: {fileID: 342774286088557915}
   - component: {fileID: 5701582399032299028}
+  - component: {fileID: 6120344871559027427}
   m_Layer: 0
   m_Name: PF_Pickup_Pluma
   m_TagString: Untagged
@@ -4657,6 +4658,32 @@ MonoBehaviour:
   m_sound: {fileID: 0}
   m_volume: 1
   m_weapon: 0
+--- !u!114 &6120344871559027427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540438433371398194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2b5a3fd8146a4b43918e32bd238a3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastFrame.GameFeel.WeaponBeacon
+  m_swingAngle: 35
+  m_swingSpeed: 1.8
+  m_hopEvery: 2.2
+  m_hopHeight: 0.38
+  m_squash: 0.16
+  m_color: {r: 0.8, g: 0.45, b: 1.3, a: 1}
+  m_outlineAlpha: 0.9
+  m_raysAlpha: 0.3
+  m_raysSize: 2.2
+  m_shadowAlpha: 0.9
+  m_shadowSize: 1.25
+  m_outlineMaterial: {fileID: 2100000, guid: d81380026ea9d364b98c24e4d1cfa179, type: 2}
+  m_raysMaterial: {fileID: 2100000, guid: b6252e3236a435f448222293c97cb26f, type: 2}
+  m_starMaterial: {fileID: 2100000, guid: 0bdc9a21c1c52284a8ae80eda072292c, type: 2}
 --- !u!1 &2452241301006098230
 GameObject:
   m_ObjectHideFlags: 0
