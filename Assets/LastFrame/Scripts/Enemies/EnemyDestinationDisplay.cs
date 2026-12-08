@@ -5,7 +5,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 {
     /// <summary>
     /// Debug marker of where the enemy believes Ollie is: a line from the enemy to the last known position and a small ring there.
-    /// Orange while investigating ("?"), red while chasing ("!"). Hidden while patrolling.
+    /// Orange while investigating ("?"), red while chasing ("!"). Hidden while patrolling, and always hidden in the game (08/12): it gave away where the enemy was going.
     /// </summary>
     [RequireComponent(typeof(EnemyAI))] // Source of the last known position
     public class EnemyDestinationDisplay : MonoBehaviour // Enemy target debug view
@@ -30,7 +30,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         // Draws the line and ring when the enemy is investigating or chasing.
         void LateUpdate()
         {
-            bool show = DebugRanges.Visible && m_ai.HasLastKnownPosition; // Only with a target
+            bool show = DebugRanges.EnemyInfo && m_ai.HasLastKnownPosition; // Test scenes only, with a target
             m_path.enabled = m_marker.enabled = show; // Toggle both
             if (!show) return; // Nothing to draw
 

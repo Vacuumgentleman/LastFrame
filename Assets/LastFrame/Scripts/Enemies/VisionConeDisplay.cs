@@ -74,7 +74,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         {
             bool alive = !m_ai || m_ai.State != EnemyState.Dead; // Hide when erased
             bool show = (DebugRanges.Visible || m_alwaysVisible || m_filled) && alive && m_senses.enabled && (!m_ai || m_ai.UseVision); // Debug on, sensing and not blind
-            m_line.enabled = show && !(m_beam && m_beam.IsReady); // Toggle line (cameras show a soft light instead)
+            m_line.enabled = show && !(m_beam && m_beam.IsReady) && (!m_filled || DebugRanges.EnemyInfo); // Toggle line (cameras and enemies show a soft light instead)
             m_fastLine.enabled = show && m_showFastZone && !m_filled; // Toggle inner arc (the filled cone shades it instead)
             if (m_fillRenderer) m_fillRenderer.enabled = show;
             if (!show) return; // Nothing to draw

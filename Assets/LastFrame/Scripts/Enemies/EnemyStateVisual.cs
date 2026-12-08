@@ -1,3 +1,4 @@
+using LastFrame.Core; // DebugRanges
 using TMPro; // TextMeshPro world text
 using UnityEngine; // MonoBehaviour, SpriteRenderer, Color
 
@@ -24,6 +25,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         void Awake()
         {
             if (!m_ai) m_ai = GetComponentInParent<EnemyAI>(); // AI is on the enemy root
+            if (m_facingMarker) m_facingMarker.enabled = DebugRanges.EnemyInfo; // Debug line on the floor: only in the test scenes
         }
 
         // Starts listening to state changes.
