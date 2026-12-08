@@ -2752,6 +2752,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7684001981857740560}
   - component: {fileID: 1737831141236169076}
+  - component: {fileID: 3793364170597060185}
   m_Layer: 0
   m_Name: PF_Pickup_Tape
   m_TagString: Untagged
@@ -2790,6 +2791,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LastFrame.Collectibles.MemoryTape
   m_radius: 1.2
   m_promptText: <bounce>E</bounce>
+  m_respawnAfter: 0
   m_visual: {fileID: 5397838820605147923}
   m_bobHeight: 0.15
   m_bobSpeed: 2
@@ -2800,6 +2802,32 @@ MonoBehaviour:
   m_sound: {fileID: 0}
   m_volume: 1
   m_memoryName: Vaquera
+--- !u!114 &3793364170597060185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7486992606090938970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50031d793e05ff74494d9939ff17eb42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastFrame.GameFeel.PickupBeacon
+  m_model: {fileID: 5397838820605147923}
+  m_modelScale: 1.35
+  m_beat: 0.14
+  m_beatSpeed: 3.2
+  m_floatHeight: 0.08
+  m_color: {r: 1, g: 0.74, b: 0.28, a: 1}
+  m_intensity: 1.2
+  m_raysSize: 2.3
+  m_raysTurn: 22
+  m_floorSize: 2.4
+  m_glintEvery: 1.5
+  m_raysMaterial: {fileID: 2100000, guid: b6252e3236a435f448222293c97cb26f, type: 2}
+  m_glowMaterial: {fileID: 2100000, guid: e16a2677fca3ffd47850201ef196d0b7, type: 2}
+  m_starMaterial: {fileID: 2100000, guid: 0bdc9a21c1c52284a8ae80eda072292c, type: 2}
 --- !u!1 &7893107303313692954
 GameObject:
   m_ObjectHideFlags: 0

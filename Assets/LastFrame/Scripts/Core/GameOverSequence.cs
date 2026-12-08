@@ -15,6 +15,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
     /// <summary>
     /// Game over when Ollie runs out of hearts (issue #9, no time limit for now).
     /// Sequence: Ollie fades out (erased) -> a frame of the AI cartoons erasing her -> her score -> back to the start of the game.
+    /// While the set has retries left (SetFlow.RetriesPerSet), the frame also offers to try the set again.
     /// The UI is built at runtime as a placeholder; the frame sprite and texts are Inspector fields for the final art (UI/art team).
     /// Score is provisional until the results screen and S-E rating exist (#19): time, times detected, enemies erased.
     /// </summary>
@@ -149,7 +150,18 @@ namespace LastFrame.Core // Shared scripts of Last Frame
                 ShowFrame();
             }
 
-            yield return WaitOrSkip(m_frameDuration);
+            // While the set has retries left, Ollie chooses between trying it again and leaving.
+            RetryChoiceUI choice = gameOverUI != null && SetFlow.RetriesLeft > 0 ? RetryChoiceUI.Show(gameOverUI, SetFlow.RetriesLeft) : null; // Null = no retries left, or no HUD buttons to copy
+            if (choice != null) yield return new WaitUntil(() => choice.Decided); // Waits for a button (works at time scale 0)
+            else yield return WaitOrSkip(m_frameDuration); // Old flow
+
+            if (choice != null && choice.WantsRetry) // Try the same set again
+            {
+                OnGameOverFinished?.Invoke(); // Listeners
+                Time.timeScale = 1f; // Unfreeze before loading
+                SetFlow.RetrySet(); // Restart the set
+                yield break; // No score and no menu
+            }
 
             if (gameOverUI != null)
             {

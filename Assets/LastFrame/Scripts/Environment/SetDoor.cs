@@ -81,7 +81,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
             bool near = player && IsNear(player.transform.position); // In range?
             ShowNear(near); // Outline and prompt
             if (!near) return; // Nothing else to do
-            if (m_prompt) SetPrompt(IsOpen ? m_openPrompt : LockReason); // What to do (only when it changes: Text Animator)
+            if (m_prompt) SetPrompt(IsOpen ? LastFrame.GameFeel.KeyIcons.Prompt(m_openPrompt) : LockReason); // What to do (only when it changes: Text Animator)
             if (m_outline) { Color c = m_outline.color; c.a = Mathf.Lerp(0.35f, 1f, (Mathf.Sin(Time.time * m_glowSpeed) + 1f) * 0.5f); m_outline.color = c; } // Glow
             bool pressed = player.InteractPressedThisFrame; // E this frame
             if (IsOpen && m_walkThrough && FlatDistance(player.transform.position) < m_walkThroughRadius) { StartCoroutine(Exit(player)); return; } // Walked into the open doorway
