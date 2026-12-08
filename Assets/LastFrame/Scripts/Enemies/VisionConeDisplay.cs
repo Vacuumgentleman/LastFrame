@@ -37,6 +37,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         Senses m_senses; // Cached Senses
         EnemyAI m_ai; // Optional state source
         CameraAlarm m_alarm; // Optional: security camera (red while it sees Ollie)
+        CameraBeam m_beam; // Optional: soft light of a security camera, instead of the outline
         Transform m_self; // Whole enemy / camera object (its own colliders never block the view)
         LineRenderer m_line; // Cone line
         LineRenderer m_fastLine; // Inner arc line
@@ -48,6 +49,10 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         Vector3[] m_fillVerts; Color[] m_fillColors; // Reused buffers
 
         public float TargetHeight => m_ollie ? m_ollie.center.y * m_ollie.transform.lossyScale.y : m_defaultTargetHeight; // Middle of Ollie's body now
+        public float[] RayLengths => m_rayLength; // Visible length of each ray, left to right (soft light of the cameras)
+        public float FloorHeight => FloorY(); // Floor below
+        public float ViewAngle => m_senses.Central_VisionAngle; // Full angle
+        public bool IsShown => isActiveAndEnabled && m_senses && m_senses.enabled; // Watching now
 
         // Caches components and creates the cone lines.
         void Start()
@@ -55,6 +60,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_senses = GetComponent<Senses>(); // Required component
             m_ai = GetComponent<EnemyAI>(); // Optional
             m_alarm = GetComponent<CameraAlarm>(); // Optional
+            m_beam = GetComponent<CameraBeam>(); // Optional
             m_self = transform; while (m_self.parent && m_self.parent.name != "Enemies") m_self = m_self.parent; if (!m_self.parent) m_self = transform; // Up to the object under Enemies
             m_line = DebugRanges.CreateLine(transform, "VisionCone", m_lineWidth); // Cone child
             m_fastLine = DebugRanges.CreateLine(transform, "VisionConeFast", m_lineWidth * 0.6f); // Inner arc child
@@ -68,7 +74,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         {
             bool alive = !m_ai || m_ai.State != EnemyState.Dead; // Hide when erased
             bool show = (DebugRanges.Visible || m_alwaysVisible || m_filled) && alive && m_senses.enabled && (!m_ai || m_ai.UseVision); // Debug on, sensing and not blind
-            m_line.enabled = show; // Toggle line
+            m_line.enabled = show && !(m_beam && m_beam.IsReady); // Toggle line (cameras show a soft light instead)
             m_fastLine.enabled = show && m_showFastZone && !m_filled; // Toggle inner arc (the filled cone shades it instead)
             if (m_fillRenderer) m_fillRenderer.enabled = show;
             if (!show) return; // Nothing to draw
