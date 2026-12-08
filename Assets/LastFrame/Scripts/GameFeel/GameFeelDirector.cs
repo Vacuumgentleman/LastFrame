@@ -77,6 +77,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             }
             BuildPlayers(); // Feel players
             if (!GetComponent<WorldHints>()) gameObject.AddComponent<WorldHints>(); // Takedown hint and z z z
+            if (!GetComponent<HUDFeedback>()) gameObject.AddComponent<HUDFeedback>(); // The HUD reacts to hits and pickups
         }
 
         void OnEnable()
