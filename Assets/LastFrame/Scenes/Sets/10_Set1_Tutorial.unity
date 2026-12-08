@@ -13898,6 +13898,7 @@ MonoBehaviour:
   m_breakWith: 1
   m_hits: 1
   m_visual: {fileID: 0}
+  m_dropOnBreak: {fileID: 0}
 --- !u!208 &390596448
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -13933,7 +13934,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.2299999, y: 1.3, z: 0.9}
+  m_Size: {x: 0.95, y: 1.3, z: 0.6}
   m_Center: {x: 0, y: 0.65, z: 0}
 --- !u!1 &399180816
 GameObject:
@@ -36640,6 +36641,7 @@ MonoBehaviour:
   m_breakWith: 1
   m_hits: 1
   m_visual: {fileID: 0}
+  m_dropOnBreak: {fileID: 0}
 --- !u!208 &1091274580
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -36675,7 +36677,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.2299999, y: 1.3, z: 0.9}
+  m_Size: {x: 0.95, y: 1.3, z: 0.6}
   m_Center: {x: 0, y: 0.65, z: 0}
 --- !u!1 &1093914626
 GameObject:
@@ -42393,7 +42395,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 526502450393480517, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.54
+      value: 0.64
       objectReference: {fileID: 0}
     - target: {fileID: 526502450393480517, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -42401,7 +42403,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 526502450393480517, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 37.66
+      value: 38.02
       objectReference: {fileID: 0}
     - target: {fileID: 526502450393480517, guid: d18d2a1a41de8eb45966b624b76a551e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -52787,7 +52789,7 @@ Transform:
   m_GameObject: {fileID: 1522640436}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.5, y: 0, z: 12.5}
+  m_LocalPosition: {x: -4, y: 0, z: 11.9}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -54296,6 +54298,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1572016791}
+  - component: {fileID: 1572016792}
   m_Layer: 0
   m_Name: Proyector de cine (encendido)
   m_TagString: Untagged
@@ -54312,7 +54315,7 @@ Transform:
   m_GameObject: {fileID: 1572016790}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.35480523, z: -0, w: 0.9349403}
-  m_LocalPosition: {x: -1.95, y: 0, z: 38.38}
+  m_LocalPosition: {x: -2.75, y: 0, z: 38.38}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -54323,6 +54326,29 @@ Transform:
   - {fileID: 679356374}
   m_Father: {fileID: 6153828}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &1572016792
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1572016790}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 1.6
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!1 &1573744558
 GameObject:
   m_ObjectHideFlags: 0
@@ -61762,6 +61788,7 @@ MonoBehaviour:
   m_breakWith: 1
   m_hits: 1
   m_visual: {fileID: 0}
+  m_dropOnBreak: {fileID: 0}
 --- !u!208 &1792874561
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -61797,7 +61824,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.2299999, y: 1.3, z: 0.9}
+  m_Size: {x: 0.95, y: 1.3, z: 0.6}
   m_Center: {x: 0, y: 0.65, z: 0}
 --- !u!1 &1793740629
 GameObject:
@@ -62720,6 +62747,7 @@ MonoBehaviour:
   m_breakWith: 1
   m_hits: 1
   m_visual: {fileID: 0}
+  m_dropOnBreak: {fileID: 0}
 --- !u!208 &1821645465
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -62755,7 +62783,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.2299999, y: 1.3, z: 0.9}
+  m_Size: {x: 0.95, y: 1.3, z: 0.6}
   m_Center: {x: 0, y: 0.65, z: 0}
 --- !u!1001 &1825040143
 PrefabInstance:
