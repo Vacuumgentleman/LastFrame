@@ -61,7 +61,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
             if (m_prompt)
             {
                 m_prompt.gameObject.SetActive(near);
-                if (near) { m_prompt.text = ready ? m_readyPrompt : m_noTapePrompt; var cam = Camera.main; if (cam) m_prompt.transform.rotation = cam.transform.rotation; }
+                if (near) { m_prompt.text = ready ? LastFrame.GameFeel.KeyIcons.Prompt(m_readyPrompt) : m_noTapePrompt; var cam = Camera.main; if (cam) m_prompt.transform.rotation = cam.transform.rotation; }
             }
             if (m_outlineGlow && m_outlineGlow.material.HasProperty("_EmissionColor")) m_outlineGlow.material.SetColor("_EmissionColor", new Color(1f, 0.75f, 0.35f) * (near && ready ? 1.5f + Mathf.Sin(Time.time * 5f) : 0.4f));
             if (near && ready && m_player.InteractPressedThisFrame) Use();

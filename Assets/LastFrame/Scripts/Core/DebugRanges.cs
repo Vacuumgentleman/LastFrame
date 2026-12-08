@@ -13,12 +13,13 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         [SerializeField] Material m_lineMaterial; // Material for every debug line (Sprites-Default)
 
         public static bool Visible { get; private set; } = true; // Read by every debug drawer
+        public static bool EnemyInfo { get; private set; } // Enemy targets and cone outlines: only in the test scenes that have this component
         public static Material LineMaterial { get; private set; } // Shared material
 
         // Applies the start settings.
         void Awake()
         {
-            Visible = m_showOnStart; // Initial visibility
+            Visible = EnemyInfo = m_showOnStart; // Initial visibility
             LineMaterial = m_lineMaterial; // Share the material
         }
 
@@ -26,7 +27,13 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         void Update()
         {
             if (!Application.isEditor) return; // Builds: no F3 toggle
-            if (Keyboard.current != null && Keyboard.current.f3Key.wasPressedThisFrame) Visible = !Visible; // Toggle
+            if (Keyboard.current != null && Keyboard.current.f3Key.wasPressedThisFrame) Visible = EnemyInfo = !Visible; // Toggle
+        }
+
+        // The game scenes have no debug component: nothing leaks from a test scene.
+        void OnDestroy()
+        {
+            EnemyInfo = false; // Back to the game look
         }
 
         // Creates a LineRenderer child set up for floor drawings.

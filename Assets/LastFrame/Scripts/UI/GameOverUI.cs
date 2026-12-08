@@ -99,6 +99,12 @@ namespace LastFrame.UI
             LastFrame.GameFeel.UIJuice.Pop(defeatTitle.transform, 1.25f, 0.45f); // Title stamps in (Feel)
         }
 
+        // Replaces the "press any key" footer (retry choice).
+        public void SetHint(string message)
+        {
+            LastFrame.GameFeel.UIJuice.ContinueHint(continueHint, message); // Same readable style
+        }
+
         public void Hide()
         {
             gameObject.SetActive(false);

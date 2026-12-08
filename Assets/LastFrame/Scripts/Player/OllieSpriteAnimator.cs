@@ -54,6 +54,7 @@ namespace LastFrame.Player // Player scripts of Last Frame
             m_health = GetComponentInParent<PlayerHealth>();
             m_weapons = GetComponentInParent<WeaponSwitcher>();
             m_input = GetComponentInParent<PlayerInputReader>();
+            if (!GetComponent<OllieFootsteps>()) gameObject.AddComponent<OllieFootsteps>(); // Steps in time with the drawings
         }
 
         void OnEnable() => Collectible.OnAnyCollected += HandleCollected; // Pickup animation

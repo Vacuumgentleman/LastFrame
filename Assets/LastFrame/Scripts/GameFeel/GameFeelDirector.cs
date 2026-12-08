@@ -50,6 +50,8 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         PlayerMovement m_movement; // Ollie's crouch
         WeaponSwitcher m_switcher; // Ollie's weapons
         Transform m_ollieVisual; // Billboard root that squashes
+        Vector3 m_ollieScale = Vector3.one; // Its normal size
+        readonly Dictionary<MMF_Player, MMF_SquashAndStretch> m_ollieSquashes = new Dictionary<MMF_Player, MMF_SquashAndStretch>(); // Every Ollie squash and its player
         SpriteRenderer m_ollieSprite; // Drawing that flashes
 
         MMF_Player m_stun, m_hurt, m_death, m_kill, m_takedown, m_detected, m_crouch, m_stand, m_swing, m_penShot, m_pickup, m_bossHit, m_bossImpact, m_bossImpactHeavy, m_bossRoar; // Feel players
@@ -69,11 +71,13 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
                 m_movement = m_health.GetComponent<PlayerMovement>(); // Crouch
                 m_switcher = m_health.GetComponent<WeaponSwitcher>(); // Weapons
                 m_ollieVisual = m_health.transform.Find("Visual2D"); // Billboard
+                if (m_ollieVisual) m_ollieScale = m_ollieVisual.localScale; // Size to go back to
                 var body = m_ollieVisual ? m_ollieVisual.Find("Body/Sprite") : null; // Drawing
                 if (body) m_ollieSprite = body.GetComponent<SpriteRenderer>(); // Flashes on hits
             }
             BuildPlayers(); // Feel players
             if (!GetComponent<WorldHints>()) gameObject.AddComponent<WorldHints>(); // Takedown hint and z z z
+            if (!GetComponent<HUDFeedback>()) gameObject.AddComponent<HUDFeedback>(); // The HUD reacts to hits and pickups
         }
 
         void OnEnable()
@@ -187,6 +191,12 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             {
                 Play(m_stun, boss.transform.position); // Zoom, lens, aberration, slow motion
                 ScreenToast.Show("<wiggle>¡Aturdido!</wiggle>  ¡Bórralo con el <bounce>corrector</bounce>!", m_goodColor, 3f); // What to do now, big on the screen (05/12)
+            };
+            enemy.OnStaggered += () => // Corrector hit without stealth: it freezes, one more erases it (08/12)
+            {
+                Play(squash, enemy.transform.position); // Squash and ink tint
+                Play(m_kill, enemy.transform.position); // Hit-stop and shake
+                FeelPopups.Show("<shake>¡Otro golpe!</shake>", enemy.transform.position + Vector3.up * 2.2f, m_goodColor, 1.1f); // What to do now
             };
             enemy.OnStateChanged += state =>
             {
@@ -419,6 +429,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         {
             if (!m_ollieVisual) return; // No Ollie in this scene
             var f = (MMF_SquashAndStretch)p.AddFeedback(typeof(MMF_SquashAndStretch));
+            m_ollieSquashes[p] = f; // Restarted from the normal size in Play
             f.SquashAndStretchTarget = m_ollieVisual;
             f.AnimateScaleDuration = duration;
             f.RemapCurveZero = 1f; f.RemapCurveOne = peak;
@@ -439,9 +450,20 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             f.Timing.TimescaleMode = TimescaleModes.Unscaled;
         }
 
-        static void Play(MMF_Player p, Vector3 position)
+        // Plays a Feel player (null-safe).
+        void Play(MMF_Player p, Vector3 position)
         {
-            if (p) p.PlayFeedbacks(position, 1f); // Null-safe
+            if (!p) return; // Not built
+            if (m_ollieSquashes.ContainsKey(p)) ResetOllieSquash(); // One squash at a time
+            p.PlayFeedbacks(position, 1f); // Go
+        }
+
+        // Stops the squashes still playing and gives Ollie her normal size back. Feel starts each squash from the current size,
+        // so overlapping ones (spamming crouch) piled up and left her flat.
+        void ResetOllieSquash()
+        {
+            foreach (var squash in m_ollieSquashes.Values) squash.Stop(Vector3.zero); // Interrupt
+            if (m_ollieVisual) m_ollieVisual.localScale = m_ollieScale; // Normal size
         }
 
         void Popup(string text, Color color, float scale)
