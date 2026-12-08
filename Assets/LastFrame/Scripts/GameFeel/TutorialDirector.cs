@@ -55,13 +55,26 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         IEnumerator Start()
         {
             yield return new WaitForSeconds(1.2f); // Let the set settle
-            Hint("<wave>WASD</wave> para moverte"); // Move
+            Hint(KeyIcons.Wasd + "  para moverte"); // Move
             yield return new WaitForSeconds(3.2f);
-            Hint("<wave>Shift</wave> para correr"); // Run
+            Hint(KeyIcons.Shift + "  para correr"); // Run
             yield return new WaitForSeconds(3.2f);
-            Hint("<wave>C</wave> o <wave>Espacio</wave> para agacharte"); // Crouch
-            yield return new WaitForSeconds(3.2f);
+            yield return TeachCrouch("Agáchate para que no te vean", 8f); // Crouch
             Hint("Busca algo con qué defenderte..."); // Find the corrector
+        }
+
+        // Shows the crouch keys until she crouches (08/12: the timed hint was easy to miss and did not say how each key works).
+        IEnumerator TeachCrouch(string reason, float maxSeconds)
+        {
+            string text = reason + "\n" + KeyIcons.C + " pulsa una vez   o   " + KeyIcons.Space + " mantén"; // C toggles, Space holds
+            var movement = m_player ? m_player.GetComponent<PlayerMovement>() : null; // To know when she does it
+            float start = Time.time; // Start
+            while (Time.time - start < maxSeconds)
+            {
+                Hint(text); // Keeps it on screen
+                yield return new WaitForSeconds(0.5f); // Checks twice per second
+                if (Time.time - start > 2.5f && movement && movement.IsCrouching) yield break; // Learned
+            }
         }
 
         // ---------- Weapons ----------
@@ -90,6 +103,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
                 cine.HideCaption();
             }
             yield return cine.ReturnToPlayer(); // Back to Ollie
+            StartCoroutine(TeachCrouch("Agáchate y acércate por detrás", 12f)); // Right when she needs it
         }
 
         IEnumerator PenSequence()
