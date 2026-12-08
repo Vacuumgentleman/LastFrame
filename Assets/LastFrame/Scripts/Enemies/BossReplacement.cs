@@ -62,6 +62,10 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         Vector3 m_watchPoint; // Where it stops to watch
         float m_watchSeconds; // Stun length once it arrives
         float m_watchGiveUpAt; // Time when it stops walking and watches anyway
+        SpriteWallGuard m_wallGuard; // Keeps its head out of the walls
+        float m_wallGuardBackAt; // Time when the guard works again
+        Vector3 m_wallHeldAt; // Where the wall was holding it
+        const float k_wallPatience = 0.3f, k_wallFreeTime = 1.5f, k_wallFreeMeters = 1f; // Seconds held before it lets go, for how long, and how far north at most
 
         public int Health { get; private set; } // Current health
         public int MaxHealth => m_maxHealth; // Max health (HUD bar)
@@ -93,6 +97,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (!m_moveset) m_moveset = GetComponent<BossMoveset>(); // Fight choreography, if any
             if (!m_sprite) m_sprite = GetComponentInChildren<SpriteRenderer>(); // Default drawing
             if (m_sprite) m_baseColor = m_sprite.color; // Rest color
+            m_wallGuard = GetComponent<SpriteWallGuard>(); // Optional
             UpdatePhase(); // Phase 0
         }
 
@@ -100,6 +105,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         protected override void Update()
         {
             if (IsDefeated) return; // Beaten
+            PassWall(); // Never held by a wall
             if (IsStunned) // Projector memory, etc.
             {
                 if (Agent && Agent.isOnNavMesh) { Agent.isStopped = true; Agent.velocity = Vector3.zero; m_frozeAgent = true; } // Frozen
@@ -111,6 +117,21 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             Tint(Time.time < m_invulnerableUntil ? m_hurtColor : m_baseColor); // Flash after a hit
             if (m_moveset && m_moveset.TickFight()) return; // The fight drives it (attacks, roar)
             base.Update(); // Patrol / investigate / chase
+        }
+
+        // It is so tall that its head touches the north wall from far away, and the guard held it there for good when it had to walk around a crate (08/12).
+        void PassWall()
+        {
+            if (!m_wallGuard || !Agent || !Agent.isOnNavMesh) return; // Nothing holds it
+            bool turning = Agent.hasPath && (Agent.steeringTarget - Agent.destination).sqrMagnitude > 0.25f; // Going around something, not straight to its target
+            if (m_wallGuard.enabled) // Working
+            {
+                if (!turning || m_wallGuard.BlockedTime < k_wallPatience) return; // Free, or it should stay out of the wall
+                m_wallGuard.enabled = false; // Lets it through
+                m_wallGuardBackAt = Time.time + k_wallFreeTime; // For a moment
+                m_wallHeldAt = transform.position; // To measure how far it goes
+            }
+            else if (Time.time >= m_wallGuardBackAt || transform.position.z - m_wallHeldAt.z > k_wallFreeMeters) m_wallGuard.enabled = true; // Back before it sinks into the wall
         }
 
         /// <summary>Freezes the boss and opens it to damage for the given seconds (projectors proposal).</summary>
