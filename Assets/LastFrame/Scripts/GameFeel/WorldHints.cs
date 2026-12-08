@@ -82,9 +82,10 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             }
             m_hintTarget = target; // Whose head it is on
             if (!target) { if (m_hint.gameObject.activeSelf) m_hint.gameObject.SetActive(false); m_hintText = null; return; }
-            string text = ready ? KeyIcons.Click + " ¡Borrar!" : "Agáchate\n" + KeyIcons.C + " o " + KeyIcons.Space;
+            bool close = !ready || ((CorrectorMelee)m_switcher.Current).Reaches(target); // The swing would hit (08/12: it said "erase" from too far)
+            string text = !close ? "Acércate más" : ready ? KeyIcons.Click + " ¡Borrar!" : "Agáchate\n" + KeyIcons.C + " o " + KeyIcons.Space;
             if (!m_hint.gameObject.activeSelf) m_hint.gameObject.SetActive(true);
-            if (text != m_hintText) { m_hintText = text; m_hintAnim.SetText(text); m_hint.color = ready ? new Color(0.55f, 1f, 0.6f) : new Color(1f, 0.86f, 0.35f); }
+            if (text != m_hintText) { m_hintText = text; m_hintAnim.SetText(text); m_hint.color = ready && close ? new Color(0.55f, 1f, 0.6f) : new Color(1f, 0.86f, 0.35f); }
             m_hint.transform.position = target.position + Vector3.up * 2.7f;
             if (m_cam) m_hint.transform.rotation = m_cam.transform.rotation;
             float pulse = 1f + Mathf.Sin(Time.unscaledTime * 6f) * 0.06f; m_hint.transform.localScale = Vector3.one * pulse;

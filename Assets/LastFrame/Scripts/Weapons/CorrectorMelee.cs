@@ -112,6 +112,18 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
             return true; // Attack done
         }
 
+        /// <summary>True if a swing toward that target would touch it from where Ollie is (hints).</summary>
+        public bool Reaches(Transform target)
+        {
+            Transform owner = Owner; // Ollie
+            Vector3 to = target.position - owner.position; // Toward the target
+            to.y = 0f; // Flat
+            Vector3 center = owner.position + Vector3.up * 0.9f + to.normalized * (m_range * 0.5f); // Same sphere as the attack
+            int count = Physics.OverlapSphereNonAlloc(center, m_range, m_hits, m_hitLayers, QueryTriggerInteraction.Ignore); // What it would touch
+            for (int i = 0; i < count; i++) if (m_hits[i].transform.IsChildOf(target)) return true; // The target or a part of it
+            return false; // Too far
+        }
+
         // Draws the hit area in the Scene view when the player is selected.
         void OnDrawGizmosSelected()
         {
