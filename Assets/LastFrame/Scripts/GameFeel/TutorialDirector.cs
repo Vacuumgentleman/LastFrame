@@ -81,6 +81,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
 
         void HandleWeapon(WeaponPickup pickup)
         {
+            StopAllCoroutines(); // The hints still running are old (two crouch hints at once kept popping up)
             if (pickup.Weapon == WeaponId.Corrector) CinematicDirector.Play(CorrectorSequence()); // Stealth lesson
             else CinematicDirector.Play(PenSequence()); // Shooting lesson
         }
