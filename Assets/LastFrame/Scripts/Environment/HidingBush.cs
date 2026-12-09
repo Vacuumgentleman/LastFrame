@@ -7,7 +7,8 @@ namespace LastFrame.Level // Level pieces of Last Frame
 {
     /// <summary>
     /// Tall plants Ollie hides in: the ones around her lean away and shake as she moves, so she looks surrounded by leaves
-    /// and is still visible. The same for an enemy that walks in. Only the look: how much they hide her is in the Senses Stealth Zone of this same object.
+    /// and is still visible. The same for an enemy that walks in. How much they hide her from the guards is in the Senses Stealth Zone of this same object.
+    /// 09/12: crouched inside the plants, the security cameras cannot see her at all (CameraAlarm, StealthIndicator).
     /// </summary>
     public class HidingBush : MonoBehaviour // Plants that make room for Ollie
     {
@@ -29,6 +30,26 @@ namespace LastFrame.Level // Level pieces of Last Frame
         readonly Dictionary<Transform, Vector3> m_last = new Dictionary<Transform, Vector3>(); // Where each one was last frame
         Bounds m_area; // Whole patch
         bool m_still = true; // Nothing to animate
+        Collider m_zone; // Trigger of the Stealth Zone (where she hides)
+        static readonly List<HidingBush> s_all = new List<HidingBush>(); // Plants awake now
+
+        /// <summary>True when a point on the floor is inside the hiding area of some plants.</summary>
+        public static bool Covers(Vector3 feet)
+        {
+            foreach (var bush in s_all) // Every patch
+            {
+                if (!bush.m_zone || !bush.m_zone.enabled) continue; // No hiding area
+                Bounds area = bush.m_zone.bounds; // Trigger box
+                if (feet.x >= area.min.x && feet.x <= area.max.x && feet.z >= area.min.z && feet.z <= area.max.z) return true; // Inside, seen from above
+            }
+            return false; // In the open
+        }
+
+        // Joins the list.
+        void OnEnable() => s_all.Add(this); // Awake
+
+        // Leaves the list.
+        void OnDisable() => s_all.Remove(this); // Asleep
 
         // Remembers how each plant stands.
         void Awake()
@@ -43,6 +64,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
                 m_area.Encapsulate(m_plants[i].position); // Grow the area
             }
             m_area.Expand(new Vector3(m_reach * 2f, 10f, m_reach * 2f)); // Up to the lean radius
+            m_zone = GetComponent<Collider>(); // Hiding area
         }
 
         // Finds everyone who can walk through the plants.

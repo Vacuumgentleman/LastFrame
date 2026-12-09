@@ -102,6 +102,7 @@ namespace LastFrame.UI
                 if (!(_behaviour is ISentry _sentry) || !_behaviour.isActiveAndEnabled || !_sentry.SomethingWasDetected()) continue;
                 var _senses = _behaviour.GetComponent<Senses>();
                 if (_senses == null || m_target == null || _behaviour is LastFrame.Enemies.EnemyAI) return true; // EnemyAI: detected = chasing her
+                if (LastFrame.Enemies.CameraAlarm.HidesFromCameras(m_target.GetComponent<LastFrame.Player.PlayerMovement>())) continue; // 09/12: crouched in the plants, cameras cannot see her
                 if (_senses.DidSee(m_target, Mathf.Max(1, Mathf.RoundToInt(_sentry.RequiredAwarness())), out _, out _, out _)) return true; // Camera: sees her
             }
             return false;
