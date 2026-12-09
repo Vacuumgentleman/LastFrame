@@ -55,19 +55,33 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         IEnumerator Start()
         {
             yield return new WaitForSeconds(1.2f); // Let the set settle
-            Hint("<wave>WASD</wave> para moverte"); // Move
+            Hint(KeyIcons.Wasd + "  para moverte"); // Move
             yield return new WaitForSeconds(3.2f);
-            Hint("<wave>Shift</wave> para correr"); // Run
+            Hint(KeyIcons.Shift + "  para correr"); // Run
             yield return new WaitForSeconds(3.2f);
-            Hint("<wave>C</wave> o <wave>Espacio</wave> para agacharte"); // Crouch
-            yield return new WaitForSeconds(3.2f);
+            yield return TeachCrouch("Agáchate para que no te vean", 8f); // Crouch
             Hint("Busca algo con qué defenderte..."); // Find the corrector
+        }
+
+        // Shows the crouch keys until she crouches (08/12: the timed hint was easy to miss and did not say how each key works).
+        IEnumerator TeachCrouch(string reason, float maxSeconds)
+        {
+            string text = reason + "\n" + KeyIcons.C + " pulsa una vez   o   " + KeyIcons.Space + " mantén"; // C toggles, Space holds
+            var movement = m_player ? m_player.GetComponent<PlayerMovement>() : null; // To know when she does it
+            float start = Time.time; // Start
+            while (Time.time - start < maxSeconds)
+            {
+                Hint(text); // Keeps it on screen
+                yield return new WaitForSeconds(0.5f); // Checks twice per second
+                if (Time.time - start > 2.5f && movement && movement.IsCrouching) yield break; // Learned
+            }
         }
 
         // ---------- Weapons ----------
 
         void HandleWeapon(WeaponPickup pickup)
         {
+            StopAllCoroutines(); // The hints still running are old (two crouch hints at once kept popping up)
             if (pickup.Weapon == WeaponId.Corrector) CinematicDirector.Play(CorrectorSequence()); // Stealth lesson
             else CinematicDirector.Play(PenSequence()); // Shooting lesson
         }
@@ -85,11 +99,12 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
                 cine.ShowCaption("Luego <bounce>clic izquierdo</bounce> para borrarlo"); // How to strike
                 yield return cine.Hold(2.2f);
                 cine.HideCaption();
-                cine.ShowCaption("<shake>De frente no funciona</shake>"); // Rule
-                yield return cine.Hold(1.6f);
+                cine.ShowCaption("De frente necesitas <shake>dos golpes</shake>"); // Rule (08/12)
+                yield return cine.Hold(2f);
                 cine.HideCaption();
             }
             yield return cine.ReturnToPlayer(); // Back to Ollie
+            StartCoroutine(TeachCrouch("Agáchate y acércate por detrás", 12f)); // Right when she needs it
         }
 
         IEnumerator PenSequence()
@@ -133,10 +148,18 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
                 if (b.IsBroken) continue;
                 Vector3 d = b.transform.position - m_player.position; d.y = 0f;
                 if (d.sqrMagnitude > 49f) continue;
+                if (!CanSee(b)) continue; // In the next room, behind a wall
                 m_boxHintShown = true;
                 CinematicDirector.Play(ExitLesson(b));
                 return;
             }
+        }
+
+        // True if there is no wall between Ollie and the boxes.
+        bool CanSee(InkBreakable box)
+        {
+            Vector3 up = Vector3.up * 2f; // Above the furniture
+            return !Physics.Linecast(m_player.position + up, box.transform.position + up, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore) || hit.transform.GetComponentInParent<InkBreakable>(); // Free, or only boxes
         }
 
         IEnumerator ExitLesson(InkBreakable box)
@@ -159,7 +182,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
                 float dist = (w.transform.position - box.transform.position).sqrMagnitude;
                 if (dist < best && dist < 144f) { best = dist; well = w; }
             }
-            if (well) yield return cine.ShotOf(well.transform.position, "<bounce>Tintero sin fondo</bounce>: pulsa <wave>E</wave> para recargar\n<size=75%>Vuelve las veces que quieras</size>", 2.4f, 0.6f, 45f, 0.4f);
+            if (well) yield return cine.ShotOf(well.transform.position, "<bounce>Tintero sin fondo</bounce>: pulsa " + KeyIcons.E + " para recargar\n<size=75%>Vuelve las veces que quieras</size>", 2.4f, 0.6f, 45f, 0.4f);
             yield return cine.ReturnToPlayer();
         }
 

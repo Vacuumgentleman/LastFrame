@@ -44,6 +44,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
         [SerializeField] Color m_readyColor = new Color(0.95f, 0.78f, 0.35f); // Warm, usable
         [SerializeField] Color m_usedColor = new Color(0.3f, 0.28f, 0.3f); // Grey, spent
         [SerializeField] float m_glowSpeed = 4f; // Outline pulse speed
+        [SerializeField] float m_promptSize = 4.4f; // Size of the prompt letters (the key is bigger)
 
         [Header("Sound")]
         [SerializeField] AudioClip m_playSound; // Projector rattle
@@ -56,6 +57,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
         bool m_waiting; // Its memory is playing and no hit landed yet
         float m_readyAt; // Time when a missed memory can be played again
         float m_playedAt; // Time of the last projection
+        bool m_promptStyled; // The prompt already has its look
 
         /// <summary>True once its memory has been played.</summary>
         public bool Used { get; private set; } // Single use
@@ -83,6 +85,33 @@ namespace LastFrame.Level // Level pieces of Last Frame
             if (!m_screenLight && m_screen) { var t = m_screen.Find("Light"); if (t) m_screenLight = t.GetComponent<SpriteRenderer>(); } // Default light
             if (m_screenLight) m_screenLight.enabled = false; // Dark until played
             ShowNear(false); // Hidden until Ollie comes
+        }
+
+        // Once the camera exists.
+        void Start()
+        {
+            FaceScreen(); // Lens toward its memory
+        }
+
+        // 08/12: the key and its text were too small and pale to read in the middle of the fight. Done the first time it shows.
+        void StylePrompt()
+        {
+            m_promptStyled = true; // Once
+            m_prompt.fontSize = m_promptSize; // Bigger
+            m_prompt.fontStyle = FontStyles.Normal; // The font is already bold: twice bold ate the outline
+            m_prompt.textWrappingMode = TextWrappingModes.NoWrap; // One line
+            m_prompt.sortingOrder = 60; // Over every drawing
+            m_prompt.color = new Color(1f, 0.97f, 0.86f); // Lighter cream
+            LastFrame.GameFeel.UIJuice.Outline(m_prompt, 0.45f, new Color32(26, 20, 34, 255)); // Dark ink, thick enough to see from the gameplay camera
+            m_prompt.fontMaterial.SetFloat(ShaderUtilities.ID_FaceDilate, 0.3f); // The outline grows inward: thicker letters make up for it
+            m_prompt.UpdateMeshPadding(); // Room for the outline
+        }
+
+        // 08/12: the projector always lit to the right, even with its memory on the left.
+        void FaceScreen()
+        {
+            var cam = Camera.main; // Left and right as seen on screen
+            if (m_body && m_screen && cam) m_body.flipX = Vector3.Dot(m_screen.position - transform.position, cam.transform.right) < 0f; // Drawn looking to the right
         }
 
         void OnDestroy() { if (m_boss) m_boss.OnHealthChanged -= BossHit; } // Clean listener
@@ -144,7 +173,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
 
             PlayerInputReader player = FindPlayer(); // Ollie
             bool near = player && IsNear(player.transform.position); // In range?
-            string text = Used || m_waiting ? m_usedPrompt : Recharging ? m_rechargingPrompt + " " + Mathf.CeilToInt(m_readyAt - Time.time) : (CanUse ? m_readyPrompt : m_noTapePrompt); // What to say
+            string text = Used ? m_usedPrompt : m_waiting ? "" : Recharging ? m_rechargingPrompt + " " + Mathf.CeilToInt(m_readyAt - Time.time) : (CanUse ? LastFrame.GameFeel.KeyIcons.Prompt(m_readyPrompt) : m_noTapePrompt); // What to say
             ShowNear(near && !string.IsNullOrEmpty(text)); // Outline and prompt
             if (!near) return; // Nothing else to do
             if (m_prompt) m_prompt.text = text; // Prompt
@@ -174,6 +203,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
         {
             if (m_outline) m_outline.enabled = near; // Outline when close
             if (m_prompt) m_prompt.gameObject.SetActive(near); // Prompt only when close
+            if (m_prompt && near && !m_promptStyled) StylePrompt(); // First time
         }
 
         // True when Ollie is within the radius on the floor and roughly at the same height.

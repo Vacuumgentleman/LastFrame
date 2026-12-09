@@ -35,10 +35,27 @@ namespace LastFrame.UI
         Camera m_camera;
         float m_nextCheck;
         bool m_detected;
+        Material m_onTop; // Copy of the UI material that ignores depth
 
         void Awake()
         {
             if (m_stealth == null) m_stealth = GetComponentInParent<Stealth>();
+            DrawOnTop(); // Never hidden inside the furniture
+        }
+
+        // The eye leans back with the sprite, so it sank into props and walls north of Ollie (08/12): its own material ignores depth.
+        void DrawOnTop()
+        {
+            if (m_icon == null) return; // No icon
+            m_onTop = new Material(m_icon.material); // Own copy: the shared UI material is not touched
+            m_onTop.SetInt("unity_GUIZTestMode", (int)UnityEngine.Rendering.CompareFunction.Always); // Always drawn
+            m_icon.material = m_onTop; // Use it
+        }
+
+        // Frees the material copy.
+        void OnDestroy()
+        {
+            if (m_onTop != null) Destroy(m_onTop); // No leak
         }
 
         void LateUpdate()

@@ -19,7 +19,8 @@ namespace LastFrame.Core // Shared by Ollie and the enemies
         [Tooltip("Box width as a fraction of the body diameter. Below 1 so walls at the sides never trigger the guard.")]
         [SerializeField, Range(0.1f, 1f)] float m_widthFactor = 0.8f; // Narrow box: only walls in front count
         [SerializeField] float m_thickness = 0.05f; // Half depth of the check box (meters)
-        [SerializeField] float m_fallbackStep = 0.02f; // Gentle push per frame if already inside (meters)
+        [SerializeField] float m_easeSpeed = 1.2f; // Gentle push if already inside (m/s; it was 0.02 m per frame, faster with more FPS)
+        [SerializeField] float m_cornerSpeed = 2f; // Top speed sliding around a corner (m/s)
         [SerializeField] float m_teleportDistance = 1f; // A jump bigger than this per frame is a teleport, not movement
         [SerializeField] bool m_drawGizmo = true; // Shows the check box in the Scene view
 
@@ -27,6 +28,7 @@ namespace LastFrame.Core // Shared by Ollie and the enemies
         NavMeshAgent m_agent; // Enemy agent (or null)
         Camera m_camera; // Game camera (gives the push direction)
         readonly Collider[] m_hits = new Collider[16]; // Reused overlap buffer (no garbage)
+        readonly RaycastHit[] m_casts = new RaycastHit[8]; // Reused cast buffer
         Vector3 m_lastPosition; // Position at the end of the previous frame
         bool m_hasLastPosition; // False until the first frame
 
@@ -71,12 +73,41 @@ namespace LastFrame.Core // Shared by Ollie and the enemies
             {
                 float forward = -Vector3.Dot(delta, back); // How much it moved away from the camera this frame
                 if (forward > 0f) MoveBy(back * forward); // Undo only that part; sideways movement stays
-                if (TouchesWall()) MoveBy(back * m_fallbackStep); // Still inside (wall moved, spawn): ease out slowly
+                if (TouchesWall()) LeaveWall(delta, back); // Still inside: walked sideways into it, or the wall moved
                 BlockedThisFrame = true; // Remember for debug
                 BlockedTime += Time.deltaTime; // Count blocked time
             }
             else BlockedTime = 0f; // Free again
             m_lastPosition = transform.position; // Next frame compares against this
+        }
+
+        // Gets the sprite out of a wall without the character ever going faster than she walks.
+        void LeaveWall(Vector3 delta, Vector3 back)
+        {
+            Vector3 side = delta - back * Vector3.Dot(delta, back); // Sideways movement this frame
+            side.y = 0f; // Flat
+            if (!m_controller || side.sqrMagnitude < 0.0000001f) { MoveBy(back * (m_easeSpeed * Time.deltaTime)); return; } // Enemy, or standing still: ease out slowly
+
+            if (HasRoom(back)) // Open floor in front: slide around the corner, instead of going sideways and down at once
+            {
+                MoveBy(-side); // Back to the edge of the wall
+                if (!TouchesWall()) { MoveBy(back * Mathf.Min(side.magnitude, m_cornerSpeed * Time.deltaTime)); return; } // Around the corner, never faster than she walks
+                MoveBy(side); // She was already inside: keep the sideways movement
+            }
+            MoveBy(back * (m_easeSpeed * Time.deltaTime)); // Narrow gap, or already inside: ease out slowly
+        }
+
+        // True if she can step toward the camera until the whole sprite is out of the wall (in a narrow gap she cannot, and must be able to go through).
+        bool HasRoom(Vector3 back)
+        {
+            GetBox(out _, out Vector3 half, out Quaternion rotation); // Sprite area
+            float lean = Mathf.Abs(Vector3.Dot(rotation * Vector3.up, back)) * half.y * 2f; // How far the sprite leans over the floor
+            float radius = BodyRadius() * 0.9f; // A bit thinner than the body
+            Vector3 bottom = transform.position + Vector3.up * (radius + 0.15f); // Above the floor
+            Vector3 top = transform.position + Vector3.up * Mathf.Max(radius + 0.15f, m_controller.height - radius); // Upper end
+            int count = Physics.CapsuleCastNonAlloc(bottom, top, radius, back, m_casts, lean, m_wallLayers, QueryTriggerInteraction.Ignore); // Anything in the way?
+            for (int i = 0; i < count; i++) if (!m_casts[i].transform.IsChildOf(transform)) return false; // Blocked (ignores herself)
+            return true; // Free
         }
 
         // True if there is an active mover to correct.

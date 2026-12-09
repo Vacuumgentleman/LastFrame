@@ -68,7 +68,7 @@ namespace LastFrame.Collectibles // Pickups of Last Frame
             if (m_prompt) // Prompt above the pickup
             {
                 m_prompt.gameObject.SetActive(near); // Only when near
-                if (near) SetPrompt(can ? m_promptText : CannotCollectText); // "E" or the reason (only when it changes: Text Animator)
+                if (near) SetPrompt(can ? LastFrame.GameFeel.KeyIcons.Prompt(m_promptText) : CannotCollectText); // "E" or the reason (only when it changes: Text Animator)
             }
             if (can && player.InteractPressedThisFrame && !LastFrame.Core.GameplayLock.IsLocked) Collect(player.gameObject); // Picked up with E (not during a cinematic)
         }
