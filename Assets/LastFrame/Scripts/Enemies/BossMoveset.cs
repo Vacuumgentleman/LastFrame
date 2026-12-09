@@ -130,7 +130,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (!FindOllie()) return false;
             if (!m_started && (!LastFrame.Level.BossGate.IsOpen || !BossEntrance.Ready)) { Stop(); return true; } // 05/12: waits behind the arena door until every guard is erased, then for its entrance
             if (!m_started) { if (!ShouldStart()) return false; StartFight(); }
-            if (m_tipPending && !CinematicDirector.IsPlaying) { m_tipPending = false; ScreenToast.Show(m_tip, new Color(1f, 0.85f, 0.4f), 3.5f); }
+            if (m_tipPending && !CinematicDirector.IsPlaying) { m_tipPending = false; ScreenToast.Show(m_tip.Replace("(E)", KeyIcons.E), new Color(1f, 0.85f, 0.4f), 3.5f); }
             if (m_move != Move.None) return true; // A move is playing
             if (m_ollieHealth && m_ollieHealth.IsDead) { Stop(); return true; } // She is erased: stand
 
