@@ -1,4 +1,4 @@
-// Darkness of the boss fight (08/12): covers the screen with the dark and leaves two soft holes, around Ollie and around the boss (BossDarkness).
+// Darkness of the boss fight (08/12): covers the screen with the dark and leaves soft holes around Ollie, the boss and the closest pickups (BossDarkness).
 Shader "LastFrame/UI/Darkness"
 {
     Properties
@@ -25,6 +25,7 @@ Shader "LastFrame/UI/Darkness"
             fixed4 _Color;
             float4 _HoleA, _HoleB;
             float _Aspect;
+            float4 _Pickups[4]; // Small holes on ink pots and hearts (set from BossDarkness)
 
             struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
 
@@ -45,7 +46,9 @@ Shader "LastFrame/UI/Darkness"
 
             fixed4 frag (v2f i) : SV_Target
             {
-                return fixed4(_Color.rgb, _Color.a * hole(i.uv, _HoleA) * hole(i.uv, _HoleB));
+                float dark = hole(i.uv, _HoleA) * hole(i.uv, _HoleB); // Ollie and the boss
+                for (int k = 0; k < 4; k++) dark *= hole(i.uv, _Pickups[k]); // Pickups
+                return fixed4(_Color.rgb, _Color.a * dark);
             }
             ENDCG
         }
