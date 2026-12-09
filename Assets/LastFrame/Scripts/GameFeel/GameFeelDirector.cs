@@ -154,6 +154,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         void HandleTakedown(Transform target, Vector3 point)
         {
             Play(m_takedown, point); // Hit-stop, slow motion, zoom punch, lens bump
+            if (target && (target.GetComponent<BossCopy>() || target.GetComponent<BossReplacement>())) return; // The boss says its own words
             FeelPopups.Show("<bounce>¡Borrado!</bounce>", point + Vector3.up * 1.2f, m_goodColor, 1.1f); // Reward
         }
 
@@ -162,6 +163,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             if (reason == MeleeMissReason.Nothing) return; // Air swing: the swing squash is enough
             if (Time.unscaledTime - m_lastMissPopup < 1.6f) return; // Not every click (the last one is still on screen)
             m_lastMissPopup = Time.unscaledTime;
+            if (target && target.GetComponent<BossReplacement>()) { ScreenToast.Show("Primero <wave>mánchalo</wave> con tinta", m_inkColor, 2.4f); return; } // The boss: the ink opens it
             string text = reason == MeleeMissReason.Seen ? "<shake>¡Te vio!</shake>" // Already chasing her
                         : reason == MeleeMissReason.NotFromBehind ? "<wave>¡Por detrás!</wave>" // Facing it
                         : "<wave>¡Agáchate!</wave> <size=70%>(C o Espacio)</size>"; // Standing up
@@ -187,11 +189,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             MMF_Player squash = BuildEnemySquash(enemy, visual); // Its own squash and ink tint
             var boss = enemy as BossReplacement; // The final boss
             if (boss) boss.OnHealthChanged += (hp, max) => { Play(m_bossHit, boss.transform.position); Play(squash, boss.transform.position); }; // Boss hit
-            if (boss) boss.OnStunned += seconds => // Boss hypnotized by a memory: the camera leans in so it reads
-            {
-                Play(m_stun, boss.transform.position); // Zoom, lens, aberration, slow motion
-                ScreenToast.Show("<wiggle>¡Aturdido!</wiggle>  ¡Bórralo con el <bounce>corrector</bounce>!", m_goodColor, 3f); // What to do now, big on the screen (05/12)
-            };
+            if (boss) boss.OnStunned += seconds => Play(m_stun, boss.transform.position); // Boss blinded by ink: zoom, lens, aberration, slow motion
             enemy.OnStaggered += () => // Corrector hit without stealth: it freezes, one more erases it (08/12)
             {
                 Play(squash, enemy.transform.position); // Squash and ink tint

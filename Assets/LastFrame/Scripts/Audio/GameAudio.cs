@@ -153,6 +153,7 @@ namespace LastFrame.Audio // Sound of Last Frame
             if (!m_library) return; // No sounds
             m_sceneStart = Time.unscaledTime; m_gameOver = false; m_lastTick = -1; m_ollie = null; m_movement = null;
             m_hooked.Clear(); m_enemyStates.Clear(); m_enemyStepTimers.Clear(); m_nextScan = 0f; // Everything here is new
+            MusicPitch = 1f; // Normal
             bool gameplay = FindAnyObjectByType<PlayerMovement>() != null; // A set (Ollie is in it)
             bool boss = FindAnyObjectByType<BossReplacement>() != null; // El Reemplazo's set
             string name = scene.name;
@@ -165,6 +166,9 @@ namespace LastFrame.Audio // Sound of Last Frame
             SetLoop(m_ambience, gameplay ? m_library.ambienceStudio : null, ref m_ambienceTarget);
             ScanScene(); // Listen to this scene's objects
         }
+
+        /// <summary>Speed and pitch of the music (1 = normal). Goes back to 1 in every scene.</summary>
+        public float MusicPitch { get => m_musicA.pitch; set => m_musicA.pitch = value; } // Boss fight acts
 
         // Starts a loop (or keeps it if it is the same clip) and sets its fade target.
         void SetLoop(AudioSource source, AudioClip clip, ref float target)
@@ -314,7 +318,6 @@ namespace LastFrame.Audio // Sound of Last Frame
                 boss.OnPhaseChanged += _ => Play(SoundIds.BossPhase);
                 boss.OnStunned += _ => Play(SoundIds.BossStunned, boss.transform.position);
                 boss.OnDefeated += () => { Play(SoundIds.BossDefeated); m_musicTarget = 0f; };
-                boss.OnReinforcementsCalled += _ => Play(SoundIds.BossReinforcements);
             }
         }
 
