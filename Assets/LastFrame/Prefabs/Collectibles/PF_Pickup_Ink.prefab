@@ -2308,6 +2308,7 @@ GameObject:
   m_Component:
   - component: {fileID: 342774286088557915}
   - component: {fileID: 4064147672436768840}
+  - component: {fileID: 6049381185410344948}
   m_Layer: 0
   m_Name: PF_Pickup_Ink
   m_TagString: Untagged
@@ -2346,6 +2347,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LastFrame.Collectibles.InkPickup
   m_radius: 1.2
   m_promptText: <bounce>E</bounce>
+  m_respawnAfter: 0
   m_visual: {fileID: 5800127095316753068}
   m_bobHeight: 0.15
   m_bobSpeed: 2
@@ -2358,6 +2360,34 @@ MonoBehaviour:
   m_fillToMax: 1
   m_amount: 1
   m_fullText: Tinta llena
+--- !u!114 &6049381185410344948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540438433371398194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50031d793e05ff74494d9939ff17eb42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastFrame.GameFeel.PickupBeacon
+  m_model: {fileID: 5800127095316753068}
+  m_modelScale: 1.35
+  m_beat: 0.12
+  m_beatSpeed: 2.4
+  m_floatHeight: 0.08
+  m_centerHeight: 0.7
+  m_color: {r: 0.66, g: 0.36, b: 1, a: 1}
+  m_intensity: 1.3
+  m_raysSize: 1.9
+  m_raysTurn: 22
+  m_floorSize: 2.2
+  m_glintEvery: 2
+  m_shineIfFull: 0.45
+  m_raysMaterial: {fileID: 2100000, guid: b6252e3236a435f448222293c97cb26f, type: 2}
+  m_glowMaterial: {fileID: 2100000, guid: e16a2677fca3ffd47850201ef196d0b7, type: 2}
+  m_starMaterial: {fileID: 2100000, guid: 0bdc9a21c1c52284a8ae80eda072292c, type: 2}
 --- !u!1 &2452241301006098230
 GameObject:
   m_ObjectHideFlags: 0
@@ -3076,10 +3106,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6913437064605671031, guid: f5f189e2ca0e6cb42a2fb5255e00a99e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d71f506bea084334180e7e6949833c83, type: 2}
     - target: {fileID: 919132149155446097, guid: f5f189e2ca0e6cb42a2fb5255e00a99e, type: 3}
       propertyPath: m_Name
       value: Tintero_Recarga
       objectReference: {fileID: 0}
+    - target: {fileID: 1608281289802851622, guid: f5f189e2ca0e6cb42a2fb5255e00a99e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 51ed85bf745160a47a8d3cccf52af484, type: 2}
+    - target: {fileID: 2408843395100360502, guid: f5f189e2ca0e6cb42a2fb5255e00a99e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d71f506bea084334180e7e6949833c83, type: 2}
+    - target: {fileID: 2510437361517889313, guid: f5f189e2ca0e6cb42a2fb5255e00a99e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 68a9fdaf3ba0e8f428e5c28d7351b60d, type: 2}
+    - target: {fileID: 4717983864580073746, guid: f5f189e2ca0e6cb42a2fb5255e00a99e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 68a9fdaf3ba0e8f428e5c28d7351b60d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
