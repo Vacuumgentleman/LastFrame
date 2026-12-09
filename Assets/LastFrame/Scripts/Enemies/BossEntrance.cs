@@ -9,41 +9,21 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
     /// <summary>
     /// 05/12: El Reemplazo is not in the arena until Ollie walks in. When the arena door shuts behind her (BossGate.OnSealed),
     /// the level pauses, a swirl of ink and digital pixels gathers in the middle and the boss materializes with a flash.
-    /// Then it talks (AI is the future, Ollie is old-fashioned) and the fight starts. Lives on the boss.
+    /// First it takes Ollie's memories from the screens; once it is there it talks and the fight starts (BossInkFight). Lives on the boss.
     /// Until then the boss is hidden: renderers and colliders off, AI and moveset paused, boss bar hidden.
     /// </summary>
     [RequireComponent(typeof(BossReplacement))] // Same object as the boss
     public class BossEntrance : MonoBehaviour // Boss appearance cinematic
     {
-        [System.Serializable]
-        public struct Line // One line of the entrance dialogue
-        {
-            public bool Ollie; // Who speaks (false = the boss)
-            [TextArea] public string Text; // Text Animator tags allowed
-            public float Seconds; // Hold (E / Space shortens it)
-        }
-
-        [SerializeField] string m_bossName = "El Reemplazo"; // Speaker tag of the boss
-        [SerializeField] string m_ollieName = "Ollie"; // Speaker tag of Ollie
-        [SerializeField] Color m_bossColor = new Color(0.45f, 0.9f, 1f); // Digital cyan
-        [SerializeField] Color m_ollieColor = new Color(1f, 0.72f, 0.38f); // Warm ink orange
-        [SerializeField] Line[] m_lines =
-        {
-            new Line { Text = "Vaya, vaya... la caricatura que se niega a desaparecer.", Seconds = 3.2f },
-            new Line { Text = "Mírate: trazos a mano, tinta que se corre, fotogramas que se tuercen. <shake>Eres un borrador del siglo pasado.</shake>", Seconds = 4f },
-            new Line { Text = "Yo soy el futuro. Una <wave>inteligencia artificial</wave> no se cansa, no se equivoca y no pide descanso.", Seconds = 4f },
-            new Line { Ollie = true, Text = "Pero tampoco recuerda nada de lo que dibuja.", Seconds = 3f },
-            new Line { Text = "El estudio ya decidió. Hoy te reemplazo... <shake>¡para siempre!</shake>", Seconds = 3.2f },
-        };
-
         [Header("Effects")]
         [SerializeField] float m_gatherSeconds = 1.6f; // Swirl before the boss shows
         [SerializeField] float m_growSeconds = 0.55f; // Pop from tiny to full size
+        [SerializeField] float m_shotHeight = 3.7f; // Height the camera looks at (08/12: the black bar cut its head)
         [SerializeField] Color m_inkColor = new Color(0.12f, 0.08f, 0.18f); // Ink swirl
         [SerializeField] Color m_pixelColor = new Color(0.45f, 0.95f, 1f); // Digital pixels
 
         static BossEntrance s_instance; // Scene instance
-        /// <summary>False while the boss has not appeared yet (BossMoveset waits). True when there is no entrance in the scene.</summary>
+        /// <summary>False while the boss has not appeared yet. True when there is no entrance in the scene.</summary>
         public static bool Ready => !s_instance || s_instance.m_done;
 
         BossReplacement m_boss; BossMoveset m_moveset; BossRigAnimator m_rig; // Boss parts
@@ -63,7 +43,6 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_moveset = GetComponent<BossMoveset>();
             m_rig = GetComponentInChildren<BossRigAnimator>(true);
             m_scale = transform.localScale;
-            if (m_moveset) m_moveset.SkipIntro(); // This cinematic replaces the old name card
         }
 
         void OnEnable() { BossGate.OnSealed += HandleSealed; }
@@ -118,6 +97,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (m_moveset) m_moveset.enabled = true;
             SetBossBar(true);
             m_done = true; m_playing = false;
+            m_boss.InkFight.Begin(); // The fight starts
             Debug.Log("[BossEntrance] El Reemplazo appeared: the fight starts", this);
         }
 
@@ -128,7 +108,12 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             var director = CinematicDirector.Instance;
             Vector3 center = transform.position;
             var gate = FindAnyObjectByType<BossGate>();
-            if (gate) yield return director.ShotOf(gate.transform.position, "<shake>¡La reja se cerró detrás de ti!</shake>", 1.4f, 0.8f, 34f, 1.2f);
+            if (gate) // She sees that she is locked in, at her own pace
+            {
+                yield return director.ShotOf(gate.transform.position, null, 0.01f, 0.8f, 34f, 2f); // High enough to read the sign
+                yield return director.Read("<shake>¡La reja se cerró detrás de ti!</shake>");
+            }
+            yield return m_boss.InkFight.Theft(); // It is made of her memories
 
             // Swirl: ink and pixels pulled to the middle while the lights flicker.
             var fx = BuildSwirl(center);
@@ -136,8 +121,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             foreach (var l in FindObjectsByType<Light>()) if (l.type != LightType.Directional && (l.transform.position - center).sqrMagnitude < 20f * 20f) lights.Add(l);
             var baseIntensity = new float[lights.Count];
             for (int i = 0; i < lights.Count; i++) baseIntensity[i] = lights[i].intensity;
-            yield return director.ShotOf(center, null, 0.01f, 1.15f, -1f, 1.6f);
-            director.ShowCaption("<wave>Algo se está dibujando solo...</wave>");
+            yield return director.ShotOf(center, null, 0.01f, 0.92f, -1f, m_shotHeight); // Whole body between the top bar and the caption
+            director.ShowCaption("<wave>¡Algo se está dibujando con ellos!</wave>");
             for (float t = 0f; t < m_gatherSeconds; t += Time.unscaledDeltaTime)
             {
                 float flicker = Mathf.PerlinNoise(Time.unscaledTime * 18f, 0.3f) < 0.45f ? 0.25f : 1f;
@@ -152,7 +137,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             Show();
             if (m_rig) { m_rig.UseUnscaledTime(true); m_rig.Perform(m_rig.CallState, 999f, 1f); }
             if (GameFeelDirector.Instance) GameFeelDirector.Instance.BossImpact(center, true);
-            FeelPopups.Show("<shake>¡ZZZT!</shake>", center + Vector3.up * 3.6f, m_pixelColor, 1.5f, 1.4f);
+            FeelPopups.Show("<shake>¡ZZZT!</shake>", center + Vector3.up * 6.4f, m_pixelColor, 1.5f, 1.4f);
             var flash = BuildFlash(center);
             for (float t = 0f; t < m_growSeconds; t += Time.unscaledDeltaTime)
             {
@@ -167,19 +152,13 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             fx.swirl.Stop();
 
             // Dialogue.
-            foreach (var line in m_lines)
-            {
-                string who = line.Ollie ? m_ollieName : m_bossName;
-                Color c = line.Ollie ? m_ollieColor : m_bossColor;
-                director.ShowCaption($"<color=#{ColorUtility.ToHtmlStringRGB(c)}><b>{who}:</b></color> {line.Text}");
-                yield return director.Hold(line.Seconds);
-            }
+            yield return m_boss.InkFight.Dialogue(); // Its lines
             director.HideCaption();
-            if (GameFeelDirector.Instance) GameFeelDirector.Instance.BossRoar(center);
             yield return director.Hold(0.6f);
             if (m_rig) { m_rig.StopPerforming(); m_rig.UseUnscaledTime(false); }
             Destroy(fx.root, 3f);
             yield return director.ReturnToPlayer();
+            yield return m_boss.InkFight.FirstTip(); // What to do
             Finish();
         }
 
@@ -189,7 +168,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         Swirl BuildSwirl(Vector3 center)
         {
             var root = new GameObject("FX · Entrada del jefe");
-            root.transform.position = center + Vector3.up * 1.4f;
+            root.transform.position = center + Vector3.up * 2.8f; // Middle of its body (it is drawn leaning back, like the camera)
             var mat = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
             mat.SetFloat("_Surface", 1f); mat.SetFloat("_Blend", 0f);
             mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
@@ -202,13 +181,14 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             var em = swirl.emission; em.rateOverTime = 220f;
             var sh = swirl.shape; sh.shapeType = ParticleSystemShapeType.Circle; sh.radius = 3.2f; sh.rotation = new Vector3(90f, 0f, 0f);
             var vel = swirl.velocityOverLifetime; vel.enabled = true; vel.space = ParticleSystemSimulationSpace.Local;
-            vel.orbitalY = new ParticleSystem.MinMaxCurve(5f); vel.radial = new ParticleSystem.MinMaxCurve(-2.6f); vel.y = new ParticleSystem.MinMaxCurve(0.4f, 1.4f);
+            vel.orbitalY = new ParticleSystem.MinMaxCurve(5f); vel.radial = new ParticleSystem.MinMaxCurve(-2.6f);
+            vel.x = vel.z = new ParticleSystem.MinMaxCurve(0f, 0f); vel.y = new ParticleSystem.MinMaxCurve(0.4f, 1.4f); // Same mode on the three axes (08/12: hundreds of errors in the console)
             var col = swirl.colorOverLifetime; col.enabled = true;
             var g = new Gradient(); g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) }, new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.2f), new GradientAlphaKey(0f, 1f) }); col.color = g;
             swirl.Play();
 
             var burst = NewSystem(root.transform, "Estallido", mat);
-            var bm = burst.main; bm.startLifetime = new ParticleSystem.MinMaxCurve(0.5f, 1.1f); bm.startSpeed = new ParticleSystem.MinMaxCurve(5f, 11f); bm.startSize = new ParticleSystem.MinMaxCurve(0.15f, 0.45f); bm.maxParticles = 300; bm.gravityModifier = 0.6f;
+            var bm = burst.main; bm.loop = false; bm.startLifetime = new ParticleSystem.MinMaxCurve(0.5f, 1.1f); bm.startSpeed = new ParticleSystem.MinMaxCurve(5f, 11f); bm.startSize = new ParticleSystem.MinMaxCurve(0.15f, 0.45f); bm.maxParticles = 300; bm.gravityModifier = 0.6f;
             bm.startColor = new ParticleSystem.MinMaxGradient(m_inkColor, m_pixelColor);
             var be = burst.emission; be.rateOverTime = 0f; be.SetBursts(new[] { new ParticleSystem.Burst(0f, 160) });
             var bs = burst.shape; bs.shapeType = ParticleSystemShapeType.Sphere; bs.radius = 0.6f;

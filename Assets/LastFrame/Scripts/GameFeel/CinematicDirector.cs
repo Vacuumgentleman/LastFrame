@@ -29,6 +29,8 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         [Header("Text")]
         [SerializeField] TMP_FontAsset m_font; // DynaPuff
         [SerializeField] AnimatorSettingsScriptable m_animatorSettings; // Text Animator settings (unscaled time)
+        [SerializeField] string m_continueHint = "Cualquier tecla para continuar"; // Under a dialogue line
+        [SerializeField] float m_readMinimum = 0.8f; // Seconds before a key closes a dialogue line
 
         [Header("Shots")]
         [SerializeField] float m_blend = 0.7f; // Seconds of the camera blend in and out
@@ -55,6 +57,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         CanvasGroup m_captionGroup; // Caption box
         TextAnimator_TMP m_caption; // Caption text
         CanvasGroup m_fade; // Black screen between sets
+        CanvasGroup m_hintGroup; // "Any key" hint
         MMF_Player m_splashIn, m_captionIn; // Feel entrances
 
         /// <summary>True while a cinematic owns the screen.</summary>
@@ -222,6 +225,21 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             }
         }
 
+        /// <summary>Dialogue line: stays until the player presses any key (or clicks), with a hint that says so.</summary>
+        public IEnumerator Read(string text)
+        {
+            ShowCaption(text); // Line
+            float start = Time.unscaledTime; // Start
+            while (Time.unscaledTime - start < m_readMinimum || !AnyKeyPressed()) // The minimum: keys still pressed from the gameplay must not skip it
+            {
+                float t = Time.unscaledTime - start - m_readMinimum; // The hint appears when the key works
+                m_hintGroup.alpha = t < 0f ? 0f : 0.65f + 0.35f * Mathf.Sin(t * 4f); // Breathing
+                yield return null;
+            }
+            m_hintGroup.alpha = 0f; // Gone
+            HideCaption(); // Read
+        }
+
         // ---------- Built-in sequences ----------
 
         // Tape: splash, then the door opening.
@@ -336,6 +354,15 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             var k = Keyboard.current; var m = Mouse.current; // Devices
             return (k != null && (k.eKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame))
                 || (m != null && m.leftButton.wasPressedThisFrame);
+        }
+
+        // Any key, click or main gamepad button (not Escape: that one is the pause).
+        static bool AnyKeyPressed()
+        {
+            var k = Keyboard.current; var m = Mouse.current; var g = Gamepad.current; // Devices
+            return (k != null && k.anyKey.wasPressedThisFrame && !k.escapeKey.isPressed)
+                || (m != null && (m.leftButton.wasPressedThisFrame || m.rightButton.wasPressedThisFrame))
+                || (g != null && (g.buttonSouth.wasPressedThisFrame || g.startButton.wasPressedThisFrame));
         }
 
         static IEnumerator Wait(float seconds)
@@ -453,6 +480,11 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             m_captionGroup = caption.gameObject.AddComponent<CanvasGroup>();
             m_captionGroup.blocksRaycasts = false;
             m_caption = Label(caption, "Text", 46, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.95f), Color.white);
+            var words = m_caption.GetComponent<TMP_Text>(); words.wordSpacing = 18f; words.characterSpacing = 1f; // The letters of this font are wide: the words ran together
+            words.enableAutoSizing = true; words.fontSizeMin = 30f; words.fontSizeMax = 46f; // Long lines never leave the box
+            var hint = Panel(canvasGo.transform, "Continue Hint", new Vector2(0.2f, 0.015f), new Vector2(0.8f, 0.1f), Color.clear); // In the bottom black bar
+            m_hintGroup = hint.gameObject.AddComponent<CanvasGroup>(); m_hintGroup.blocksRaycasts = false; m_hintGroup.alpha = 0f; // Only in dialogues
+            Label(hint, "Text", 34, Vector2.zero, Vector2.one, new Color(1f, 0.86f, 0.35f)).SetText(m_continueHint); // Yellow
             m_captionIn = NewPlayer(caption.gameObject);
             var slide = (MMF_Position)m_captionIn.AddFeedback(typeof(MMF_Position)); // Slide up
             slide.AnimatePositionTarget = caption.gameObject;

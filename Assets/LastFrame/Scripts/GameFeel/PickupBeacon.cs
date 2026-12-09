@@ -1,10 +1,14 @@
+using LastFrame.Collectibles; // Collectible, InkPickup, HeartPickup
+using LastFrame.Player; // InkAmmo, PlayerHealth
+using System.Collections.Generic; // List
 using UnityEngine; // MonoBehaviour, MeshRenderer
 
 namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
 {
     /// <summary>
-    /// Makes an important pickup stand out (08/12: the memory tape was small and dark, easy to miss).
-    /// Golden rays that turn behind the model, a halo on the floor, a glint every now and then, and a heartbeat that makes
+    /// Makes an important pickup stand out (08/12: the memory tape was small and dark, easy to miss; the ink pots and the hearts too).
+    /// Each one has its color: gold for the tape, purple for the ink, red for the hearts. The ink and the hearts shine less when Ollie does not need them.
+    /// Rays that turn behind the model, a halo on the floor, a glint every now and then, and a heartbeat that makes
     /// the model bigger and smaller. Everything is built in Start with a few quads.
     /// The rays are drawn right before the model (render queue), so they never cut through it while it turns.
     /// </summary>
@@ -17,6 +21,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         [SerializeField, Range(0f, 0.5f)] float m_beat = 0.14f; // How much it grows
         [SerializeField] float m_beatSpeed = 3.2f; // Beats
         [SerializeField] float m_floatHeight = 0.08f; // Up and down (meters)
+        [SerializeField] float m_centerHeight = 0.85f; // Middle of the model over the floor (meters)
 
         [Header("Light")]
         [SerializeField] Color m_color = new Color(1f, 0.78f, 0.4f); // Gold
@@ -25,13 +30,14 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         [SerializeField] float m_raysTurn = 22f; // Degrees per second
         [SerializeField] float m_floorSize = 2.4f; // Halo on the floor (meters, 0 = none)
         [SerializeField] float m_glintEvery = 1.5f; // Seconds between glints
+        [Tooltip("Ink and hearts: how much it shines when Ollie is full and does not need it. 1 = always the same.")]
+        [SerializeField, Range(0f, 1f)] float m_shineIfFull = 1f; // Calm when it is not needed
 
         [Header("Materials (LastFrame/FX/Additive)")]
         [SerializeField] Material m_raysMaterial; // Rays
         [SerializeField] Material m_glowMaterial; // Round glow
         [SerializeField] Material m_starMaterial; // Glint
 
-        const float k_centerHeight = 0.85f; // Middle of the model over the floor
         const int k_raysQueue = 2455; // After the set
         const int k_modelQueue = 2460; // After the rays: it always covers them
         static readonly int s_baseColor = Shader.PropertyToID("_BaseColor"); // Color of each quad
@@ -42,7 +48,26 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         Vector3 m_modelBase, m_modelPos; // Model at rest
         Material m_raysBehind; // Copy of the rays material drawn before the model
         float m_phase; // Random start
+        Collectible m_pickup; // What it lights up
+        InkAmmo m_ink; PlayerHealth m_hearts; // Ollie, only for the ink and the hearts
+        float m_shine = 1f; // How much it shines now
+        bool m_hidden; // Taken, coming back later (infinite ink pot)
         Camera m_cam; // To face it
+
+        /// <summary>Every beacon awake now (the dark of the boss fight leaves a hole on each one).</summary>
+        public static readonly List<PickupBeacon> All = new List<PickupBeacon>(); // Live list
+
+        /// <summary>True while the pickup can be seen and taken.</summary>
+        public bool IsShown => !m_hidden; // Not taken
+
+        /// <summary>Middle of the model, in the world.</summary>
+        public Vector3 Center => transform.position + Vector3.up * m_centerHeight; // Where the eye goes
+
+        // Joins the list.
+        void OnEnable() => All.Add(this); // Awake
+
+        // Leaves the list.
+        void OnDisable() => All.Remove(this); // Asleep
 
         // Builds the quads.
         void Start()
@@ -51,6 +76,9 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             if (m_model) { m_modelBase = m_model.localScale * m_modelScale; m_modelPos = m_model.localPosition; } // At rest
             m_block = new MaterialPropertyBlock(); // Reused
             m_phase = Random.value * 5f; // Desync
+            m_pickup = GetComponent<Collectible>(); // Tape, ink or heart
+            if (m_pickup is InkPickup) m_ink = FindAnyObjectByType<InkAmmo>(); // To know if she needs ink
+            if (m_pickup is HeartPickup) m_hearts = FindAnyObjectByType<PlayerHealth>(); // Or a heart
             if (m_raysMaterial) m_raysBehind = new Material(m_raysMaterial) { renderQueue = k_raysQueue }; // Before the model
             if (m_model) foreach (var r in m_model.GetComponentsInChildren<MeshRenderer>()) foreach (var m in r.materials) m.renderQueue = k_modelQueue; // Over the rays
             m_floor = NewQuad("Halo del piso", m_glowMaterial); // Lying on the floor
@@ -85,17 +113,20 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         {
             if (!m_cam) m_cam = Camera.main; // Find it once
             if (!m_cam) return; // Not yet
+            if (m_pickup && m_pickup.IsCollected != m_hidden) Hide(!m_hidden); // Taken, or back again
+            if (m_hidden) return; // Nothing to show
+            m_shine = Mathf.MoveTowards(m_shine, IsNeeded ? 1f : m_shineIfFull, Time.unscaledDeltaTime * 2f); // More when she needs it
             float t = Time.unscaledTime + m_phase; // Clock
             float beat = Mathf.Pow(Mathf.Abs(Mathf.Sin(t * m_beatSpeed * 0.5f)), 3f); // 0..1, quick beats
             if (m_model) // Heartbeat and float
             {
-                m_model.localScale = m_modelBase * (1f + m_beat * beat); // Bigger and smaller
+                m_model.localScale = m_modelBase * (1f + m_beat * beat * m_shine); // Bigger and smaller
                 m_model.localPosition = m_modelPos + Vector3.up * (Mathf.Sin(t * 2f) * m_floatHeight); // Up and down
             }
 
             Quaternion face = m_cam.transform.rotation; // Facing the camera
             Vector3 toward = m_cam.transform.forward; // Away from the camera
-            Vector3 center = transform.position + Vector3.up * k_centerHeight; // Middle of the model
+            Vector3 center = transform.position + Vector3.up * m_centerHeight; // Middle of the model
             float size = m_raysSize * (1f + 0.1f * beat); // Rays beat too
             Put(m_rays, center, face * Quaternion.Euler(0f, 0f, t * m_raysTurn), size, size, 0.6f + 0.3f * beat); // Rays
             Put(m_rays2, center, face * Quaternion.Euler(0f, 0f, 18f - t * m_raysTurn * 0.6f), size * 0.75f, size * 0.75f, 0.35f); // Rays back
@@ -109,6 +140,17 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             Put(m_star, center - toward * 0.8f + face * at, face * Quaternion.Euler(0f, 0f, k * 60f), 0.95f * glint, 0.95f * glint, glint); // Glint
         }
 
+        // True when Ollie has room for it (the tape is always needed).
+        bool IsNeeded => m_ink ? m_ink.Current < m_ink.Max : !m_hearts || m_hearts.Hearts < m_hearts.MaxHearts;
+
+        // Hides or shows the model and its light (an infinite ink pot that comes back later).
+        void Hide(bool hide)
+        {
+            m_hidden = hide; // Remember
+            if (m_model) m_model.gameObject.SetActive(!hide); // Model
+            foreach (var quad in new[] { m_rays, m_rays2, m_floor, m_star }) if (quad) quad.enabled = !hide; // Light
+        }
+
         // Places one quad and sets its light.
         void Put(MeshRenderer quad, Vector3 position, Quaternion rotation, float width, float height, float alpha)
         {
@@ -116,7 +158,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             quad.transform.SetPositionAndRotation(position, rotation); // Where
             quad.transform.localScale = new Vector3(width, height, 1f); // Size
             Color c = m_color * m_intensity; // Bright
-            c.a = alpha; // How visible
+            c.a = alpha * m_shine; // How visible
             m_block.SetColor(s_baseColor, c); // Color
             quad.SetPropertyBlock(m_block); // Apply
         }

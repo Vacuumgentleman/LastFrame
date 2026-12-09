@@ -83,7 +83,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
                 if (m_wheel) m_wheel.localRotation = wheelStart * Quaternion.Euler(0f, 0f, -360f * m_wheelTurns * k);
                 for (int i = 0; i < boltStart.Length; i++) if (m_bolts[i]) m_bolts[i].localPosition = Vector3.Lerp(boltStart[i], boltStart[i] * 0.72f, k);
                 int c = Mathf.FloorToInt(k * 3.999f);
-                if (c > clicks) { clicks = c; FeelPopups.Show("<shake>¡CLAC!</shake>", front + Vector3.up * (0.6f + 0.3f * c) + Vector3.right * (c - 2) * 0.8f, new Color(1f, 0.85f, 0.5f), 1f, 0.9f); Play(LastFrame.Audio.SoundIds.DoorUnlock, 0.7f + 0.15f * c); }
+                if (c > clicks) { clicks = c; FeelPopups.Show("<shake>¡CLAC!</shake>", front + PopupOffset(c - 2), new Color(1f, 0.85f, 0.5f), 1f, 0.9f); Play(LastFrame.Audio.SoundIds.DoorUnlock, 0.7f + 0.15f * c); }
                 yield return null;
             }
             SetLamps(m_openColor);
@@ -110,7 +110,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
             }
             if (m_hinge) m_hinge.localRotation = hingeStart * Quaternion.Euler(0f, m_swingAngle, 0f);
             if (GameFeelDirector.Instance) GameFeelDirector.Instance.BossImpact(transform.position, true);
-            FeelPopups.Show("<bounce>¡ABIERTA!</bounce>", front + Vector3.up * 1.6f, m_openColor, 1.4f, 1.8f);
+            FeelPopups.Show("<bounce>¡ABIERTA!</bounce>", front + PopupOffset(0), m_openColor, 1.4f, 1.8f);
             IsOpen = true;
             if (director)
             {
@@ -122,6 +122,9 @@ namespace LastFrame.Level // Level pieces of Last Frame
             Destroy(steam.gameObject, 4f);
             Debug.Log("[VaultDoor] the vault is open", this);
         }
+
+        // Where a floating word starts: left (-1), middle (0) or right (1) of the door, in front of it and under the CINE sign (08/12: they piled up behind it).
+        Vector3 PopupOffset(int side) => transform.right * (side * 2.1f) - transform.forward * 0.9f + Vector3.down * 0.3f; // Arena side
 
         void SetLamps(Color c)
         {
@@ -138,6 +141,23 @@ namespace LastFrame.Level // Level pieces of Last Frame
         void Play(string id, float pitch)
         {
             if (LastFrame.Audio.GameAudio.Instance) LastFrame.Audio.GameAudio.Instance.Play(id, transform.position, 1f, pitch);
+        }
+
+        static Texture2D s_dot; // Soft round drawing made by code
+
+        // Round puff that fades toward its edge (made once).
+        static Texture2D SoftDot()
+        {
+            if (s_dot) return s_dot; // Already made
+            const int n = 64; // Pixels
+            s_dot = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave }; // Never saved
+            for (int y = 0; y < n; y++) for (int x = 0; x < n; x++)
+            {
+                float d = new Vector2(x - n / 2f + 0.5f, y - n / 2f + 0.5f).magnitude / (n / 2f); // 0 center, 1 edge
+                s_dot.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(0.2f, 1f, d)))); // Fades out
+            }
+            s_dot.Apply(); // Ready
+            return s_dot;
         }
 
         // Steam puffs around the rim when the bolts let go (real time, the level is paused).
@@ -158,6 +178,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
             var mat = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
             mat.SetFloat("_Surface", 1f); mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
             mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha); mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha); mat.SetInt("_ZWrite", 0); mat.renderQueue = 3000;
+            mat.SetTexture("_BaseMap", SoftDot()); // Round puffs (08/12: they were squares)
             r.material = mat;
             return ps;
         }
