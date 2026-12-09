@@ -201,7 +201,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (m_useVision) m_senses.DidSee(m_ollieTarget, 0, out see, out _, out _); // Read it even below the thresholds
             if (see > m_prevSeeAwareness) m_seeingNow = true; // Rising: she is in view
             else if (see < m_prevSeeAwareness) m_seeingNow = false; // Fading: only a memory
-            if (see <= 0f) m_seeingNow = false; // Nothing at all
+            if (see <= 0f || (m_seeingNow && IsBehindCover(m_ollieTarget.transform))) m_seeingNow = false; // Nothing at all, or behind cover (boss)
             m_prevSeeAwareness = see; // Remember for next frame
             SeeAwareness = see; // Expose for debug
 
@@ -272,8 +272,11 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
                 if (hit.collider.GetComponentInParent<EnemyAI>()) continue; // Another guard does not hide her
                 return false; // Wall or prop
             }
-            return true; // Clear
+            return !IsBehindCover(target); // Clear
         }
+
+        // Extra cover for some enemies (the boss: half hidden by a crate is hidden).
+        protected virtual bool IsBehindCover(Transform target) => false;
 
         // Goes to a point of interest with "?" (re-paths if it is already investigating).
         void Investigate(Vector3 point, EnemyStimulus reason)

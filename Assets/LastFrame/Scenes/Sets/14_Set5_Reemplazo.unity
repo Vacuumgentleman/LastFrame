@@ -32548,7 +32548,7 @@ MonoBehaviour:
     Text: "M\xEDrate: trazos a mano, tinta que se corre, fotogramas que se tuercen. <shake>Eres un borrador del siglo pasado.</shake>"
     Seconds: 4
   - Ollie: 0
-    Text: Yo soy el futuro. Una <wave>inteligencia artificial</wave> no se cansa, no se equivoca y no pide descanso.
+    Text: Yo soy el futuro. Me hicieron con <wave>IA</wave>, copiando el arte de otros. Por eso soy perfecta.
     Seconds: 4
   - Ollie: 1
     Text: Pero tampoco recuerda nada de lo que dibuja.

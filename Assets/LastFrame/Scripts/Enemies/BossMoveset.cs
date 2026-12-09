@@ -57,8 +57,6 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         [SerializeField] float m_throwHitRadius = 0.7f;
         [SerializeField] float m_throwCooldown = 3.6f;
         [SerializeField] float m_throwRecover = 0.6f;
-        [Tooltip("Angle of the spear's tip inside its sprite, from the sprite's +Y toward +X (the lanza drawing is diagonal).")]
-        [SerializeField] float m_spearSpriteAngle = 45f;
         [SerializeField] float m_spearLength = 2.2f; // Meters
 
         [Header("Embestida (charge, phase 3+)")]
@@ -125,7 +123,16 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public bool TrySweep()
         {
             if (IsBusy || !FindOllie() || Time.time < m_sweepReady || Flat(m_ollie.position - transform.position).magnitude > m_sweepTrigger) return false; // Not now
+            if (!HasLineTo(m_ollie.position)) return false; // Not through a crate
             Begin(Move.Sweep, Sweep(false)); // Go
+            return true;
+        }
+
+        /// <summary>Throws the spear if Ollie is far and in plain sight. True if it started.</summary>
+        public bool TryThrow()
+        {
+            if (IsBusy || !FindOllie() || Time.time < m_throwReady || Flat(m_ollie.position - transform.position).magnitude < 2.2f || !HasLineTo(m_ollie.position)) return false; // Not now
+            Begin(Move.Throw, Throw(false)); // Go
             return true;
         }
 
@@ -299,6 +306,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
                 yield return null;
             }
             m_telegraph.Hide(); Flash(-1f);
+            m_exposed = true; // Out of guard
             if (m_rig) m_rig.SetMoveSpeed(1.8f);
             Sound(SoundIds.PenShot, 0.55f);
             StartCoroutine(FlySpear(transform.position + aim * 0.8f + Vector3.up * 1.1f, aim));
@@ -380,7 +388,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (cam) // Faces the camera like every drawing, tip along the throw as seen on screen
             {
                 float screenAngle = Mathf.Atan2(Vector3.Dot(aim, cam.transform.right), Vector3.Dot(aim, cam.transform.up)) * Mathf.Rad2Deg; // Clockwise from screen up
-                go.transform.rotation = cam.transform.rotation * Quaternion.Euler(0f, 0f, -(screenAngle - m_spearSpriteAngle));
+                go.transform.rotation = cam.transform.rotation * Quaternion.Euler(0f, 0f, -screenAngle); // 08/12: the spear is drawn straight up in the rig (it flew turned 45 degrees)
             }
             if (m_spearSprite)
             {

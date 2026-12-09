@@ -75,6 +75,11 @@ namespace LastFrame.Level // Level pieces of Last Frame
         /// <summary>Where its memory is seen.</summary>
         public Vector3 ScreenPoint => m_screen ? m_screen.position : transform.position;
 
+        /// <summary>The picture of its memory.</summary>
+        public SpriteRenderer Picture => m_screenLight;
+        /// <summary>Shows or hides its memory without a sound.</summary>
+        public void ShowMemory(bool on) { m_lit = on; }
+
         /// <summary>Turns it on and leaves its memory on screen.</summary>
         public void TurnOn()
         {

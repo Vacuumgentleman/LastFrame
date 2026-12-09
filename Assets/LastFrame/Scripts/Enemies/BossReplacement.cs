@@ -199,6 +199,23 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 
         /// <summary>Guard behaviour for this frame: patrols, hears, sees and chases.</summary>
         public void RunBrain() => base.Update(); // Like any enemy
+        // Ollie is hidden if a crate stack covers any part of her, seen from its eyes: with the plain rule (a line to the middle of her body) it saw her past the corners.
+        protected override bool IsBehindCover(Transform target)
+        {
+            if (!m_inkFight) return false; // Old fight: plain rule
+            Vector3 eye = transform.position + Vector3.up * 1.5f, body = target.position + Vector3.up * 0.75f; // From, to
+            Vector3 side = Vector3.Cross(Vector3.up, body - eye); side.y = 0f; side = side.normalized * 0.7f; // To both sides of her
+            return CrateBetween(eye, body) || CrateBetween(eye, body + side) || CrateBetween(eye, body - side); // Any part
+        }
+
+        // A crate stack between two points.
+        static bool CrateBetween(Vector3 from, Vector3 to)
+        {
+            foreach (var hit in Physics.RaycastAll(from, (to - from).normalized, (to - from).magnitude, ~0, QueryTriggerInteraction.Ignore))
+                if (hit.collider.GetComponentInParent<LastFrame.GameFeel.InkBreakable>()) return true; // Crates
+            return false;
+        }
+
         /// <summary>Searches around these points.</summary>
         public void Search(Transform[] points, float speed, float wait) => SetRoute(points, speed, wait); // Route
         /// <summary>Loses Ollie and goes back to searching.</summary>
@@ -218,6 +235,13 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_stunnedUntil = 0f; // Awake
             OnHealthChanged?.Invoke(Health, m_maxHealth); // HUD bar and feedback
             Debug.Log($"[BossReplacement] {Health}/{m_maxHealth} lives left", this); // Console
+        }
+
+        /// <summary>Gives one life back (it undoes a hit).</summary>
+        public void RestoreLife()
+        {
+            Health = Mathf.Min(m_maxHealth, Health + 1); // One more
+            OnHealthChanged?.Invoke(Health, m_maxHealth); // HUD bar
         }
 
         /// <summary>Starts an act (bar label, sound).</summary>

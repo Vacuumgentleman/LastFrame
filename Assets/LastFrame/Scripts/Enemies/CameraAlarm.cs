@@ -100,6 +100,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             {
                 if (sent >= m_maxGuards) break; // Enough guards
                 if (guard.State == EnemyState.Dead || !guard.enabled) continue; // Erased, or the boss still hidden before its entrance (it walked out of its arena)
+                if (guard is BossReplacement boss && boss.InkFight) continue; // New boss fight: it searches on its own
                 if ((guard.transform.position - point).magnitude > m_alarmRadius) break; // The rest are farther
                 guard.HearAlarm(point); // "?" and walk there
                 sent++; // Count it
