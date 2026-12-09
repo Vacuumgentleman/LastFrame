@@ -3,7 +3,17 @@ guid: fbd9f5da599b3ae4db10a7644f3c240a
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.001
+    second: {fileID: 2100000, guid: c1765cc09f88e60418117b8d5c45fff7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Papel_Boceto
+    second: {fileID: 2100000, guid: 33552951139e9434aba3f1b248f6cdd6, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
