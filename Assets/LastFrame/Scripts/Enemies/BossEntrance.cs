@@ -9,33 +9,12 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
     /// <summary>
     /// 05/12: El Reemplazo is not in the arena until Ollie walks in. When the arena door shuts behind her (BossGate.OnSealed),
     /// the level pauses, a swirl of ink and digital pixels gathers in the middle and the boss materializes with a flash.
-    /// Then it talks (AI is the future, Ollie is old-fashioned) and the fight starts. Lives on the boss.
+    /// First it takes Ollie's memories from the screens; once it is there it talks and the fight starts (BossInkFight). Lives on the boss.
     /// Until then the boss is hidden: renderers and colliders off, AI and moveset paused, boss bar hidden.
     /// </summary>
     [RequireComponent(typeof(BossReplacement))] // Same object as the boss
     public class BossEntrance : MonoBehaviour // Boss appearance cinematic
     {
-        [System.Serializable]
-        public struct Line // One line of the entrance dialogue
-        {
-            public bool Ollie; // Who speaks (false = the boss)
-            [TextArea] public string Text; // Text Animator tags allowed
-            public float Seconds; // Not used since 08/12: each line waits for a key
-        }
-
-        [SerializeField] string m_bossName = "El Reemplazo"; // Speaker tag of the boss
-        [SerializeField] string m_ollieName = "Ollie"; // Speaker tag of Ollie
-        [SerializeField] Color m_bossColor = new Color(0.45f, 0.9f, 1f); // Digital cyan
-        [SerializeField] Color m_ollieColor = new Color(1f, 0.72f, 0.38f); // Warm ink orange
-        [SerializeField] Line[] m_lines =
-        {
-            new Line { Text = "Vaya, vaya... la caricatura que se niega a desaparecer.", Seconds = 3.2f },
-            new Line { Text = "Mírate: trazos a mano, tinta que se corre, fotogramas que se tuercen. <shake>Eres un borrador del siglo pasado.</shake>", Seconds = 4f },
-            new Line { Text = "Yo soy el futuro. Me hicieron con <wave>IA</wave>, copiando el arte de otros. Por eso soy perfecta.", Seconds = 4f },
-            new Line { Ollie = true, Text = "Pero tampoco recuerda nada de lo que dibuja.", Seconds = 3f },
-            new Line { Text = "El estudio ya decidió. Hoy te reemplazo... <shake>¡para siempre!</shake>", Seconds = 3.2f },
-        };
-
         [Header("Effects")]
         [SerializeField] float m_gatherSeconds = 1.6f; // Swirl before the boss shows
         [SerializeField] float m_growSeconds = 0.55f; // Pop from tiny to full size
@@ -44,7 +23,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         [SerializeField] Color m_pixelColor = new Color(0.45f, 0.95f, 1f); // Digital pixels
 
         static BossEntrance s_instance; // Scene instance
-        /// <summary>False while the boss has not appeared yet (BossMoveset waits). True when there is no entrance in the scene.</summary>
+        /// <summary>False while the boss has not appeared yet. True when there is no entrance in the scene.</summary>
         public static bool Ready => !s_instance || s_instance.m_done;
 
         BossReplacement m_boss; BossMoveset m_moveset; BossRigAnimator m_rig; // Boss parts
@@ -64,7 +43,6 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_moveset = GetComponent<BossMoveset>();
             m_rig = GetComponentInChildren<BossRigAnimator>(true);
             m_scale = transform.localScale;
-            if (m_moveset) m_moveset.SkipIntro(); // This cinematic replaces the old name card
         }
 
         void OnEnable() { BossGate.OnSealed += HandleSealed; }
@@ -119,7 +97,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (m_moveset) m_moveset.enabled = true;
             SetBossBar(true);
             m_done = true; m_playing = false;
-            if (m_boss.InkFight) m_boss.InkFight.Begin(); // New fight
+            m_boss.InkFight.Begin(); // The fight starts
             Debug.Log("[BossEntrance] El Reemplazo appeared: the fight starts", this);
         }
 
@@ -135,7 +113,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
                 yield return director.ShotOf(gate.transform.position, null, 0.01f, 0.8f, 34f, 2f); // High enough to read the sign
                 yield return director.Read("<shake>¡La reja se cerró detrás de ti!</shake>");
             }
-            if (m_boss.InkFight) yield return m_boss.InkFight.Theft(); // New fight: it is made of her memories
+            yield return m_boss.InkFight.Theft(); // It is made of her memories
 
             // Swirl: ink and pixels pulled to the middle while the lights flicker.
             var fx = BuildSwirl(center);
@@ -144,7 +122,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             var baseIntensity = new float[lights.Count];
             for (int i = 0; i < lights.Count; i++) baseIntensity[i] = lights[i].intensity;
             yield return director.ShotOf(center, null, 0.01f, 0.92f, -1f, m_shotHeight); // Whole body between the top bar and the caption
-            director.ShowCaption(m_boss.InkFight ? "<wave>¡Algo se está dibujando con ellos!</wave>" : "<wave>Algo se está dibujando solo...</wave>");
+            director.ShowCaption("<wave>¡Algo se está dibujando con ellos!</wave>");
             for (float t = 0f; t < m_gatherSeconds; t += Time.unscaledDeltaTime)
             {
                 float flicker = Mathf.PerlinNoise(Time.unscaledTime * 18f, 0.3f) < 0.45f ? 0.25f : 1f;
@@ -174,20 +152,13 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             fx.swirl.Stop();
 
             // Dialogue.
-            if (m_boss.InkFight) yield return m_boss.InkFight.Dialogue(); // New fight: its own lines
-            else foreach (var line in m_lines)
-            {
-                string who = line.Ollie ? m_ollieName : m_bossName;
-                Color c = line.Ollie ? m_ollieColor : m_bossColor;
-                yield return director.Read($"<color=#{ColorUtility.ToHtmlStringRGB(c)}><b>{who}:</b></color> {line.Text}"); // Any key
-            }
+            yield return m_boss.InkFight.Dialogue(); // Its lines
             director.HideCaption();
-            if (GameFeelDirector.Instance && !m_boss.InkFight) GameFeelDirector.Instance.BossRoar(center);
             yield return director.Hold(0.6f);
             if (m_rig) { m_rig.StopPerforming(); m_rig.UseUnscaledTime(false); }
             Destroy(fx.root, 3f);
             yield return director.ReturnToPlayer();
-            if (m_boss.InkFight) yield return m_boss.InkFight.FirstTip(); // New fight: what to do
+            yield return m_boss.InkFight.FirstTip(); // What to do
             Finish();
         }
 

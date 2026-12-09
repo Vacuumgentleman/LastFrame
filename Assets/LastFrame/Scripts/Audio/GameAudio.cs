@@ -318,7 +318,6 @@ namespace LastFrame.Audio // Sound of Last Frame
                 boss.OnPhaseChanged += _ => Play(SoundIds.BossPhase);
                 boss.OnStunned += _ => Play(SoundIds.BossStunned, boss.transform.position);
                 boss.OnDefeated += () => { Play(SoundIds.BossDefeated); m_musicTarget = 0f; };
-                boss.OnReinforcementsCalled += _ => Play(SoundIds.BossReinforcements);
             }
         }
 

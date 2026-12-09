@@ -3,7 +3,7 @@ using System.Collections.Generic; // Lists
 using LastFrame.Audio; // GameAudio, SoundIds
 using LastFrame.Collectibles; // InkPickup
 using LastFrame.Core; // DamageInfo, IDamageable, GameplayLock
-using LastFrame.GameFeel; // CinematicDirector, FeelPopups, ScreenToast, InkSwitch, KeyIcons
+using LastFrame.GameFeel; // CinematicDirector, FeelPopups, ScreenToast, KeyIcons
 using LastFrame.Level; // BossGate, BossProjector
 using LastFrame.Player; // PlayerMovement, PlayerHealth, InkAmmo
 using Senses2026; // Senses
@@ -22,7 +22,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
     ///  · Act 3, it breaks: lights on, it charges. Dodge so it crashes.
     ///  · End: on its knees, empty. Ollie shows it her last frame, the only one it could not copy, and it comes undone.
     /// BossReplacement adds this component and asks it what to do.
-    /// Untick "Use Ink Fight" on the boss to play the old fight. In the editor, F8 goes straight to the boss.
+    /// In the editor, F8 goes straight to the boss.
     /// </summary>
     public class BossInkFight : MonoBehaviour // New boss fight
     {
@@ -67,8 +67,6 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public float CopySpeed => 3.1f; // Act 2: a bit faster than walking
         public Transform Ollie => m_ollie.transform; // Target
 
-        bool IsOn => m_boss && m_boss.InkFight == this; // This is the fight being played
-
         // ---------- Set up ----------
 
         void Start()
@@ -77,8 +75,6 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_ollie = FindAnyObjectByType<PlayerMovement>(); if (m_ollie) m_ollieHealth = m_ollie.GetComponent<PlayerHealth>(); // Ollie
             m_center = transform.position; // Middle of the arena
             var gate = FindAnyObjectByType<BossGate>(); m_gateZ = gate ? gate.transform.position.z : m_center.z - 9f; // Entrance
-            BossProjector.Scripted = IsOn; // Who drives the projectors (they stay lit after it is beaten)
-            if (!IsOn) return; // Old fight
             m_cone = GetComponent<VisionConeDisplay>(); // Light on the floor
             m_visual = transform.Find("Visual2D"); // Drawing
             var label = m_visual ? m_visual.Find("Label") : null; if (label) m_label = label.gameObject; // "!"
@@ -92,10 +88,9 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         // True for a point inside the arena.
         bool InArena(Vector3 p) => p.z > m_gateZ + 0.3f && p.z < m_gateZ + 18.3f && Mathf.Abs(p.x - m_center.x) < 14.6f;
 
-        // The ink buttons, the camera and the old use of the projectors make no sense here. Ink pots that come back do.
+        // The cameras make no sense here (no guards left to call). Ink pots that come back do.
         void CleanArena()
         {
-            foreach (var button in FindObjectsByType<InkSwitch>()) if (InArena(button.transform.position - Vector3.forward * 0.5f)) button.gameObject.SetActive(false); // Rewind buttons
             foreach (var alarm in FindObjectsByType<CameraAlarm>())
             {
                 if (!InArena(alarm.transform.position)) continue; // Outside
@@ -237,7 +232,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         void Update()
         {
             Shortcut(); // Editor tests
-            if (!IsOn || !m_ollie) return; // Old fight
+            if (!m_ollie) return; // No Ollie
             if (m_act == Act.Waiting && !GetComponent<BossEntrance>() && (m_ollie.transform.position - m_center).sqrMagnitude < 100f) Begin(); // Test scenes without the entrance
             bool seeker = m_act == Act.Hunt && !m_frozen && !m_boss.IsStunned; // Only a hunter shows where it looks
             if (m_act != Act.Waiting) { if (m_cone && m_cone.enabled != seeker) m_cone.enabled = seeker; if (m_label && m_label.activeSelf != seeker) m_label.SetActive(seeker); } // The real one looks like its copies
