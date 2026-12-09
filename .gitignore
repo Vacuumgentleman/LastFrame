@@ -115,3 +115,5 @@ InitTestScene*.unity*
 
 # Rider IDE
 .idea/
+# Material de itch.io (solo local, no va al repo)
+/Docs/itchio/
