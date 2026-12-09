@@ -35,6 +35,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         const float k_popupHeight = 4.6f; // Words over its head
         const int k_copies = 4; // False ones in act 2 (five in total)
         const int k_undos = 1; // Hits it undoes in act 1
+        const float k_inkRespawn = 15f; // Seconds before an arena ink pot comes back (09/12: at 6 s ink never ran out)
         const float k_glitchEvery = 6f; // Act 1, after the undo: seconds between jumps
         const float k_dark = 0.03f; static readonly Color k_darkAmbient = new Color(0.13f, 0.13f, 0.2f); // Lights out
         static readonly Color k_bossColor = new Color(0.45f, 0.9f, 1f), k_ollieColor = new Color(1f, 0.72f, 0.38f), k_inkColor = new Color(0.55f, 0.75f, 1f); // Names and hints
@@ -107,7 +108,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             {
                 if (!NavMesh.SamplePosition(at, out var hit, 2f, NavMesh.AllAreas)) continue; // No floor
                 var copy = Instantiate(pot, hit.position, pot.transform.rotation); // Ink pot
-                copy.name = "Tintero de la arena"; copy.RespawnAfter = 6f; copy.gameObject.SetActive(true); // Comes back
+                copy.name = "Tintero de la arena"; copy.RespawnAfter = k_inkRespawn; copy.gameObject.SetActive(true); // Comes back
             }
         }
 
