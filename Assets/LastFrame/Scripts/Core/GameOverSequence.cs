@@ -15,6 +15,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
     /// <summary>
     /// Game over when Ollie runs out of hearts (issue #9, no time limit for now).
     /// Sequence: Ollie fades out (erased) -> a frame of the AI cartoons erasing her -> her score -> back to the start of the game.
+    /// While the set has retries left (SetFlow.RetriesPerSet), the frame also offers to try the set again.
     /// The UI is built at runtime as a placeholder; the frame sprite and texts are Inspector fields for the final art (UI/art team).
     /// Score is provisional until the results screen and S-E rating exist (#19): time, times detected, enemies erased.
     /// </summary>
@@ -32,13 +33,16 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         [SerializeField] Sprite m_erasedFrame; // Final art (empty = placeholder text)
         [SerializeField] Sprite m_timeUpFrame;
         [SerializeField] string m_frameTitle = "BORRADA"; // Title over the frame
-        [SerializeField, TextArea] string m_framePlaceholder = "[ Cuadro provisional ]\nLas caricaturas de IA borran a Ollie con sus borradores."; // Shown while there is no art
+        [SerializeField, TextArea] string m_framePlaceholder = k_erasedCopy; // Shown while there is no art
         [SerializeField] float m_frameDuration = 3f; // Seconds on screen (skippable)
         [SerializeField] string m_timeUpTitle = "SE ACABÓ EL TIEMPO"; // Title when the set timer reaches zero
-        [SerializeField, TextArea] string m_timeUpPlaceholder = "[ Cuadro provisional ]\nLa puerta quedó sellada y todo cae en el olvido."; // GDD: the door is sealed
+        [SerializeField, TextArea] string m_timeUpPlaceholder = k_timeUpCopy; // GDD: the door is sealed
+        // Final copy (05/12). Old "[ Cuadro provisional ]" texts saved in scenes are replaced by these at runtime.
+        const string k_erasedCopy = "Las caricaturas de IA borraron a Ollie de un borronazo.\n<size=70%>Pero un buen dibujo siempre vuelve a la mesa de animación...</size>";
+        const string k_timeUpCopy = "La puerta del set se selló y todo cayó en el olvido.\n<size=70%>En el plató, cada segundo cuenta.</size>";
 
         [Header("3. Score (provisional until #19)")]
-        [SerializeField] string m_scoreTitle = "PUNTAJE"; // Title of the score screen
+        [SerializeField] string m_scoreTitle = "TU TOMA"; // Title of the score screen
         [SerializeField] float m_scoreDuration = 6f; // Seconds on screen (skippable)
 
         [Header("4. Back to the start")]
@@ -146,7 +150,18 @@ namespace LastFrame.Core // Shared scripts of Last Frame
                 ShowFrame();
             }
 
-            yield return WaitOrSkip(m_frameDuration);
+            // While the set has retries left, Ollie chooses between trying it again and leaving.
+            RetryChoiceUI choice = gameOverUI != null && SetFlow.RetriesLeft > 0 ? RetryChoiceUI.Show(gameOverUI, SetFlow.RetriesLeft) : null; // Null = no retries left, or no HUD buttons to copy
+            if (choice != null) yield return new WaitUntil(() => choice.Decided); // Waits for a button (works at time scale 0)
+            else yield return WaitOrSkip(m_frameDuration); // Old flow
+
+            if (choice != null && choice.WantsRetry) // Try the same set again
+            {
+                OnGameOverFinished?.Invoke(); // Listeners
+                Time.timeScale = 1f; // Unfreeze before loading
+                SetFlow.RetrySet(); // Restart the set
+                yield break; // No score and no menu
+            }
 
             if (gameOverUI != null)
             {
@@ -228,17 +243,13 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             m_frameImage.sprite = selectedFrame;
             m_frameImage.enabled = hasArt;
 
-            m_title.text = hasArt
-                ? ""
-                : (ByTime ? m_timeUpTitle : m_frameTitle);
-
-            m_body.text = hasArt
-                ? ""
-                : (ByTime ? m_timeUpPlaceholder : m_framePlaceholder);
-
-            m_footer.text = hasArt
-                ? ""
-                : m_continueHint;
+            // Animated texts (Text Animator, unscaled: they move while the game is paused) - 05/12
+            string body = ByTime ? m_timeUpPlaceholder : m_framePlaceholder;
+            if (string.IsNullOrEmpty(body) || body.StartsWith("[")) body = ByTime ? k_timeUpCopy : k_erasedCopy; // Old placeholder saved in the scene
+            LastFrame.GameFeel.UIJuice.SetText(m_title, hasArt ? "" : (ByTime ? "<wave a=0.5>¡" + m_timeUpTitle + "!</wave>" : "<shake a=0.6>¡" + m_frameTitle + "!</shake>"));
+            LastFrame.GameFeel.UIJuice.SetText(m_body, hasArt ? "" : "<wiggle a=0.15>" + body + "</wiggle>");
+            if (hasArt) LastFrame.GameFeel.UIJuice.SetText(m_footer, ""); else LastFrame.GameFeel.UIJuice.ContinueHint(m_footer, m_continueHint); // Readable footer
+            if (!hasArt) LastFrame.GameFeel.UIJuice.Pop(m_title.transform, 1.25f, 0.45f); // Title stamps in (Feel)
         }
 
         // Shows the provisional score.
@@ -247,9 +258,11 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             m_frameImage.enabled = false; // Hide the frame
             int minutes = Mathf.FloorToInt(survived / 60f); // mm
             int seconds = Mathf.FloorToInt(survived % 60f); // ss
-            m_title.text = m_scoreTitle; // "PUNTAJE"
-            m_body.text = $"Tiempo: {minutes:00}:{seconds:00}\nVeces detectada: {m_timesDetected}\nEnemigos borrados: {erased}\n\n<size=60%>(Provisional: la calificación S-E llega con la pantalla de resultados, #19)</size>"; // Lines
-            m_footer.text = m_continueHint; // Skip hint
+            string title = m_scoreTitle == "PUNTAJE" ? "TU TOMA" : m_scoreTitle; // Old title saved in the scene
+            LastFrame.GameFeel.UIJuice.SetText(m_title, "<bounce>" + title + "</bounce>");
+            LastFrame.GameFeel.UIJuice.SetText(m_body, $"<size=75%>Tiempo en el set</size>\n<b>{minutes:00}:{seconds:00}</b>\n<size=75%>Veces que te vieron</size>\n<b>{m_timesDetected}</b>\n<size=75%>Caricaturas borradas</size>\n<b>{erased}</b>"); // Lines
+            LastFrame.GameFeel.UIJuice.ContinueHint(m_footer, m_continueHint); // Skip hint, readable
+            LastFrame.GameFeel.UIJuice.Pop(m_title.transform); LastFrame.GameFeel.UIJuice.Pop(m_body.transform, 1.08f, 0.35f); // Stamp in
         }
 
         // Loads the start of the game, or reloads this scene while the menu is not in Build Settings.
@@ -305,6 +318,8 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             text.fontSize = size; // Size
             text.fontStyle = style; // Style
             text.color = m_textColor; // Paper white
+            var popups = LastFrame.GameFeel.FeelPopups.Instance; if (popups && popups.Font) text.font = popups.Font; // Last Frame font (DynaPuff)
+            LastFrame.GameFeel.UIJuice.Outline(text, 0.18f, new Color32(26, 20, 34, 255)); // Ink outline
             text.raycastTarget = false; // No clicks
             return text; // Ready
         }

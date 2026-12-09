@@ -22,6 +22,9 @@ namespace LastFrame.Level // Level pieces of Last Frame
         [SerializeField] string m_openPrompt = "E · Salir"; // With the tape
         [SerializeField] string m_lockedPrompt = "Necesitas la cinta"; // Without the tape
         [SerializeField] float m_exitDelay = 0.6f; // Seconds between pressing E and loading the next set
+        [Tooltip("Open door: walking into the doorway also leaves (05/12).")]
+        [SerializeField] bool m_walkThrough = true; // Cross the open door to leave
+        [SerializeField] float m_walkThroughRadius = 1f; // Meters from the door center
         [Tooltip("Empty = next set of the run (SetFlow). A scene name = always go there (e.g. 21_Ending from a test copy of set 5).")]
         [SerializeField] string m_nextSceneOverride = ""; // Fixed destination
 
@@ -43,13 +46,21 @@ namespace LastFrame.Level // Level pieces of Last Frame
 
         static PlayerInputReader s_player; // Ollie (cached)
         bool m_leaving; // True once the exit started
+        string m_lastPrompt; // Last text sent to the prompt
 
         /// <summary>Ollie tried the door without the tape.</summary>
         public event Action OnLockedTry; // Tutorial hints, sound
         /// <summary>Ollie leaves the set through this door.</summary>
         public event Action OnExit; // Fade, results, sound
 
-        public bool IsOpen => MemoryTape.HasTapeOfThisSet; // The tape opens it
+        /// <summary>Extra condition of the set (tutorial: both weapons found). Returns why it is still locked, or null.</summary>
+        public static Func<string> ExtraLockReason; // Set by the TutorialDirector
+        /// <summary>Why the door is locked right now ("Necesitas la cinta", "Te falta la pluma"...), or null when open.</summary>
+        public string LockReason => !MemoryTape.HasTapeOfThisSet ? m_lockedPrompt : ExtraLockReason?.Invoke(); // First missing thing
+        public bool IsOpen => LockReason == null; // The tape (and the set extra) opens it
+
+        /// <summary>Drops the letter-effect tags from the prompt (set by the 3D door look).</summary>
+        public bool PlainPrompt { get; set; }
 
         // Finds the optional children and hides the prompt and outline.
         void Awake()
@@ -65,14 +76,15 @@ namespace LastFrame.Level // Level pieces of Last Frame
         void Update()
         {
             if (m_body) m_body.color = IsOpen ? m_openColor : m_lockedColor; // Closed or open
-            if (m_leaving) return; // Already leaving
+            if (m_leaving || GameplayLock.IsLocked) return; // Already leaving, or a cinematic owns the screen
             PlayerInputReader player = FindPlayer(); // Ollie
             bool near = player && IsNear(player.transform.position); // In range?
             ShowNear(near); // Outline and prompt
             if (!near) return; // Nothing else to do
-            if (m_prompt) m_prompt.text = IsOpen ? m_openPrompt : m_lockedPrompt; // What to do
+            if (m_prompt) SetPrompt(IsOpen ? LastFrame.GameFeel.KeyIcons.Prompt(m_openPrompt) : LockReason); // What to do (only when it changes: Text Animator)
             if (m_outline) { Color c = m_outline.color; c.a = Mathf.Lerp(0.35f, 1f, (Mathf.Sin(Time.time * m_glowSpeed) + 1f) * 0.5f); m_outline.color = c; } // Glow
             bool pressed = player.InteractPressedThisFrame; // E this frame
+            if (IsOpen && m_walkThrough && FlatDistance(player.transform.position) < m_walkThroughRadius) { StartCoroutine(Exit(player)); return; } // Walked into the open doorway
             if (IsOpen && (pressed || !m_requireInteract)) StartCoroutine(Exit(player)); // Leave the set
             else if (!IsOpen && pressed) Locked(); // Tried without the tape
         }
@@ -105,12 +117,24 @@ namespace LastFrame.Level // Level pieces of Last Frame
             else SetFlow.LoadScene(m_nextSceneOverride); // Fixed destination
         }
 
+        // Sends a new prompt text only when it changed, so Text Animator effects keep playing.
+        void SetPrompt(string text)
+        {
+            if (text == m_lastPrompt) return; // Same text
+            m_lastPrompt = text; // Remember
+            var animator = m_prompt.GetComponent<Febucci.TextAnimatorForUnity.TextMeshPro.TextAnimator_TMP>(); // Optional letter effects
+            if (PlainPrompt && text != null) text = System.Text.RegularExpressions.Regex.Replace(text, @"</?(bounce|wave|shake|wiggle|rainb|fade|pend|incr|dangle|swing|rot|slide)\b[^>]*>", ""); // Steady letters (05/12: they scattered and could not be read)
+            if (animator) animator.SetText(text); else m_prompt.text = text; // With or without Text Animator (it owns the mesh: never just disable it)
+        }
+
         // Shows or hides the outline and the prompt.
         void ShowNear(bool near)
         {
             if (m_outline) m_outline.enabled = near; // GDD: outline when close
             if (m_prompt) m_prompt.gameObject.SetActive(near); // Prompt only when close
         }
+
+        float FlatDistance(Vector3 p) { Vector3 d = p - transform.position; d.y = 0f; return Mathf.Abs(p.y - transform.position.y) > 2f ? 99f : d.magnitude; } // Doorway check
 
         // True when Ollie is within the radius on the floor and roughly at the same height.
         bool IsNear(Vector3 playerPos)

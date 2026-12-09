@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c83110a2e343fb499e1cdb604eeff7f, type: 3}
+  m_Name: LF_UIFonts
+  m_EditorClassIdentifier: Assembly-CSharp::LastFrame.GameFeel.UIFonts
+  Title: {fileID: 11400000, guid: d0ab8593a8f3b6046905ada4a1129f90, type: 2}
+  Body: {fileID: 11400000, guid: 337332f47faddcd4e83ed7135242ab6c, type: 2}

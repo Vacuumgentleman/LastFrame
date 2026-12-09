@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Frame · vista previa itch.io</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DynaPuff:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a game page, warm and a bit mischievous, like a cartoon studio's lobby card
+   IDEA: the itch.io page as it will look with the theme set in the GDD palette
+   PICTURE: the banner with the logo over a real Set 1 screenshot, then real gameplay shots
+   COLOUR and TYPE: café tinta ground, marfil text, mostaza links; Caprasimo titles, DynaPuff labels
+   LAYOUT: itch-like column, description left and screenshots right, stacking under 820px */
+:root{color-scheme:dark;--bg:#251E23;--panel:#302A38;--ink:#F1DFC0;--soft:#cdbb9e;--link:#D5A34F;--brass:#E2BD73;--line:#59405C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3a2c33 0,var(--bg) 60%) fixed;color:var(--ink);font:16px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.note{max-width:1000px;margin:0 auto;padding:14px 16px;font:600 13px/1.4 DynaPuff,system-ui;color:var(--soft)}
+.page{max-width:1000px;margin:0 auto 60px;background:#2b2329;border:1px solid #3d3138;box-shadow:0 20px 60px #0008}
+.banner{display:block;width:100%;height:auto;aspect-ratio:960/400;object-fit:cover}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 28px;background:var(--panel);border-bottom:2px solid var(--line)}
+.bar b{font:400 22px Caprasimo,serif}
+.btn{font:700 17px DynaPuff,system-ui;background:var(--link);color:#251E23;border-radius:999px 999px 999px 999px/60% 70% 60% 70%;padding:10px 26px;text-decoration:none;box-shadow:0 4px 0 #8a6630}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding:28px}
+.desc h2{font:400 26px/1.15 Caprasimo,serif;color:var(--brass);margin:28px 0 10px;text-wrap:balance}
+.desc h2:first-child{font-size:32px;color:var(--ink);margin-top:0}
+.desc a{color:var(--link)}
+.desc hr{border:0;height:10px;margin:26px 0;background:radial-gradient(circle,var(--line) 2px,transparent 3px) 0 50%/16px 10px repeat-x}
+.desc blockquote{margin:16px 0;padding:12px 18px;background:#59405c40;border-left:4px solid var(--link);border-radius:4px}
+.desc blockquote p{margin:0}
+.desc table{border-collapse:collapse;width:100%}
+.desc td{padding:7px 10px;border-bottom:1px solid #3d3138;vertical-align:top}
+.desc td:first-child{white-space:nowrap;color:var(--brass)}
+.desc li{margin:5px 0}
+.shots{display:grid;gap:14px;align-content:start}
+.shots figure{margin:0}
+.shots img{width:100%;display:block;border-radius:6px;border:2px solid #3d3138;cursor:zoom-in}
+.shots figcaption{font:600 13px DynaPuff,system-ui;color:var(--soft);margin-top:4px}
+.info{margin-top:10px;font-size:14px;border-top:1px solid #3d3138}
+.info div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #3d3138}
+.info span:first-child{color:var(--soft)}
+dialog{border:0;padding:0;background:none;max-width:96vw}
+dialog img{max-width:96vw;max-height:90vh;display:block;border-radius:8px}
+dialog::backdrop{background:#000c}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+@media(max-width:600px){.cols{padding:18px}.bar{padding:12px 18px}.desc td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<p class="note">Vista previa de cómo quedaría la página con el tema sugerido. Las capturas son reales del juego (Unity, 1920×1080).</p>
+<main class="page">
+<img class="banner" src="banner_960x400.png" alt="Last Frame: Ollie escondida en la sala de guiones del Set 1 mientras un guardia de IA vigila">
+<div class="bar"><b>Last Frame</b><a class="btn" href="https://thevacuumgentleman.itch.io/last-frame">Jugar en el navegador</a></div>
+<div class="cols">
+<article class="desc">
+<h2>Eres una caricatura de los años 80. Y el estudio te quiere borrar.</h2>
+
+<p><strong>Last Frame</strong> es un juego de <strong>sigilo</strong> en 3D con cámara en picado y estética de caricatura clásica. Juegas como <strong>Ollie</strong>, la estrella de un show cancelado que despierta en la sala de los clásicos de un estudio de animación, cerrada hace años y ahora vigilada por <strong>caricaturas generadas por IA</strong> que salieron mal: abominaciones deformes, chillonas y fuera de lugar.</p>
+
+<p>Escóndete en la sombra, defiéndete con tu pluma de tinta y tu corrector, y recupera en cada set la cinta con uno de tus recuerdos antes de que <strong>El Reemplazo</strong>, tu copia perfecta, te borre para siempre.</p>
+
+<blockquote><p><strong>Alma vs. Algoritmo.</strong> Ollie y el estudio están hechos a mano, con trazo de lápiz y colores disparejos. Los guardias de IA son criaturas deformes de colores chillones que no encajan en ese mundo. Ese contraste es el juego.</p></blockquote>
+
+<hr>
+
+<h2>Cómo se juega</h2>
+
+<p>Cada set es un laberinto de utilería vista a escala de caricatura. Tu meta es encontrar la <strong>cinta</strong> del set y llegar a la <strong>puerta de salida</strong> sin que te borren.</p>
+
+<ul>
+<li><strong>Observa desde la sombra.</strong> Los guardias patrullan con su cono de visión dibujado en el suelo. Sobre su cabeza ves si están tranquilos, si sospechan (<strong>?</strong>) o si ya te persiguen (<strong>!</strong>).</li>
+<li><strong>Muévete sin ruido.</strong> Caminar es silencioso, correr se oye lejos y agachada casi nadie te nota. Cada ruido dibuja una onda en el suelo, del tamaño de hasta dónde se oye. Los cristales, la película y el plástico de burbujas te delatan, y las pilas de latas, botellas y rollos se caen si las rozas.</li>
+<li><strong>La luz te expone.</strong> En la oscuridad cuesta verte; bajo un foco te ven desde lejos. El ojo sobre Ollie te dice qué tan visible estás.</li>
+<li><strong>Cuidado con las cámaras.</strong> Barren el set y, si te ven, la alarma llama a los guardias más cercanos. Una gota de tinta las ciega por un rato.</li>
+<li><strong>Defiéndete como dibujante:</strong>
+<ul>
+<li><strong>La pluma</strong> lanza gotas de tinta en arco. Una gota disuelve a un guardia de papel o hace ruido donde cae para distraerlo. La tinta es escasa y se conserva de un set a otro.</li>
+<li><strong>El corrector</strong> borra de un golpe cuerpo a cuerpo. Por la espalda y sin que te vean, en silencio.</li>
+</ul>
+</li>
+<li><strong>Tres corazones.</strong> Cada golpe del borrador te quita uno y te hace sangrar tinta: durante unos segundos dejas un rastro que los guardias pueden seguir, aunque te escondas.</li>
+<li><strong>Corre contra el rollo.</strong> En los sets 2, 3 y 4 tienes 3 minutos antes de que la puerta quede sellada.</li>
+</ul>
+
+<hr>
+
+<h2>Cinco sets</h2>
+
+<p>Cada set es una sala distinta del estudio y suma una idea nueva al sigilo. El primero te enseña a moverte en la sombra; el último es el enfrentamiento final.</p>
+
+<ol>
+<li><strong>Las oficinas del estudio</strong> (tutorial): recepción, sala de animación, sala de guiones y camerinos, iluminados por ventanas polvorientas y un proyector olvidado.</li>
+<li><strong>El Plató B</strong>: un plató lleno de utilería que hace ruido, con muelle de carga y bastidores a oscuras.</li>
+<li><strong>El almacén y el jardín</strong>: estanterías de atrezo y un jardín de mentira con mucha luz y pocas sombras.</li>
+<li><strong>El estudio de sonido</strong>: sala de foley, estudio A, sala de control y cámaras de seguridad en cada esquina.</li>
+<li><strong>El archivo de cintas</strong>: donde espera <strong>El Reemplazo</strong>. La tinta no le hace nada… hasta que lo hipnotizas con uno de tus recuerdos en los proyectores de cine.</li>
+</ol>
+
+<p>Al final recibes una nota de <strong>S a E</strong> según tu tiempo, las veces que te detectaron y las cintas que recuperaste. ¿Puedes pasar sin que te vean?</p>
+
+<hr>
+
+<h2>Controles</h2>
+
+<table>
+<tr><td><strong>W A S D</strong></td><td>Moverse (caminar no hace ruido)</td></tr>
+<tr><td><strong>Shift</strong> (mantener)</td><td>Correr: rápido pero ruidoso</td></tr>
+<tr><td><strong>Ctrl</strong></td><td>Agacharse: lento y casi invisible</td></tr>
+<tr><td><strong>Ratón</strong></td><td>Apuntar</td></tr>
+<tr><td><strong>Clic izquierdo</strong></td><td>Lanzar tinta o golpear con el corrector</td></tr>
+<tr><td><strong>Q</strong></td><td>Cambiar entre pluma y corrector</td></tr>
+<tr><td><strong>E</strong></td><td>Recoger tinteros, corazones y la cinta; usar los proyectores</td></tr>
+<tr><td><strong>Esc</strong></td><td>Pausa</td></tr>
+</table>
+
+<p><em>Se juega en el navegador con teclado y ratón. Recomendado: Chrome, Edge o Firefox actualizados y pantalla completa.</em></p>
+
+<hr>
+
+<h2>Estado del proyecto</h2>
+
+<p>Last Frame es el <strong>proyecto final de un bootcamp de desarrollo de videojuegos</strong>, hecho en <strong>Unity 6</strong> en tres semanas. Esta es una versión en desarrollo: algunos sonidos y detalles son <em>provisionales</em> y se irán puliendo.</p>
+
+<blockquote><p>Si lo juegas, nos ayuda muchísimo un comentario: hasta qué set llegaste, dónde te atascaste, qué te gustó y qué cambiarías.</p></blockquote>
+
+<h2>Sobre el uso de IA</h2>
+
+<p>Por transparencia: solo el diseño de <strong>El Reemplazo</strong> se hizo con IA, y es a propósito: es la copia perfecta y sin alma de Ollie. Los guardias usan arte dibujado a mano de un paquete de terceros (Blackthornprod). Ollie, sus animaciones, el estudio, los props y la interfaz los hace el equipo. La IA también se usó como apoyo para documentación y código.</p>
+
+<hr>
+
+<h2>Equipo: The Strokes</h2>
+
+<ul>
+<li><strong>Juan Sebastián Gravini Contreras</strong>: project manager, programación, diseño de niveles y sonido</li>
+<li><strong>Daniel Esteban Ardila Alzate</strong>: programación, UX y documentación</li>
+<li><strong>Oscar Alberto Pinedo Camacho</strong>: game artist</li>
+<li><strong>Laura Muñoz Pérez</strong>: UI/UX</li>
+<li><strong>Nerlyn Juliet Carlosama Molina</strong>: pitch</li>
+</ul>
+
+<p><em>Créditos de terceros:</em> Senses 3 (percepción de enemigos), Flat Kit (sombreado toon y contorno), 100 Fantasy Characters Pack de Blackthornprod (arte de los guardias) y las fuentes Caprasimo y DynaPuff (licencia OFL).</p>
+
+<p>📖 ¿Quieres saber más? Lee el <a href="https://dannieludens.github.io/last-frame-gdd/">documento de diseño (GDD)</a>.</p>
+</article>
+<aside>
+<div class="shots" id="shots"></div>
+<div class="info">
+<div><span>Estado</span><span>En desarrollo</span></div>
+<div><span>Plataforma</span><span>Navegador (WebGL)</span></div>
+<div><span>Género</span><span>Sigilo</span></div>
+<div><span>Clasificación</span><span>E10+ (propuesta)</span></div>
+<div><span>Hecho con</span><span>Unity 6</span></div>
+<div><span>Autores</span><span>The Strokes</span></div>
+</div>
+</aside>
+</div>
+</main>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+{
+const shots=[
+['capturas/set1_sigilo.png','Set 1: la sala de guiones, esperando a que el guardia mire a otro lado'],
+['capturas/set2_utileria.png','Set 2: el Plató B, entre focos y utilería'],
+['capturas/set3_iluminado.png','Set 3: el jardín de mentira, escondida tras una mesa'],
+['capturas/set4_guardia.png','Set 4: el estudio de sonido, un guardia en el pasillo de luz'],
+['capturas/set5_reemplazo_cerca.png','Set 5: cara a cara con El Reemplazo en el archivo'],
+['capturas/set5_reemplazo.png','Set 5: el archivo de cintas y los proyectores']];
+const box=document.getElementById('shots'),dlg=document.getElementById('zoom');
+box.innerHTML=shots.map(([s,c])=>`<figure><img src="${s}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+box.addEventListener('click',e=>{const i=e.target.closest('img');if(!i)return;dlg.querySelector('img').src=i.src;dlg.querySelector('img').alt=i.alt;dlg.showModal()});
+dlg.addEventListener('click',()=>dlg.close());
+}
+</script>
+</body>
+</html>

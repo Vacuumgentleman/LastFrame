@@ -44,6 +44,7 @@ namespace Senses2026
 
         public void RegisterAsNoiseReciver(Senses _senses)
         {
+            if (_senses == null || m_senses_hear_List.Contains(_senses)) return; // LastFrame (05/12/2026): once per Senses
             m_senses_hear_List.Add(_senses);
             m_senses_hearTransform_List.Add(_senses.transform);
             m_recalcuated_dB_Values.Add(0f);
@@ -62,6 +63,10 @@ namespace Senses2026
         Vector3 m_position;
         public void SpreadNoise(float _noise_dB, Vector3 _noise_Position, TargetSenses _originTargetSenses, bool _useNaveMesh, bool _spreadAccordingToDistance)
         {
+            // LastFrame (05/12/2026): this list outlives scene loads; one destroyed ear threw here and nobody after it heard the noise.
+            for (int i = m_senses_hear_List.Count - 1; i >= 0; i--)
+                if (m_senses_hear_List[i] == null || m_senses_hearTransform_List[i] == null) { m_senses_hear_List.RemoveAt(i); m_senses_hearTransform_List.RemoveAt(i); m_recalcuated_dB_Values.RemoveAt(i); }
+            m_senses_hearTransform_List_Count = m_senses_hearTransform_List.Count;
 
             m_recalcuated_dB_Value = 0f;
 

@@ -61,9 +61,8 @@ namespace LastFrame.Audio // Sound of Last Frame
         int m_next; // Round-robin voice
         AudioSource m_musicA, m_musicChase, m_ambience; // Loops
         float m_musicTarget, m_chaseTarget, m_ambienceTarget; // Fade targets (0-1 of their volume)
-        Transform m_ollie; PlayerMovement m_movement; CharacterController m_ollieController; // Ollie (steps, distance)
-        float m_stepTimer; // Time to her next step
-        readonly HashSet<int> m_hooked = new HashSet<int>(); // Objects already listened to
+        Transform m_ollie; PlayerMovement m_movement; // Ollie (steps, distance)
+        readonly HashSet<Object> m_hooked = new HashSet<Object>(); // Objects already listened to
         readonly Dictionary<EnemyAI, EnemyState> m_enemyStates = new Dictionary<EnemyAI, EnemyState>(); // Last state per guard
         readonly Dictionary<EnemyAI, float> m_enemyStepTimers = new Dictionary<EnemyAI, float>(); // Guards' step timers
         float m_nextScan; // Next look for new objects (reinforcements, runtime UI)
@@ -95,6 +94,7 @@ namespace LastFrame.Audio // Sound of Last Frame
             NoiseEvents.OnPointNoise += HandlePointNoise;
             Weapon.OnAnyAttack += HandleAttack; Weapon.OnAnyAttackFailed += HandleAttackFailed;
             CameraAlarm.OnAnyAlarm += HandleCameraAlarm;
+            OllieFootsteps.OnStep += HandleOllieStep; // Her feet
         }
 
         // Sends each source to its mixer group and applies the saved volumes (Start: the library is set after Awake, and the mixer ignores SetFloat in Awake).
@@ -112,6 +112,7 @@ namespace LastFrame.Audio // Sound of Last Frame
             if (Instance != this) return;
             SceneManager.sceneLoaded -= HandleSceneLoaded; Collectible.OnAnyCollected -= HandleCollected; NoiseEvents.OnPointNoise -= HandlePointNoise;
             Weapon.OnAnyAttack -= HandleAttack; Weapon.OnAnyAttackFailed -= HandleAttackFailed; CameraAlarm.OnAnyAlarm -= HandleCameraAlarm;
+            OllieFootsteps.OnStep -= HandleOllieStep;
             Instance = null;
         }
 
@@ -193,7 +194,6 @@ namespace LastFrame.Audio // Sound of Last Frame
             Fade(m_ambience, m_ambienceTarget * m_library.ambienceVolume * VolumeSettings.FallbackGain(VolumeChannel.Sfx), step); // SFX group
 
             if (Time.unscaledTime >= m_nextScan) { m_nextScan = Time.unscaledTime + 1f; ScanScene(); } // Reinforcements, runtime buttons
-            UpdateOllieSteps();
             UpdateEnemySteps();
         }
 
@@ -203,15 +203,11 @@ namespace LastFrame.Audio // Sound of Last Frame
             if (source.isPlaying && target <= 0f && source.volume <= 0.001f) source.Stop(); // Fully faded out
         }
 
-        // Ollie's footsteps: own timer from her speed (so crouching steps also sound, softly), floor from the ground under her.
-        void UpdateOllieSteps()
+        // Ollie's footsteps, when a foot lands (crouching steps also sound, softly), floor from the ground under her.
+        void HandleOllieStep()
         {
-            if (!m_movement || !m_ollieController || m_gameOver) return;
-            Vector3 v = m_ollieController.velocity; v.y = 0f;
-            if (v.magnitude < 0.4f || !m_movement.IsGrounded) { m_stepTimer = 0.08f; return; } // First step soon after starting
-            m_stepTimer -= Time.deltaTime; if (m_stepTimer > 0f) return;
+            if (!m_movement || m_gameOver) return; // No Ollie
             bool run = m_movement.IsRunning, crouch = m_movement.IsCrouching;
-            m_stepTimer = crouch ? 0.62f : run ? 0.3f : 0.45f; // Cadence
             string floor = FloorTag(m_ollie.position);
             string id = floor == "Wood" ? SoundIds.StepWood : floor == "Carpet" ? SoundIds.StepCarpet : SoundIds.StepFloor;
             float volume = crouch ? (floor == "Wood" ? 0.45f : 0.25f) : run ? 1f : 0.6f; // Same rule as the noise: crouching on wood still creaks
@@ -249,11 +245,11 @@ namespace LastFrame.Audio // Sound of Last Frame
 
         // ---------- Hooks to scene objects ----------
 
-        bool Hook(Object o) => o && m_hooked.Add(o.GetInstanceID()); // True the first time
+        bool Hook(Object o) => o && m_hooked.Add(o); // True the first time
 
         void ScanScene()
         {
-            if (!m_ollie) { m_movement = FindAnyObjectByType<PlayerMovement>(); if (m_movement) { m_ollie = m_movement.transform; m_ollieController = m_movement.GetComponent<CharacterController>(); } }
+            if (!m_ollie) { m_movement = FindAnyObjectByType<PlayerMovement>(); if (m_movement) { m_ollie = m_movement.transform; } }
             if (Hook(m_movement)) m_movement.OnCrouchChanged += c => { if (Time.timeSinceLevelLoad > 0.5f) Play(c ? SoundIds.Crouch : SoundIds.StandUp); };
             foreach (var health in FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None)) if (Hook(health))
             {

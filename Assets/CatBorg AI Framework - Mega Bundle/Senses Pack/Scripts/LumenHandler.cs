@@ -29,7 +29,10 @@ namespace Senses2026
         int m_nextIndex;
         bool m_wasEnabled = false;
 
-        public bool WasEnabled => m_wasEnabled;
+        // LastFrame patch (05/12/2026): this handler outlives scene loads, but the light detector it created lives in the
+        // scene. After a death or a set change it still said "enabled" with a destroyed detector, so light was never
+        // measured again; and Ollie's Stealth was added once per crouch, leaving destroyed copies ("Stealth has been destroyed").
+        public bool WasEnabled => m_wasEnabled && m_lightDetector != null;
         public void Enable(LightDetector _lightDetector)
         {
             m_lightDetector = _lightDetector;
@@ -37,6 +40,7 @@ namespace Senses2026
         }
         public void Register(Stealth _stealth)
         {
+            if (_stealth == null || m_lumen_StealthAddons.Contains(_stealth)) return; // Once per Stealth
             m_lumen_StealthAddons.Add(_stealth);
         }
         public void Remove(Stealth _stealth)
@@ -47,6 +51,7 @@ namespace Senses2026
 
         public Stealth GetNext_Stealth()
         {
+            m_lumen_StealthAddons.RemoveAll(s => s == null); // Destroyed with their scene
             if (m_lumen_StealthAddons.Count == 0) return null;
             m_currentIndex = m_nextIndex;
             m_nextIndex++;

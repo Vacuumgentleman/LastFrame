@@ -29,6 +29,14 @@ namespace LastFrame.Player // Player scripts of Last Frame
         [Tooltip("Optional: shows the hearts and the ink bleeding time (issue #8).")]
         [SerializeField] PlayerHealth m_health; // Source of hearts and bleeding
 
+        [Header("Debug (05/12: off, the HUD and the stealth eye show this now)")]
+        [Tooltip("Writes IDLE / WALK / RUN / CROUCH, weapon, stealth %, hearts and tape above Ollie.")]
+        [SerializeField] bool m_showDebugLabel = false; // Debug text above Ollie
+        [Tooltip("Tints the drawing by movement state (placeholder colors).")]
+        [SerializeField] bool m_tintSprite = false; // Placeholder tint
+        [Tooltip("Squashes the drawing while crouching (the crouch art and Feel do it now).")]
+        [SerializeField] bool m_crouchSquash = false; // Placeholder squash
+
         [Header("Colors")] // Inspector group title
         [SerializeField] Color m_idleColor = new Color(0.85f, 0.85f, 0.85f); // Light gray when standing still
         [SerializeField] Color m_walkColor = new Color(0.30f, 0.80f, 0.35f); // Green when walking
@@ -81,7 +89,7 @@ namespace LastFrame.Player // Player scripts of Last Frame
             if (next != m_state) ApplyState(next); // Only repaint when it changes
             UpdateLabel(); // State, weapon and ink text
 
-            if (m_scaleRoot) // Smooth squash while crouching
+            if (m_scaleRoot && m_crouchSquash) // Smooth squash while crouching
             {
                 Vector3 target = m_baseScale; // Standing size
                 if (m_state == MoveState.Crouch) target.y *= m_crouchScaleY; // Shorter when crouching
@@ -103,7 +111,7 @@ namespace LastFrame.Player // Player scripts of Last Frame
         {
             m_state = state; // Store current state
             Color color = state == MoveState.Run ? m_runColor : state == MoveState.Walk ? m_walkColor : state == MoveState.Crouch ? m_crouchColor : m_idleColor; // Pick color
-            if (m_sprite) m_sprite.color = color; // Tint sprite
+            if (m_sprite && m_tintSprite) m_sprite.color = color; // Tint sprite (placeholder only)
             if (m_label) m_label.color = color; // Same color as the sprite
         }
 
@@ -129,7 +137,8 @@ namespace LastFrame.Player // Player scripts of Last Frame
         // Writes "STATE" plus "WEAPON · ink" on a second line, only when something changed.
         void UpdateLabel()
         {
-            if (!m_label) return; // No label to write
+            if (m_label && m_label.gameObject.activeSelf != m_showDebugLabel) m_label.gameObject.SetActive(m_showDebugLabel); // Debug text on or off
+            if (!m_label || !m_showDebugLabel) return; // No label to write
             string text = m_state == MoveState.Run ? m_runText : m_state == MoveState.Walk ? m_walkText : m_state == MoveState.Crouch ? m_crouchText : m_idleText; // State name
             if (m_weapons && m_weapons.Current) // A weapon is equipped
             {

@@ -13,11 +13,14 @@ namespace LastFrame.UI // UI scripts of Last Frame
     {
         public const string EndingSceneName = "21_Ending"; // Scene that shows it
 
-        [SerializeField] string[] m_lines = // Placeholder script (GDD)
+        // 05/12, fifth pass (team): Ollie does not go back on the air. Old lines: "Ahora es la caricatura más completa del
+        // estudio." / "Y esta noche sale al aire en vivo."
+        [SerializeField] string[] m_lines = // Ending script
         {
             "Cinta tras cinta, Ollie recuperó cada recuerdo.",
-            "Ahora es la caricatura más completa del estudio.",
-            "Y esta noche sale al aire en vivo.",
+            "Ahora está completa.",
+            "Puede que nunca vuelva a salir al aire...",
+            "...pero sabe que las máquinas no la reemplazarán.",
         };
         [Tooltip("Scene after the ending. The results screen (#19) goes here when it exists.")]
         [SerializeField] string m_nextScene = SetFlow.MainMenu; // Next
@@ -29,9 +32,14 @@ namespace LastFrame.UI // UI scripts of Last Frame
         // ON AIR sign and the tape count of the run.
         protected override IEnumerator AfterLines()
         {
-            var sign = PlaceholderUI.NewText("OnAir", Root, new Vector2(0.35f, 0.26f), new Vector2(0.65f, 0.38f), 72, m_onAir, "● AL AIRE"); // Live sign
-            sign.fontStyle = TMPro.FontStyles.Bold; // Bold
-            PlaceholderUI.NewText("Tapes", Root, new Vector2(0.3f, 0.17f), new Vector2(0.7f, 0.25f), 36, PlaceholderUI.Paper, $"Cintas recuperadas: {SetFlow.LastRunTapes}/5"); // Run result
+            // The ON AIR sign said she went on the air; now the ending stamps FIN (the sign colour is kept).
+            var fonts = LastFrame.GameFeel.UIFonts.Get();
+            var sign = PlaceholderUI.NewText("Fin", Root, new Vector2(0.35f, 0.24f), new Vector2(0.65f, 0.38f), 96, m_onAir);
+            if (fonts && fonts.Title) sign.font = fonts.Title;
+            LastFrame.GameFeel.UIJuice.SetText(sign, "<bounce a=0.3>FIN</bounce>");
+            LastFrame.GameFeel.UIJuice.Pop(sign.transform, 1.25f, 0.45f); // Stamp
+            var tapes = PlaceholderUI.NewText("Tapes", Root, new Vector2(0.3f, 0.15f), new Vector2(0.7f, 0.23f), 36, PlaceholderUI.Paper, $"Cintas recuperadas: {SetFlow.LastRunTapes}/5"); // Run result
+            if (fonts && fonts.Body) tapes.font = fonts.Body;
             yield return new WaitForSeconds(1.2f); // Beat
         }
     }

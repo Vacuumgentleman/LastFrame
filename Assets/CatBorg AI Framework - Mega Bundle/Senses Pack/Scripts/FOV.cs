@@ -82,7 +82,7 @@ namespace Senses2026
             m_piDividedBy180 = Mathf.PI / 180f;
             if (m_mesh == null)
             {
-                string _meshName = m_generatedMeshName + " (" + GetInstanceID() + ")";
+                string _meshName = m_generatedMeshName + " (" + GetEntityId() + ")";
                 Mesh _existingMesh = m_meshFilter.sharedMesh;
                 bool _canReuse = _existingMesh != null && _existingMesh.name == _meshName && (_existingMesh.hideFlags & HideFlags.DontSave) == HideFlags.DontSave;
 #if UNITY_EDITOR

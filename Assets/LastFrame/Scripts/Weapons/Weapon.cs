@@ -13,6 +13,8 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
         float m_nextAttackTime; // Time when the weapon can attack again
 
         public string DisplayName => m_displayName; // Read-only name
+        /// <summary>Which weapon this is (unlocks, tutorial).</summary>
+        public abstract WeaponId Id { get; } // Pen or corrector
         public bool IsEquipped { get; private set; } // True while this is the active weapon
         public bool IsReady => Time.time >= m_nextAttackTime; // True when the cooldown is over
         public static event System.Action<Weapon> OnAnyAttack; // Any of Ollie's weapons attacked (sound)

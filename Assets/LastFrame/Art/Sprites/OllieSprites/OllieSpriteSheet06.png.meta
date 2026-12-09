@@ -1,0 +1,5944 @@
+fileFormatVersion: 2
+guid: bc263accc19379d45b4f562398524f59
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8330819114274545959
+    second: OllieSpriteSheet06_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_0
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 4672
+        width: 155
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de91a5772cf26c80800000000000000
+      internalID: -8330819114274545959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 4672
+        width: 145
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb45e9d535e26fe439e918664be553c5
+      internalID: -359449373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_2
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 4672
+        width: 147
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76b988dbb222bea4eba3e97218c5cfd2
+      internalID: -1814547817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_3
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 4672
+        width: 155
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 117dda43da6e7af4e94ed1f87e9b04e7
+      internalID: -1854695119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_4
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 4672
+        width: 152
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e69dd38cbd2b53449c194dbf5a99836
+      internalID: 956147513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_5
+      rect:
+        serializedVersion: 2
+        x: 1642
+        y: 4677
+        width: 155
+        height: 273
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c938d8709be57fd4184a154220aa34e7
+      internalID: 825526034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_6
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 4650
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bcfa4f1f1381e445860cc436f75d60b
+      internalID: 1690404080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_7
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 4648
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eca38c2cb9a1eb34588c6c47c29e667f
+      internalID: 1867258288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_8
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 4655
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6c7f357b47adf14b8cfe99f1c9f8071
+      internalID: -1359974490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_9
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 4648
+        width: 7
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99e66c9d2f7c3f04f95f9cf1c6b57753
+      internalID: 1386868520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_10
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 4355
+        width: 155
+        height: 268
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc0a1d24cbed1f74b9a7ffe459dba44c
+      internalID: 635172266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_11
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 4355
+        width: 150
+        height: 278
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3b1078a4ed6f7c48a82dbf37870da4e
+      internalID: -110734964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_12
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 4616
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80cf556608eaef443a9f3b95713be34b
+      internalID: -664395016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_13
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 4355
+        width: 152
+        height: 278
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdc89675616808647b173bbdc54495fd
+      internalID: 1502133474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_14
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 4355
+        width: 152
+        height: 261
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 253ac381951232d4f87ae5f6be98f3b9
+      internalID: 756619539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_15
+      rect:
+        serializedVersion: 2
+        x: 1635
+        y: 4364
+        width: 152
+        height: 269
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bdf57dd05390cf4398c685558ed5933
+      internalID: 755923130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_16
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 4355
+        width: 155
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f97b667e0c22fe47b5464b69e870ccd
+      internalID: 1233275064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_17
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 4057
+        width: 150
+        height: 261
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66818a05cf4b00a49b9a5acb9aa1edd7
+      internalID: 2027790814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_18
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 4061
+        width: 172
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccdf820cf07fde54393ed9b50b49cec6
+      internalID: -42014620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_19
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 4052
+        width: 165
+        height: 254
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7353355957b74b04aaf6b6ebd575e4bd
+      internalID: 197189697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_20
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 4057
+        width: 148
+        height: 254
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0e03aacd19ed7b4a8156f46d90eb673
+      internalID: -294206010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_21
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 4057
+        width: 130
+        height: 261
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce730f7fc1b650943bc8bc53725f1a63
+      internalID: 119683088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_22
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 4066
+        width: 160
+        height: 267
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3eac7e9d7c3c09f44bd96b2cb49229ab
+      internalID: 1733684143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_23
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 4238
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b66280ded792da1419f8e8b59371bece
+      internalID: 1957769990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_24
+      rect:
+        serializedVersion: 2
+        x: 1928
+        y: 4238
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a28ff7e7d961c949917250eb46963a9
+      internalID: -703913556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_25
+      rect:
+        serializedVersion: 2
+        x: 1947
+        y: 4061
+        width: 160
+        height: 257
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 068b55b16b359eb4e983e9ba08e88357
+      internalID: 1383606080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_26
+      rect:
+        serializedVersion: 2
+        x: 2267
+        y: 4061
+        width: 148
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b9759e4149427f428426b00608fbb0d
+      internalID: -262986582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_27
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 4231
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c5889eea8f7a9447a5fd1bf862b7744
+      internalID: 274837541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_28
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 4183
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f49cb726d26309341b02841442fc74bd
+      internalID: 39724703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_29
+      rect:
+        serializedVersion: 2
+        x: 1942
+        y: 4154
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5984161d93ee1fa49aa629af9c7f408a
+      internalID: -211242652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_30
+      rect:
+        serializedVersion: 2
+        x: 2255
+        y: 4166
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caf2506c37a1665419bcf2be6f059a3c
+      internalID: -1348440676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_31
+      rect:
+        serializedVersion: 2
+        x: 2264
+        y: 4163
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0b04c4177f2d9d4caf47c5ba04af91f
+      internalID: -1618111635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_32
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 4115
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 634a9bfaa39ae554da1e92d47ed88f3f
+      internalID: 1092558882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_33
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 4129
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8de360fe3b8de74e8075426a822a50c
+      internalID: 4167905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_34
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 4122
+        width: 17
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdae3b3c71c75084492c71ca2966b530
+      internalID: 1053173726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_35
+      rect:
+        serializedVersion: 2
+        x: 1799
+        y: 4122
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f73931d85ff995498fc88f797b11ed9
+      internalID: -1792050245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_36
+      rect:
+        serializedVersion: 2
+        x: 2114
+        y: 4141
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41e0152ea43c423458b3ec7e062238e9
+      internalID: 457300279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_37
+      rect:
+        serializedVersion: 2
+        x: 2255
+        y: 4103
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7a08cb5ec774584c92388a9113b17cf
+      internalID: -2125622596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_38
+      rect:
+        serializedVersion: 2
+        x: 1833
+        y: 4095
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa6da1f6abc76f442b90dddfe4a16b3b
+      internalID: -1059829940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_39
+      rect:
+        serializedVersion: 2
+        x: 1845
+        y: 4091
+        width: 8
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8621b9b803d58e048b3b497977c59307
+      internalID: -526910633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_40
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 4081
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8686464295b9c2544a89fe8dc83fa7a5
+      internalID: -831963735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_41
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 4088
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7279da33c5ed2104889931ec89b31b27
+      internalID: 281078607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_42
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 4076
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0a9624cf1d485745b823680d8bc10f0
+      internalID: -93560532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_43
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 4052
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1739356d64906f642abe17640cb09cf3
+      internalID: 138962233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_44
+      rect:
+        serializedVersion: 2
+        x: 1749
+        y: 4057
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 377f634a2b0d4984da3934ea2d163c36
+      internalID: -1566888498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_45
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 3759
+        width: 148
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 035b5ad139841414ba7c26aded6500d6
+      internalID: -1545130910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_46
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 3877
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 663f74b720c0bf8438e1ccbaf7a9f6e0
+      internalID: 1409657164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_47
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 3759
+        width: 228
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fd492b906c084444a6b06da628f93b3
+      internalID: -1163634020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_48
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 3749
+        width: 250
+        height: 235
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e626081148f0b024ead21e82955b0ac6
+      internalID: -944926419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_49
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 3744
+        width: 196
+        height: 208
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5160797f0e48c52458e55690393c073f
+      internalID: -1840192565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_50
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 3749
+        width: 250
+        height: 235
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e24ad503a5d8b2e489448fd9c8949391
+      internalID: -678911048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_51
+      rect:
+        serializedVersion: 2
+        x: 1625
+        y: 3747
+        width: 174
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b8c929dbd7102a42bc51d5b1fef727a
+      internalID: 462357216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_52
+      rect:
+        serializedVersion: 2
+        x: 1611
+        y: 3868
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f13c48fdfac659848a7a95fbd51a329e
+      internalID: -520480375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_53
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 3834
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97ca6828ac75cc14d865530f7a1f72c4
+      internalID: 2088808049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_54
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 3817
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 118c9d33cb2cc9c4e9c4580cd1dadd32
+      internalID: 1906749258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_55
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 3817
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85851c64e2630324bb154d4de260eb43
+      internalID: -817542385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_56
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 3790
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a99766022e7e784fb49c36cf2558341
+      internalID: 1991536598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_57
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 3781
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c6e3f6872443e141917e2068ebf2f78
+      internalID: 1131437557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_58
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 3751
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 361186766301c1f42881f6cc77467e63
+      internalID: 1011083012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_59
+      rect:
+        serializedVersion: 2
+        x: 2294
+        y: 3718
+        width: 19
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a95948c1538d1754faf3482ab9308653
+      internalID: -1211095009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_60
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 3429
+        width: 155
+        height: 272
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0de3d5bed0da9714d90ad5951b21842f
+      internalID: -1877592283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_61
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 3429
+        width: 131
+        height: 272
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96a0a4f66b20bf0439db82081223e9f6
+      internalID: 1064051493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_62
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 3429
+        width: 150
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 133bdc891d0ebc641bbf91a496d644cf
+      internalID: 1385027264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_63
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 3434
+        width: 155
+        height: 211
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d266032fd84273846847fb65770fe5b6
+      internalID: -256579779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_64
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 3446
+        width: 191
+        height: 238
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04c1c2260fb267e469b9b0bc3a911f52
+      internalID: 846678157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_65
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 3454
+        width: 235
+        height: 213
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63f3ec3d778d55642a6a64ea7c1a5e53
+      internalID: -786275476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_66
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 3594
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d20a122c22015f42afc5ca8f7d1fef2
+      internalID: 1233247671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_67
+      rect:
+        serializedVersion: 2
+        x: 1930
+        y: 3446
+        width: 218
+        height: 257
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0611dafdfdd2bd5419a2d9d25e5091b0
+      internalID: 258615903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_68
+      rect:
+        serializedVersion: 2
+        x: 2197
+        y: 3437
+        width: 266
+        height: 278
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ff0940cdf5be714abc17ada4946850e
+      internalID: -492552660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_69
+      rect:
+        serializedVersion: 2
+        x: 2531
+        y: 3429
+        width: 237
+        height: 276
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9489645efb0aebe42b2dffa2ffb1eaa1
+      internalID: 2080525839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_70
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 3538
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d9c9bd5a79c7b5489ebf6ef113f805c
+      internalID: -852721026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_71
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 3127
+        width: 151
+        height: 261
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 152d3309570141c48b3733aa1dd74adc
+      internalID: 1948747617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_72
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 3131
+        width: 170
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a64055a3425ced4ebd532705a0cc785
+      internalID: -1314166120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_73
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 3117
+        width: 167
+        height: 259
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b89db6cfceb84543b68e9ce8742751d
+      internalID: 218773801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_74
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 3301
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ab294957fe71ec4cbec698ff6556750
+      internalID: 1549620460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_75
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 3127
+        width: 179
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a83d8ea7946990c4d9a2b2d21c3a6550
+      internalID: 752863595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_76
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 3127
+        width: 160
+        height: 261
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b086ae569d1ee224aa164652940427bd
+      internalID: 682020269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_77
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 3127
+        width: 160
+        height: 276
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cb6a80fa63ca8340a1243654a280af0
+      internalID: -1685900997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_78
+      rect:
+        serializedVersion: 2
+        x: 1843
+        y: 3306
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0350d3c0ae8f1544a3bfae961dee2f4
+      internalID: 1317780624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_79
+      rect:
+        serializedVersion: 2
+        x: 1940
+        y: 3134
+        width: 160
+        height: 254
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f6a60d108aba184497d6637ce720f92
+      internalID: -735447907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_80
+      rect:
+        serializedVersion: 2
+        x: 2269
+        y: 3131
+        width: 143
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d552d5faf78f17b4f83411a569a2a959
+      internalID: -653094629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_81
+      rect:
+        serializedVersion: 2
+        x: 2264
+        y: 3265
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af249e8c8b1aa554798168d811338c62
+      internalID: -1695009664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_82
+      rect:
+        serializedVersion: 2
+        x: 1933
+        y: 3233
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbb631ac6ddb9ec4c9b435667bc055c3
+      internalID: 1089960002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_83
+      rect:
+        serializedVersion: 2
+        x: 2252
+        y: 3236
+        width: 12
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6026378558ecf544d9e17f2461c5be4a
+      internalID: -1782823876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_84
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 3219
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af2cc4e591e339d4fa2fbf8f2428fa83
+      internalID: -507297086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_85
+      rect:
+        serializedVersion: 2
+        x: 1947
+        y: 3224
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e630c5b0c927d2f4d8db5095889554a9
+      internalID: 614653899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_86
+      rect:
+        serializedVersion: 2
+        x: 2107
+        y: 3209
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca3b7a87b6cd7244a83462a670d25ddb
+      internalID: -867315478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_87
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 3197
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fdef7a1b7658a148857afb861921ae6
+      internalID: 1007993557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_88
+      rect:
+        serializedVersion: 2
+        x: 1819
+        y: 3192
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72dd2e69fd82a3f4f92be9bfdf392127
+      internalID: -569284558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_89
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 3185
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ce312c7b32cfc44590ea625a77bc01f
+      internalID: 1971893220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_90
+      rect:
+        serializedVersion: 2
+        x: 2252
+        y: 3173
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffe20b359430d284ba8b0119158d8db2
+      internalID: -675176108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_91
+      rect:
+        serializedVersion: 2
+        x: 1853
+        y: 3165
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7544bcbbcb2ad274d8c7d4474831fa02
+      internalID: -1717490774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_92
+      rect:
+        serializedVersion: 2
+        x: 1940
+        y: 3161
+        width: 7
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f6a1630e415a13458ced55714e290da
+      internalID: 1249171806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_93
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 3151
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7fe14557b9bc544592e221a1d4de9e2
+      internalID: 805508921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_94
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 3156
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bee36e1c9f3e4aa47a8777f22f30b7f9
+      internalID: -1536978281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_95
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 3146
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5508fbb170d3d444b3da3a17dfe6426
+      internalID: 1346051364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_96
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 3119
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09f414c57f026404490eb533c38b2ea2
+      internalID: -951025633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_97
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 2802
+        width: 150
+        height: 262
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86737e23a94a9af469542f65fb0072d6
+      internalID: -1688672845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_98
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 2805
+        width: 182
+        height: 273
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 465f76a40c46d2241bf42035b5246915
+      internalID: -1309717974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_99
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 2812
+        width: 237
+        height: 278
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2a385057da49764cae3fb54fa103aae
+      internalID: -120707326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_100
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 2807
+        width: 283
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d88abb28159163b4e960590ca4f4584f
+      internalID: 44966148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_101
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 2807
+        width: 245
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39fde3d30c11f8a4dad301e234fcb20d
+      internalID: -1541168403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_102
+      rect:
+        serializedVersion: 2
+        x: 1569
+        y: 2809
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01e3763f916742b49a882adb6a7985f8
+      internalID: 1892450762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_103
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 2805
+        width: 185
+        height: 273
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47a50674ba097f74189ddba80166850d
+      internalID: -850949366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_104
+      rect:
+        serializedVersion: 2
+        x: 1901
+        y: 2807
+        width: 238
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9f34a4aca5d56c43a680937e6d9ab1e
+      internalID: -1538827586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_105
+      rect:
+        serializedVersion: 2
+        x: 2187
+        y: 2809
+        width: 286
+        height: 269
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 219bf091ce65f9d429802a781a9a8449
+      internalID: -2018389619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_106
+      rect:
+        serializedVersion: 2
+        x: 2255
+        y: 2807
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1f70dad7d9d7234ea00a1e02d6cf7e4
+      internalID: -37775542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_107
+      rect:
+        serializedVersion: 2
+        x: 2533
+        y: 2809
+        width: 221
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe55e406d0e41bc4c85e9e40e5b1cf4d
+      internalID: 1225906636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_108
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 2502
+        width: 150
+        height: 261
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c5304097b4f5fb4eb5624f86f137bea
+      internalID: 1973335542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_109
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 2495
+        width: 180
+        height: 273
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5eb16d2c9d423c14e9911017dd04ad16
+      internalID: -56519533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_110
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 2499
+        width: 237
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf2ef7bfaae0baa42ace4899ead5ce0e
+      internalID: -190026574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_111
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 2499
+        width: 284
+        height: 269
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bde668198206cb94cbafebea42021eaf
+      internalID: 1250704047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_112
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 2497
+        width: 237
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3114dfcf386e9324fab001546d85dab4
+      internalID: -108303591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_113
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 2495
+        width: 182
+        height: 273
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 628427086f7c4d94c8b8a1ca1e032818
+      internalID: 2140106949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_114
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 2502
+        width: 235
+        height: 278
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3490c707f93f194bb460b56cae49c30
+      internalID: 2002389186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_115
+      rect:
+        serializedVersion: 2
+        x: 2141
+        y: 2601
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecd8f32281ca2bd4db1416445a13177c
+      internalID: 223323146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_116
+      rect:
+        serializedVersion: 2
+        x: 2189
+        y: 2504
+        width: 284
+        height: 267
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee58d705a26915942832aa6c701b1bab
+      internalID: 1083602737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_117
+      rect:
+        serializedVersion: 2
+        x: 2533
+        y: 2499
+        width: 221
+        height: 255
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ab44baa28bee084ea4cae821d9bafe0
+      internalID: 1926083309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_118
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 2497
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fc3911181826e542aadb54c1e3af441
+      internalID: 1469977865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_119
+      rect:
+        serializedVersion: 2
+        x: 2257
+        y: 2502
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45d425755a6c8c54d80e986283c4e201
+      internalID: 409819608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_120
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 2185
+        width: 155
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eb77d98d7de8af47a947e10628d38ee
+      internalID: -226976906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_121
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 2185
+        width: 128
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9669f03bed8b9494fa9cf6d8d8c5e868
+      internalID: 1074103469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_122
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 2185
+        width: 184
+        height: 251
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f9377eeb25797e40bed28499f3c2b7f
+      internalID: 1244235156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_123
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 2187
+        width: 157
+        height: 213
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a0f3a4ffb696404fbe70bfcbf6a8891
+      internalID: 839879168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_124
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 2371
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5628fe63d6ecfd4e9e9b9d0bb622582
+      internalID: 974141362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_125
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 2201
+        width: 191
+        height: 238
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8253307ffe9f8274bb247429b9501315
+      internalID: 127684891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_126
+      rect:
+        serializedVersion: 2
+        x: 1569
+        y: 2206
+        width: 233
+        height: 213
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7848de481c78e1b40b68a085e30de3e6
+      internalID: 712252868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_127
+      rect:
+        serializedVersion: 2
+        x: 1928
+        y: 2201
+        width: 215
+        height: 255
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6e27d5aaa4dfaf4f9fb60ede91013a0
+      internalID: 1267372668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_128
+      rect:
+        serializedVersion: 2
+        x: 2189
+        y: 2192
+        width: 267
+        height: 278
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0925dfcfa68e2444e8b3722a4387f64e
+      internalID: -1672552072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_129
+      rect:
+        serializedVersion: 2
+        x: 2538
+        y: 2197
+        width: 235
+        height: 266
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 864636590c111914bb914a89c116bcba
+      internalID: -2044243285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_130
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 2347
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fffed2b33d602d4a9e8709421364e18
+      internalID: 877837765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_131
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 2291
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e32b21d54212763429f72b7fd21ee4d8
+      internalID: 1343978181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_132
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 2257
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 183bc3cfc6924894a995cac452eb5e6d
+      internalID: -2142120402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_133
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 1872
+        width: 153
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f3f7e1c457626c42b8d0625161d43a8
+      internalID: -1830234740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_134
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 1872
+        width: 134
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d5a1cf990becf74ba19b61ab1a0d2d1
+      internalID: 36553947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_135
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 1872
+        width: 182
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e428b4e700bab1e40a2114bfe16ce440
+      internalID: -786379176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_136
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 1877
+        width: 153
+        height: 211
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b31c4af604997749be49108a10fd5bf
+      internalID: -980396415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_137
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 1889
+        width: 164
+        height: 237
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa69a93238c4ad54d9ae4e47634c3e66
+      internalID: 2101085807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_138
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 1894
+        width: 230
+        height: 213
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fff2f0d8741da5469cd9cd1233fc699
+      internalID: 412787609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_139
+      rect:
+        serializedVersion: 2
+        x: 1928
+        y: 1889
+        width: 169
+        height: 254
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 058add88ace0fb44db9298e4aa55fd23
+      internalID: 1683111369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_140
+      rect:
+        serializedVersion: 2
+        x: 2097
+        y: 2083
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a957d91843b3bab41bcb2bb457554206
+      internalID: 864973158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_141
+      rect:
+        serializedVersion: 2
+        x: 2197
+        y: 1884
+        width: 210
+        height: 279
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbed502dc9eb9054c840cf6a5ba66615
+      internalID: 329910714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_142
+      rect:
+        serializedVersion: 2
+        x: 2502
+        y: 1872
+        width: 223
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d67bad61e64c004083b5515ab10ee4c
+      internalID: 423054267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_143
+      rect:
+        serializedVersion: 2
+        x: 2536
+        y: 2066
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdcb5a9dd824526418cc7a6cdf9a46ad
+      internalID: 610290113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_144
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 2008
+        width: 9
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e687e427c5b622440b8ffeac2f51a82d
+      internalID: 145465528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_145
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 2034
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad877a3a1c8f28c46b58426c88913869
+      internalID: 345732485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_146
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 1996
+        width: 4
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 899a018947f7af44e9a103248b570d30
+      internalID: -1168758686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_147
+      rect:
+        serializedVersion: 2
+        x: 2788
+        y: 1993
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8df494b6553f4b498d58fa8752849e0
+      internalID: 539932133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_148
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 1981
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4776d3ef7aa73f34a9a14da56ef000f0
+      internalID: -580849345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_149
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 1567
+        width: 155
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfc46fc83796e3647bf61cd42bf05a0d
+      internalID: -1178361763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_150
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 1567
+        width: 128
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13c83f147c5e7464184729a7347adf37
+      internalID: 1570613780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_151
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 1567
+        width: 184
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa75f7e43436b5749a2a4928a23d8f44
+      internalID: 864420575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_152
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 1572
+        width: 157
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9144f12e3aeaa454597809e1482c6067
+      internalID: 985882747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_153
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 1584
+        width: 172
+        height: 237
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80270ce897d2e9c44b6ee1b494f60a87
+      internalID: -1999965412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_154
+      rect:
+        serializedVersion: 2
+        x: 1569
+        y: 1589
+        width: 233
+        height: 215
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f48b9585352e1bc47bd7f472069c8159
+      internalID: -1066207717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_155
+      rect:
+        serializedVersion: 2
+        x: 1928
+        y: 1584
+        width: 174
+        height: 254
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 597b9f4cf11255a4bb48e672575a4727
+      internalID: 299129180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_156
+      rect:
+        serializedVersion: 2
+        x: 2189
+        y: 1565
+        width: 267
+        height: 290
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fa762867576983439bba7911d00f0ca
+      internalID: -105395102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_157
+      rect:
+        serializedVersion: 2
+        x: 2545
+        y: 1773
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9e10178749dfae489dc0bd9315f20fa
+      internalID: 869324902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_158
+      rect:
+        serializedVersion: 2
+        x: 2550
+        y: 1579
+        width: 194
+        height: 266
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b06082a3a9e7f7478e4b74ac3ae6e9f
+      internalID: -240732198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_159
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 1753
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47c98429a488c1249ae7fbaf628e519f
+      internalID: -1467401515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_160
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 1732
+        width: 7
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d22aed0491117d541b5960b2b88892df
+      internalID: 1574114470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_161
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 1717
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6750ae65e53317d4eb8e2fa42a63a2d0
+      internalID: 375824292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_162
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 1676
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4f85d361f72aa346860635117d8b892
+      internalID: 1708793516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_163
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 1640
+        width: 7
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cd9d74c6ca8fa34e8d193ced4e46454
+      internalID: -207652986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_164
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 1257
+        width: 187
+        height: 286
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f1e99dc4a87af7449446ba8a5456376
+      internalID: 1642032159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_165
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 1255
+        width: 138
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 986df768fae3a924c9e680db39a71c2c
+      internalID: 1582737061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_166
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 1238
+        width: 264
+        height: 307
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b43d2d74b9eb95d4ebdc6b9977ab2d14
+      internalID: -186614971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_167
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 1240
+        width: 124
+        height: 286
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79537170b9771d442a12dc24858cee28
+      internalID: 276037746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_168
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 1240
+        width: 129
+        height: 286
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29c99c34c2a9d5a4d9c6e8621f0b6d0e
+      internalID: -1743652474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_169
+      rect:
+        serializedVersion: 2
+        x: 1635
+        y: 1255
+        width: 140
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa9aa4b3d3f92e74c8e4362be14a8f65
+      internalID: -448773363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_170
+      rect:
+        serializedVersion: 2
+        x: 1954
+        y: 1257
+        width: 138
+        height: 286
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52e64e40396b58b4f88cd3c9930ac0c6
+      internalID: -2007345736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_171
+      rect:
+        serializedVersion: 2
+        x: 2214
+        y: 1436
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f96d38e59d87c64c93ce2325fb4d7f8
+      internalID: 1775925804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_172
+      rect:
+        serializedVersion: 2
+        x: 2255
+        y: 1240
+        width: 118
+        height: 286
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6548d7df24640c84c906d210b03840fc
+      internalID: 1376672059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_173
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 1424
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c654851c31910bc44b575795cb1d691d
+      internalID: 1783908247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_174
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 1424
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3e963f595e14e54d9ad6e4e746bb46d
+      internalID: 1241525118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_175
+      rect:
+        serializedVersion: 2
+        x: 2378
+        y: 1424
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58db7e8748d889e48b9680b55881d606
+      internalID: -724036896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_176
+      rect:
+        serializedVersion: 2
+        x: 2369
+        y: 1410
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab659d7fcd856274590211d386729089
+      internalID: -1041489521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_177
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 1240
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 479fbbcf92a67914d9ea492ba04d6b35
+      internalID: 13884654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_178
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1238
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac6b3c8398b528e46914ee7f0d33da66
+      internalID: -2060851499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_179
+      rect:
+        serializedVersion: 2
+        x: 2255
+        y: 1240
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f35c9822f2aa5654a8efcd35645292a2
+      internalID: 1921416296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_180
+      rect:
+        serializedVersion: 2
+        x: 2347
+        y: 1247
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 366b1a1474b59b84b90aa545d319108b
+      internalID: -659275998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_181
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 1238
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81f36a2a8a92f3c49a669ace9e231b51
+      internalID: 24708812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_182
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 1238
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f9f78b31fa0ce642a58ebbcdda12fd2
+      internalID: -465127181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_183
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 942
+        width: 155
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dbdf50e6524d744e803f0e8b6545cc1
+      internalID: -151040533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_184
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 945
+        width: 170
+        height: 259
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0372e26ce89d7214e8f43fff623067d6
+      internalID: 570495086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_185
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 945
+        width: 193
+        height: 225
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 879e08a076dddf144bff4391269282e8
+      internalID: -850763143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_186
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 940
+        width: 128
+        height: 283
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2acf79f43baadd1448b6b7daae5d74d1
+      internalID: -878614953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_187
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 952
+        width: 247
+        height: 206
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56e35c68533f3504c9464eb0e7e32e16
+      internalID: -1858351802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_188
+      rect:
+        serializedVersion: 2
+        x: 1688
+        y: 1075
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89f78f82232c7914ab9132b5182dc8d4
+      internalID: 612101849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_189
+      rect:
+        serializedVersion: 2
+        x: 1879
+        y: 971
+        width: 279
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e37fc55687f193a4886084a1e167fa5f
+      internalID: 1816115688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_190
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 959
+        width: 283
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a79d21d02c4e8d48981647545ff975f
+      internalID: 2108221445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_191
+      rect:
+        serializedVersion: 2
+        x: 2182
+        y: 964
+        width: 283
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e4abf4870789f04da1de113cd2c7866
+      internalID: 1054880647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_192
+      rect:
+        serializedVersion: 2
+        x: 2318
+        y: 1066
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 272c8995d149c214ba60592e07ad664e
+      internalID: -705781584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_193
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 644
+        width: 238
+        height: 279
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52b531067dda41b49816dfdccea72386
+      internalID: 933693223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_194
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 923
+        width: 24
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0564b3bce47a194fa2f09aea19d9563
+      internalID: 1451829650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_195
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 637
+        width: 182
+        height: 276
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d09322bd2c9536f439a0e8db253fe517
+      internalID: 1370367902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_196
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 642
+        width: 286
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 887a215f6601f474a84794dd358ba9c6
+      internalID: -1144215329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_197
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 639
+        width: 235
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd01719fd10129d4fb585f6f1025c322
+      internalID: -979138464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_198
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 734
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c183e1940a075b4280cb7bf8b8a16b5
+      internalID: -1444835105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_199
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 644
+        width: 198
+        height: 208
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b323e7bf8fb79734f93ff92d43a08982
+      internalID: 2102987200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_200
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 339
+        width: 153
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89ebb05c46399a44caa2eca66f472dbd
+      internalID: 1117959030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_201
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 339
+        width: 208
+        height: 247
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cebeaa94f49fbd499812186f404974e
+      internalID: 975657863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_202
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 329
+        width: 256
+        height: 243
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d14c74d43e4c9fb4ea4686cbdacbfbae
+      internalID: 524862049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_203
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 327
+        width: 252
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e934784933956594ba7360acf16e5734
+      internalID: -705583923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_204
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 332
+        width: 155
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 865af0843067b884d92169919ed173c6
+      internalID: -202794429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_205
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 332
+        width: 208
+        height: 247
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d17e626acddf23b459449b3262cc051b
+      internalID: -794873534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_206
+      rect:
+        serializedVersion: 2
+        x: 1894
+        y: 327
+        width: 254
+        height: 242
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8d3be9f8d4e1134b91ec0969cc19add
+      internalID: -965698393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_207
+      rect:
+        serializedVersion: 2
+        x: 2206
+        y: 453
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1a94e5640a79a24583d7ae8a924d82e
+      internalID: -1605868941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_208
+      rect:
+        serializedVersion: 2
+        x: 2209
+        y: 327
+        width: 249
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a32ab4db6a75be54ca909e6f93041570
+      internalID: 54205169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_209
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 443
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 297e44f460743384b9bef08b4ad966a8
+      internalID: -1056928353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_210
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 436
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15cc1fb610f8c4346a08b52968755dc5
+      internalID: -446160316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_211
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 419
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17a26cec8222d64409265f2987316f8e
+      internalID: 376701429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_212
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 412
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 743ffb9f093564e4191d01a7fec61280
+      internalID: 1948085865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_213
+      rect:
+        serializedVersion: 2
+        x: 2189
+        y: 412
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31653dc298fa83045aca43b9f605de3e
+      internalID: 2121401480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_214
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 385
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 038f61656aed44a42ab11dc7b1097441
+      internalID: 660868183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_215
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 385
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa55636fb5c26ab478168b3e829a2833
+      internalID: 621634427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_216
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 380
+        width: 5
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eebc2da08b57a4c41aaa4d4af18764ef
+      internalID: -842840940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_217
+      rect:
+        serializedVersion: 2
+        x: 1891
+        y: 385
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b13106dbe93c7364eb264c859b501216
+      internalID: 29958894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_218
+      rect:
+        serializedVersion: 2
+        x: 2194
+        y: 380
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b6a6ef539832cf4baf226d9384212e7
+      internalID: 2080703893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_219
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 361
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e3dec32eb0977d4da0601c8ba315803
+      internalID: -827471442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_220
+      rect:
+        serializedVersion: 2
+        x: 2170
+        y: 354
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 004972694ae40b146bd77a388e89e584
+      internalID: 255225746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_221
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 337
+        width: 8
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a707f71ec21d4f64b841b8bbce37c73f
+      internalID: -1904436795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_222
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 337
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b52f56a2195d12544a88adbcb06efc65
+      internalID: 1744940641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_223
+      rect:
+        serializedVersion: 2
+        x: 1688
+        y: 329
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52a563b09831aff4eaa6a286985a83b7
+      internalID: 1258515111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_224
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 51
+        width: 152
+        height: 254
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be482a05d56b288439a46a133e2da0e8
+      internalID: -1143013082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_225
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 56
+        width: 208
+        height: 247
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d56668e0f872a946b8aaa6ddd63a54e
+      internalID: 1096985097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_226
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 46
+        width: 257
+        height: 240
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c9e796d36a36a34794b8af33f24c266
+      internalID: -1719396674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_227
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 170
+        width: 7
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89b0511e9c8948242ae151aeff5459fe
+      internalID: -964262804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_228
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 44
+        width: 249
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2650112c256f6c14794168dc714cfe27
+      internalID: 2048483844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_229
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 39
+        width: 155
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc956ba1b62328d4db59efd9c8662eb7
+      internalID: 1083256189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_230
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 44
+        width: 206
+        height: 244
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddf9a30c3c212614297d2b0ba26eee5b
+      internalID: 476004618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_231
+      rect:
+        serializedVersion: 2
+        x: 1877
+        y: 34
+        width: 254
+        height: 240
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a11887afe2d6e1746bf9066e2787639f
+      internalID: 309397184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_232
+      rect:
+        serializedVersion: 2
+        x: 2206
+        y: 31
+        width: 250
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 364f173c590a31f47aa1ee062204e42b
+      internalID: -1615516341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_233
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 157
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb15ad749903b9e4b9ab678dcf9d29dd
+      internalID: 1210936217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_234
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 153
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b73af19bb991384cb763f1ad5ad217b
+      internalID: -1363355766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_235
+      rect:
+        serializedVersion: 2
+        x: 2204
+        y: 155
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c4789d26e7c7bb48a27c9cef1c89fac
+      internalID: 1340285765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_236
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 136
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a29387df996612d488ff86ea04b583e0
+      internalID: -5610037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_237
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 145
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f524ab695099db945b3bfc1df824b32e
+      internalID: 1998470368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_238
+      rect:
+        serializedVersion: 2
+        x: 2545
+        y: 140
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7df530852d97df4439db2f9f66db30d1
+      internalID: -243564136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_239
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 128
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25fb35a425f5b7e4cb713da6698d0721
+      internalID: 1818139330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_240
+      rect:
+        serializedVersion: 2
+        x: 2187
+        y: 116
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0b4d946ea663f04986de05fd7ae6aea
+      internalID: 2060955852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_241
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 102
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfc814f09e3b0f7418d68da32ea26d9e
+      internalID: -87088719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_242
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 102
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9eff85d289a37b94893e82c235009352
+      internalID: -1712842898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_243
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 97
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbb2b2ecf343f1f449b20132259dcedd
+      internalID: -559868427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_244
+      rect:
+        serializedVersion: 2
+        x: 1875
+        y: 87
+        width: 4
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8879446d4cdb00b4ea984506bc3e97ec
+      internalID: 144173217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_245
+      rect:
+        serializedVersion: 2
+        x: 2180
+        y: 90
+        width: 7
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d7f5a56feca9904c9e6ff2648000560
+      internalID: 1755633250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_246
+      rect:
+        serializedVersion: 2
+        x: 2192
+        y: 82
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25f563aaee6cf03439c4bb02bc7e1ab0
+      internalID: -2124450448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_247
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 75
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a28c9733d0ea32489b8e7bc87aeaf61
+      internalID: -70072837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_248
+      rect:
+        serializedVersion: 2
+        x: 2151
+        y: 70
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6efc75271a5b0eb41a359ed6df756119
+      internalID: -1687642233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_249
+      rect:
+        serializedVersion: 2
+        x: 2155
+        y: 63
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b824e9373cc0e8449b1466149ab6b5d1
+      internalID: 1746957320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_250
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 53
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b78f4be58cffc9449bc4870a42a38466
+      internalID: -881368914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OllieSpriteSheet06_251
+      rect:
+        serializedVersion: 2
+        x: 1674
+        y: 39
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97ab36634415e8940b1ac465eab92092
+      internalID: -15262057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ee3864cccb0da40479a44667ae99cafa
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      OllieSpriteSheet06_0: -8330819114274545959
+      OllieSpriteSheet06_1: -359449373
+      OllieSpriteSheet06_10: 635172266
+      OllieSpriteSheet06_100: 44966148
+      OllieSpriteSheet06_101: -1541168403
+      OllieSpriteSheet06_102: 1892450762
+      OllieSpriteSheet06_103: -850949366
+      OllieSpriteSheet06_104: -1538827586
+      OllieSpriteSheet06_105: -2018389619
+      OllieSpriteSheet06_106: -37775542
+      OllieSpriteSheet06_107: 1225906636
+      OllieSpriteSheet06_108: 1973335542
+      OllieSpriteSheet06_109: -56519533
+      OllieSpriteSheet06_11: -110734964
+      OllieSpriteSheet06_110: -190026574
+      OllieSpriteSheet06_111: 1250704047
+      OllieSpriteSheet06_112: -108303591
+      OllieSpriteSheet06_113: 2140106949
+      OllieSpriteSheet06_114: 2002389186
+      OllieSpriteSheet06_115: 223323146
+      OllieSpriteSheet06_116: 1083602737
+      OllieSpriteSheet06_117: 1926083309
+      OllieSpriteSheet06_118: 1469977865
+      OllieSpriteSheet06_119: 409819608
+      OllieSpriteSheet06_12: -664395016
+      OllieSpriteSheet06_120: -226976906
+      OllieSpriteSheet06_121: 1074103469
+      OllieSpriteSheet06_122: 1244235156
+      OllieSpriteSheet06_123: 839879168
+      OllieSpriteSheet06_124: 974141362
+      OllieSpriteSheet06_125: 127684891
+      OllieSpriteSheet06_126: 712252868
+      OllieSpriteSheet06_127: 1267372668
+      OllieSpriteSheet06_128: -1672552072
+      OllieSpriteSheet06_129: -2044243285
+      OllieSpriteSheet06_13: 1502133474
+      OllieSpriteSheet06_130: 877837765
+      OllieSpriteSheet06_131: 1343978181
+      OllieSpriteSheet06_132: -2142120402
+      OllieSpriteSheet06_133: -1830234740
+      OllieSpriteSheet06_134: 36553947
+      OllieSpriteSheet06_135: -786379176
+      OllieSpriteSheet06_136: -980396415
+      OllieSpriteSheet06_137: 2101085807
+      OllieSpriteSheet06_138: 412787609
+      OllieSpriteSheet06_139: 1683111369
+      OllieSpriteSheet06_14: 756619539
+      OllieSpriteSheet06_140: 864973158
+      OllieSpriteSheet06_141: 329910714
+      OllieSpriteSheet06_142: 423054267
+      OllieSpriteSheet06_143: 610290113
+      OllieSpriteSheet06_144: 145465528
+      OllieSpriteSheet06_145: 345732485
+      OllieSpriteSheet06_146: -1168758686
+      OllieSpriteSheet06_147: 539932133
+      OllieSpriteSheet06_148: -580849345
+      OllieSpriteSheet06_149: -1178361763
+      OllieSpriteSheet06_15: 755923130
+      OllieSpriteSheet06_150: 1570613780
+      OllieSpriteSheet06_151: 864420575
+      OllieSpriteSheet06_152: 985882747
+      OllieSpriteSheet06_153: -1999965412
+      OllieSpriteSheet06_154: -1066207717
+      OllieSpriteSheet06_155: 299129180
+      OllieSpriteSheet06_156: -105395102
+      OllieSpriteSheet06_157: 869324902
+      OllieSpriteSheet06_158: -240732198
+      OllieSpriteSheet06_159: -1467401515
+      OllieSpriteSheet06_16: 1233275064
+      OllieSpriteSheet06_160: 1574114470
+      OllieSpriteSheet06_161: 375824292
+      OllieSpriteSheet06_162: 1708793516
+      OllieSpriteSheet06_163: -207652986
+      OllieSpriteSheet06_164: 1642032159
+      OllieSpriteSheet06_165: 1582737061
+      OllieSpriteSheet06_166: -186614971
+      OllieSpriteSheet06_167: 276037746
+      OllieSpriteSheet06_168: -1743652474
+      OllieSpriteSheet06_169: -448773363
+      OllieSpriteSheet06_17: 2027790814
+      OllieSpriteSheet06_170: -2007345736
+      OllieSpriteSheet06_171: 1775925804
+      OllieSpriteSheet06_172: 1376672059
+      OllieSpriteSheet06_173: 1783908247
+      OllieSpriteSheet06_174: 1241525118
+      OllieSpriteSheet06_175: -724036896
+      OllieSpriteSheet06_176: -1041489521
+      OllieSpriteSheet06_177: 13884654
+      OllieSpriteSheet06_178: -2060851499
+      OllieSpriteSheet06_179: 1921416296
+      OllieSpriteSheet06_18: -42014620
+      OllieSpriteSheet06_180: -659275998
+      OllieSpriteSheet06_181: 24708812
+      OllieSpriteSheet06_182: -465127181
+      OllieSpriteSheet06_183: -151040533
+      OllieSpriteSheet06_184: 570495086
+      OllieSpriteSheet06_185: -850763143
+      OllieSpriteSheet06_186: -878614953
+      OllieSpriteSheet06_187: -1858351802
+      OllieSpriteSheet06_188: 612101849
+      OllieSpriteSheet06_189: 1816115688
+      OllieSpriteSheet06_19: 197189697
+      OllieSpriteSheet06_190: 2108221445
+      OllieSpriteSheet06_191: 1054880647
+      OllieSpriteSheet06_192: -705781584
+      OllieSpriteSheet06_193: 933693223
+      OllieSpriteSheet06_194: 1451829650
+      OllieSpriteSheet06_195: 1370367902
+      OllieSpriteSheet06_196: -1144215329
+      OllieSpriteSheet06_197: -979138464
+      OllieSpriteSheet06_198: -1444835105
+      OllieSpriteSheet06_199: 2102987200
+      OllieSpriteSheet06_2: -1814547817
+      OllieSpriteSheet06_20: -294206010
+      OllieSpriteSheet06_200: 1117959030
+      OllieSpriteSheet06_201: 975657863
+      OllieSpriteSheet06_202: 524862049
+      OllieSpriteSheet06_203: -705583923
+      OllieSpriteSheet06_204: -202794429
+      OllieSpriteSheet06_205: -794873534
+      OllieSpriteSheet06_206: -965698393
+      OllieSpriteSheet06_207: -1605868941
+      OllieSpriteSheet06_208: 54205169
+      OllieSpriteSheet06_209: -1056928353
+      OllieSpriteSheet06_21: 119683088
+      OllieSpriteSheet06_210: -446160316
+      OllieSpriteSheet06_211: 376701429
+      OllieSpriteSheet06_212: 1948085865
+      OllieSpriteSheet06_213: 2121401480
+      OllieSpriteSheet06_214: 660868183
+      OllieSpriteSheet06_215: 621634427
+      OllieSpriteSheet06_216: -842840940
+      OllieSpriteSheet06_217: 29958894
+      OllieSpriteSheet06_218: 2080703893
+      OllieSpriteSheet06_219: -827471442
+      OllieSpriteSheet06_22: 1733684143
+      OllieSpriteSheet06_220: 255225746
+      OllieSpriteSheet06_221: -1904436795
+      OllieSpriteSheet06_222: 1744940641
+      OllieSpriteSheet06_223: 1258515111
+      OllieSpriteSheet06_224: -1143013082
+      OllieSpriteSheet06_225: 1096985097
+      OllieSpriteSheet06_226: -1719396674
+      OllieSpriteSheet06_227: -964262804
+      OllieSpriteSheet06_228: 2048483844
+      OllieSpriteSheet06_229: 1083256189
+      OllieSpriteSheet06_23: 1957769990
+      OllieSpriteSheet06_230: 476004618
+      OllieSpriteSheet06_231: 309397184
+      OllieSpriteSheet06_232: -1615516341
+      OllieSpriteSheet06_233: 1210936217
+      OllieSpriteSheet06_234: -1363355766
+      OllieSpriteSheet06_235: 1340285765
+      OllieSpriteSheet06_236: -5610037
+      OllieSpriteSheet06_237: 1998470368
+      OllieSpriteSheet06_238: -243564136
+      OllieSpriteSheet06_239: 1818139330
+      OllieSpriteSheet06_24: -703913556
+      OllieSpriteSheet06_240: 2060955852
+      OllieSpriteSheet06_241: -87088719
+      OllieSpriteSheet06_242: -1712842898
+      OllieSpriteSheet06_243: -559868427
+      OllieSpriteSheet06_244: 144173217
+      OllieSpriteSheet06_245: 1755633250
+      OllieSpriteSheet06_246: -2124450448
+      OllieSpriteSheet06_247: -70072837
+      OllieSpriteSheet06_248: -1687642233
+      OllieSpriteSheet06_249: 1746957320
+      OllieSpriteSheet06_25: 1383606080
+      OllieSpriteSheet06_250: -881368914
+      OllieSpriteSheet06_251: -15262057
+      OllieSpriteSheet06_26: -262986582
+      OllieSpriteSheet06_27: 274837541
+      OllieSpriteSheet06_28: 39724703
+      OllieSpriteSheet06_29: -211242652
+      OllieSpriteSheet06_3: -1854695119
+      OllieSpriteSheet06_30: -1348440676
+      OllieSpriteSheet06_31: -1618111635
+      OllieSpriteSheet06_32: 1092558882
+      OllieSpriteSheet06_33: 4167905
+      OllieSpriteSheet06_34: 1053173726
+      OllieSpriteSheet06_35: -1792050245
+      OllieSpriteSheet06_36: 457300279
+      OllieSpriteSheet06_37: -2125622596
+      OllieSpriteSheet06_38: -1059829940
+      OllieSpriteSheet06_39: -526910633
+      OllieSpriteSheet06_4: 956147513
+      OllieSpriteSheet06_40: -831963735
+      OllieSpriteSheet06_41: 281078607
+      OllieSpriteSheet06_42: -93560532
+      OllieSpriteSheet06_43: 138962233
+      OllieSpriteSheet06_44: -1566888498
+      OllieSpriteSheet06_45: -1545130910
+      OllieSpriteSheet06_46: 1409657164
+      OllieSpriteSheet06_47: -1163634020
+      OllieSpriteSheet06_48: -944926419
+      OllieSpriteSheet06_49: -1840192565
+      OllieSpriteSheet06_5: 825526034
+      OllieSpriteSheet06_50: -678911048
+      OllieSpriteSheet06_51: 462357216
+      OllieSpriteSheet06_52: -520480375
+      OllieSpriteSheet06_53: 2088808049
+      OllieSpriteSheet06_54: 1906749258
+      OllieSpriteSheet06_55: -817542385
+      OllieSpriteSheet06_56: 1991536598
+      OllieSpriteSheet06_57: 1131437557
+      OllieSpriteSheet06_58: 1011083012
+      OllieSpriteSheet06_59: -1211095009
+      OllieSpriteSheet06_6: 1690404080
+      OllieSpriteSheet06_60: -1877592283
+      OllieSpriteSheet06_61: 1064051493
+      OllieSpriteSheet06_62: 1385027264
+      OllieSpriteSheet06_63: -256579779
+      OllieSpriteSheet06_64: 846678157
+      OllieSpriteSheet06_65: -786275476
+      OllieSpriteSheet06_66: 1233247671
+      OllieSpriteSheet06_67: 258615903
+      OllieSpriteSheet06_68: -492552660
+      OllieSpriteSheet06_69: 2080525839
+      OllieSpriteSheet06_7: 1867258288
+      OllieSpriteSheet06_70: -852721026
+      OllieSpriteSheet06_71: 1948747617
+      OllieSpriteSheet06_72: -1314166120
+      OllieSpriteSheet06_73: 218773801
+      OllieSpriteSheet06_74: 1549620460
+      OllieSpriteSheet06_75: 752863595
+      OllieSpriteSheet06_76: 682020269
+      OllieSpriteSheet06_77: -1685900997
+      OllieSpriteSheet06_78: 1317780624
+      OllieSpriteSheet06_79: -735447907
+      OllieSpriteSheet06_8: -1359974490
+      OllieSpriteSheet06_80: -653094629
+      OllieSpriteSheet06_81: -1695009664
+      OllieSpriteSheet06_82: 1089960002
+      OllieSpriteSheet06_83: -1782823876
+      OllieSpriteSheet06_84: -507297086
+      OllieSpriteSheet06_85: 614653899
+      OllieSpriteSheet06_86: -867315478
+      OllieSpriteSheet06_87: 1007993557
+      OllieSpriteSheet06_88: -569284558
+      OllieSpriteSheet06_89: 1971893220
+      OllieSpriteSheet06_9: 1386868520
+      OllieSpriteSheet06_90: -675176108
+      OllieSpriteSheet06_91: -1717490774
+      OllieSpriteSheet06_92: 1249171806
+      OllieSpriteSheet06_93: 805508921
+      OllieSpriteSheet06_94: -1536978281
+      OllieSpriteSheet06_95: 1346051364
+      OllieSpriteSheet06_96: -951025633
+      OllieSpriteSheet06_97: -1688672845
+      OllieSpriteSheet06_98: -1309717974
+      OllieSpriteSheet06_99: -120707326
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

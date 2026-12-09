@@ -9,6 +9,7 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
     /// </summary>
     public class InkPen : Weapon // Ranged weapon (OOP: inherits Weapon)
     {
+        public override WeaponId Id => WeaponId.Pen; // Unlock id
         [Header("Projectile")] // Inspector group title
         [SerializeField] InkProjectile m_projectilePrefab; // PF_InkProjectile
         [Tooltip("Where the drop comes out. Empty = above Ollie.")]

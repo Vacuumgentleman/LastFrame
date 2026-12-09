@@ -3,7 +3,17 @@ guid: f08e15c8d7faa074a8355bbf8904d2f8
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Madera_Soporte
+    second: {fileID: 2100000, guid: 39ecb06222893e34493d8de7cb4c2874, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Rostro lunar so\xF1oliento de madera"
+    second: {fileID: 2100000, guid: 22048081067673244a33aaed4e635088, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
