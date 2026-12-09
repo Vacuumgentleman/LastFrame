@@ -3,7 +3,12 @@ guid: 0956f283d039f5d48bc84d96b5ccd5c0
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cielo
+    second: {fileID: 2100000, guid: 7d1f3f7853954b04da2d84e79167c16d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

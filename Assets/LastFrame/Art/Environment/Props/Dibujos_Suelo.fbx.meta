@@ -3,7 +3,17 @@ guid: 3dabae1af32383c4395ed4434ed6fbcb
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hoja
+    second: {fileID: 2100000, guid: 33552951139e9434aba3f1b248f6cdd6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Papel
+    second: {fileID: 2100000, guid: 6feb9a689fd040c408cb4656a38792bc, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
