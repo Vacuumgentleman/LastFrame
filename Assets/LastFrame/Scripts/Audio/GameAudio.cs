@@ -17,6 +17,7 @@ namespace LastFrame.Audio // Sound of Last Frame
         public const string StepFloor = "ollie.step.floor", StepWood = "ollie.step.wood", StepCarpet = "ollie.step.carpet"; // Ollie's steps
         public const string Crouch = "ollie.crouch", StandUp = "ollie.standup", Hurt = "ollie.hurt", Bleed = "ollie.bleed", Erased = "ollie.erased"; // Ollie
         public const string PenShot = "weapon.pen.shot", PenEmpty = "weapon.pen.empty", InkSplat = "weapon.ink.splat", CorrectorSwing = "weapon.corrector.swing", WeaponSwitch = "weapon.switch"; // Weapons
+        public const string WeaponFound = "weapon.found", CorrectorMiss = "weapon.corrector.miss"; // Weapon picked up, corrector missed (09/12)
         public const string PickInk = "pickup.ink", PickHeart = "pickup.heart", PickTape = "pickup.tape"; // Pickups
         public const string EnemyStep = "enemy.step", EnemySuspicious = "enemy.suspicious", EnemyAlert = "enemy.alert", EnemyLost = "enemy.lost", EnemyAttack = "enemy.attack", EnemyErased = "enemy.erased"; // Guards
         public const string CamAlarm = "camera.alarm", CamBlinded = "camera.blinded", CamRecovered = "camera.recovered"; // Cameras
@@ -25,7 +26,9 @@ namespace LastFrame.Audio // Sound of Last Frame
         public const string DoorLocked = "door.locked", DoorUnlock = "door.unlock", DoorExit = "door.exit", Projector = "projector.play"; // Set
         public const string TimerTick = "timer.tick", TimerWarning = "timer.warning", TimerUp = "timer.up"; // Countdown
         public const string BossPhase = "boss.phase", BossStunned = "boss.stunned", BossHit = "boss.hit", BossDefeated = "boss.defeated", BossReinforcements = "boss.reinforcements"; // El Reemplazo
-        public const string UiClick = "ui.click", GameOver = "ui.gameover"; // Interface
+        public const string BossAppears = "boss.appears", BossAttack = "boss.attack", BossDash = "boss.dash"; // Intro shot, spear sweep, charge (09/12)
+        public const string SetAlarm = "set.alarm"; // Alarm bell hit with ink (InkSwitch, 09/12)
+        public const string UiClick = "ui.click", GameOver = "ui.gameover", NextText = "ui.nexttext"; // Interface (next text: story cinematics)
     }
 
     /// <summary>
@@ -94,6 +97,7 @@ namespace LastFrame.Audio // Sound of Last Frame
             NoiseEvents.OnPointNoise += HandlePointNoise;
             Weapon.OnAnyAttack += HandleAttack; Weapon.OnAnyAttackFailed += HandleAttackFailed;
             CameraAlarm.OnAnyAlarm += HandleCameraAlarm;
+            CorrectorMelee.OnMiss += HandleMeleeMiss; // Air swing or stealth rule broken
             OllieFootsteps.OnStep += HandleOllieStep; // Her feet
         }
 
@@ -112,6 +116,7 @@ namespace LastFrame.Audio // Sound of Last Frame
             if (Instance != this) return;
             SceneManager.sceneLoaded -= HandleSceneLoaded; Collectible.OnAnyCollected -= HandleCollected; NoiseEvents.OnPointNoise -= HandlePointNoise;
             Weapon.OnAnyAttack -= HandleAttack; Weapon.OnAnyAttackFailed -= HandleAttackFailed; CameraAlarm.OnAnyAlarm -= HandleCameraAlarm;
+            CorrectorMelee.OnMiss -= HandleMeleeMiss;
             OllieFootsteps.OnStep -= HandleOllieStep;
             Instance = null;
         }
@@ -124,6 +129,9 @@ namespace LastFrame.Audio // Sound of Last Frame
         }
 
         // ---------- Playback ----------
+
+        /// <summary>True when the library has clips for this id (lets callers keep an older sound as a fallback).</summary>
+        public bool Has(string id) => m_library && m_library.Get(id) != null;
 
         /// <summary>Plays a library sound. With a position it fades with distance from Ollie and pans (if the entry is spatial).</summary>
         public void Play(string id, Vector3? position = null, float volume = 1f, float pitch = 1f)
@@ -345,6 +353,7 @@ namespace LastFrame.Audio // Sound of Last Frame
             Vector3 at = item ? item.transform.position : Vector3.zero;
             if (item is MemoryTape) { Play(SoundIds.PickTape); var door = FindAnyObjectByType<SetDoor>(); if (door) Play(SoundIds.DoorUnlock, door.transform.position, 1f); } // The exit opens
             else if (item is HeartPickup) Play(SoundIds.PickHeart);
+            else if (item is WeaponPickup) Play(SoundIds.WeaponFound); // Corrector or pen found (09/12)
             else Play(SoundIds.PickInk); // Inkwell (and any other pickup)
         }
 
@@ -353,7 +362,14 @@ namespace LastFrame.Audio // Sound of Last Frame
             if (source == NoiseSource.InkImpact) Play(SoundIds.InkSplat, position);
         }
 
-        void HandleAttack(Weapon weapon) => Play(weapon is InkPen ? SoundIds.PenShot : SoundIds.CorrectorSwing);
+        int m_meleeMissFrame = -1; // Frame of the last corrector miss (its attack event comes right after)
+        void HandleMeleeMiss(Transform target, MeleeMissReason reason) { m_meleeMissFrame = Time.frameCount; Play(SoundIds.CorrectorMiss); }
+        void HandleAttack(Weapon weapon)
+        {
+            if (weapon is InkPen) { Play(SoundIds.PenShot); return; }
+            if (m_meleeMissFrame == Time.frameCount && Has(SoundIds.CorrectorMiss)) return; // Missed: the miss sound already played instead of the swing
+            Play(SoundIds.CorrectorSwing);
+        }
         void HandleAttackFailed(Weapon weapon) { if (weapon is InkPen) Play(SoundIds.PenEmpty); }
         void HandleCameraAlarm(CameraAlarm camera) => Play(SoundIds.CamAlarm, camera.transform.position);
     }
