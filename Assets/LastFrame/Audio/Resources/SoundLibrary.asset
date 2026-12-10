@@ -118,11 +118,11 @@ MonoBehaviour:
     note: PROVISIONAL (sintetizado). Cambio de arma.
   - id: pickup.ink
     clips:
-    - {fileID: 8300000, guid: b4ea3b188f9c76c4c8a2ff6c55def59a, type: 3}
+    - {fileID: 8300000, guid: 32133531bf44f2f47be8c222a45eff63, type: 3}
     volume: 0.7
     pitchJitter: 0.05
     spatial: 0
-    note: PROVISIONAL (sintetizado). Recoger un tintero.
+    note: O_SFX_FillingInk. Recoger un tintero (se llena la pluma).
   - id: pickup.heart
     clips:
     - {fileID: 8300000, guid: bdfc747de2660f14cb3c0d273cc003d6, type: 3}
@@ -184,11 +184,11 @@ MonoBehaviour:
     note: PROVISIONAL (sintetizado). Un guardia es borrado por la tinta o el corrector.
   - id: camera.alarm
     clips:
-    - {fileID: 8300000, guid: a3c1ecaf654dcf0428129fa7f5a6d1b3, type: 3}
+    - {fileID: 8300000, guid: 9dca7ed13a014a14aa6854263bb66d07, type: 3}
     volume: 0.65
     pitchJitter: 0
     spatial: 0.5
-    note: "PROVISIONAL (sintetizado). Una c\xE1mara avisa a los guardias."
+    note: O_SFX_Alarm03. Una camara avisa a los guardias.
   - id: camera.blinded
     clips:
     - {fileID: 8300000, guid: f60fec3991f37b840963619bbe90cbea, type: 3}
@@ -332,11 +332,11 @@ MonoBehaviour:
     note: PROVISIONAL (sintetizado). El Reemplazo cambia de fase.
   - id: boss.stunned
     clips:
-    - {fileID: 8300000, guid: 667327fa5fb636d47900dbe256af42df, type: 3}
+    - {fileID: 8300000, guid: 52d9c1a4deaaab349a673b7808af8305, type: 3}
     volume: 0.7
     pitchJitter: 0.03
     spatial: 0.4
-    note: PROVISIONAL (sintetizado). El Reemplazo queda aturdido.
+    note: O_SFX_StunnedBoss. El Reemplazo queda aturdido.
   - id: boss.hit
     clips:
     - {fileID: 8300000, guid: e9873d68235dc544c9aad57d1bc886e1, type: 3}
@@ -353,18 +353,18 @@ MonoBehaviour:
     note: PROVISIONAL (sintetizado). El Reemplazo es derrotado.
   - id: boss.reinforcements
     clips:
-    - {fileID: 8300000, guid: 7a0172650f13b084baccec34abe5ebab, type: 3}
+    - {fileID: 8300000, guid: 9c4ea50c498eedb4a8253141ff00e23a, type: 3}
     volume: 0.7
     pitchJitter: 0
     spatial: 0
-    note: PROVISIONAL (sintetizado). El Reemplazo llama refuerzos (silbato).
+    note: O_SFX_BossCall. El Reemplazo llama refuerzos.
   - id: ui.click
     clips:
-    - {fileID: 8300000, guid: 9db73e4e5cb8db0449f056fc36a91d18, type: 3}
+    - {fileID: 8300000, guid: f3003b9b53fa5954ebbcdfa07d0da324, type: 3}
     volume: 0.5
     pitchJitter: 0.03
     spatial: 0
-    note: "PROVISIONAL (sintetizado). Clic en botones de los men\xFAs."
+    note: O_SFX_PressButton. Clic en botones de los menus.
   - id: ui.gameover
     clips:
     - {fileID: 8300000, guid: 6e177ef9645cdcb4c9781b7b371e00b7, type: 3}
@@ -372,6 +372,56 @@ MonoBehaviour:
     pitchJitter: 0
     spatial: 0
     note: PROVISIONAL (sintetizado). Remate musical del game over.
+  - id: weapon.found
+    clips:
+    - {fileID: 8300000, guid: 041741178eb19a845ae2d911989dec4f, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    spatial: 0
+    note: O_SFX_FoundWeapon. Ollie encuentra un arma (corrector o pluma).
+  - id: weapon.corrector.miss
+    clips:
+    - {fileID: 8300000, guid: 0d2228bdee92ef643b4839a25e0a1c3f, type: 3}
+    volume: 0.7
+    pitchJitter: 0.06
+    spatial: 0
+    note: O_SFX_MissingMeleeAttack. El corrector falla (golpe al aire o sin cumplir el sigilo).
+  - id: boss.appears
+    clips:
+    - {fileID: 8300000, guid: b2e03552e48f32a4d9d506ce46e3c74a, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    spatial: 0
+    note: O_SFX_BossAppears. Entrada del Reemplazo (plano de presentacion).
+  - id: boss.attack
+    clips:
+    - {fileID: 8300000, guid: 4b1c8103a245c904da864379ec6d9342, type: 3}
+    volume: 0.85
+    pitchJitter: 0.04
+    spatial: 0.3
+    note: O_SFX_BossAttack01. El Reemplazo barre con la lanza (lanzazo).
+  - id: boss.dash
+    clips:
+    - {fileID: 8300000, guid: d7f08a2c86db4c843bb5ce9a2ba5b3c4, type: 3}
+    volume: 0.85
+    pitchJitter: 0.05
+    spatial: 0.3
+    note: O_SFX_BossDash. El Reemplazo arranca la embestida.
+  - id: set.alarm
+    clips:
+    - {fileID: 8300000, guid: 37596018014ae1748a05feeece2e7b49, type: 3}
+    - {fileID: 8300000, guid: 7e9e44c23600d8d41967a5984af79d91, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    spatial: 0
+    note: O_SFX_Alarm01 y O_SFX_Alarm02. Timbre de alarma del set al darle con tinta (InkSwitch).
+  - id: ui.nexttext
+    clips:
+    - {fileID: 8300000, guid: edfdda454192db045bf492a6052cb943, type: 3}
+    volume: 0.55
+    pitchJitter: 0.02
+    spatial: 0
+    note: O_SFX_NextText. Aparece el siguiente texto de las cinematicas de historia.
   musicMenu: {fileID: 8300000, guid: 37c69396350dd454190452970012b298, type: 3}
   musicStealth: {fileID: 8300000, guid: d577327685453c04fa53ffed5f4ffb2d, type: 3}
   musicChase: {fileID: 8300000, guid: 8a3c1bc64d059e34d866dd0e64d31ab9, type: 3}
