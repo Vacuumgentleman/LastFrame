@@ -73,7 +73,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
                     if (!e || e.State == EnemyState.Dead) continue;
                     Vector3 toOllie = m_player.position - e.transform.position; toOllie.y = 0f;
                     float d = toOllie.sqrMagnitude; if (d > best) continue;
-                    bool stunnedBoss = e is BossReplacement boss && boss.IsStunned;
+                    bool stunnedBoss = e is BossReplacement boss && boss.IsOpen;
                     bool behind = Vector3.Angle(e.transform.forward, toOllie) > m_backAngle;
                     bool alerted = e is IAlertable a && a.IsAlerted;
                     if (!stunnedBoss && (!behind || alerted)) continue; // Not a takedown chance
@@ -83,7 +83,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             m_hintTarget = target; // Whose head it is on
             if (!target) { if (m_hint.gameObject.activeSelf) m_hint.gameObject.SetActive(false); m_hintText = null; return; }
             bool close = !ready || ((CorrectorMelee)m_switcher.Current).Reaches(target); // The swing would hit (08/12: it said "erase" from too far)
-            string text = !close ? "Acércate más" : ready ? KeyIcons.Click + " ¡Borrar!" : "Agáchate\n" + KeyIcons.C + " o " + KeyIcons.Space;
+            string text = !close ? "Acércate más" : ready ? KeyIcons.Click + (target.GetComponent<BossReplacement>() ? " ¡Pégale!" : " ¡Borrar!") : "Agáchate\n" + KeyIcons.C + " o " + KeyIcons.Space;
             if (!m_hint.gameObject.activeSelf) m_hint.gameObject.SetActive(true);
             if (text != m_hintText) { m_hintText = text; m_hintAnim.SetText(text); m_hint.color = ready && close ? new Color(0.55f, 1f, 0.6f) : new Color(1f, 0.86f, 0.35f); }
             m_hint.transform.position = target.position + Vector3.up * 2.7f;

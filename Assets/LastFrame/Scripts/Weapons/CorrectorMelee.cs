@@ -81,8 +81,8 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
             bool alerted = best is IAlertable a && a.IsAlerted; // Has the enemy seen Ollie?
             var movement = owner.GetComponent<PlayerMovement>(); // Crouch state
             bool crouched = !m_requireCrouch || (movement && movement.IsCrouching); // Sneaking
-            bool stunnedBoss = best is BossReplacement boss && boss.IsStunned; // Boss hypnotized by a memory
-            LastWasBackstab = (fromBehind && !alerted && crouched) || stunnedBoss; // Stealth takedown
+            bool stunnedBoss = best is BossReplacement boss && boss.IsOpen; // Boss blind or dizzy
+            LastWasBackstab = (fromBehind && !alerted && crouched) || stunnedBoss || best is BossCopy; // Stealth takedown, or something that any hit bursts
 
             if (m_requireStealth && !LastWasBackstab && m_openHitsToErase > 0 && best is EnemyAI guard && !(best is BossReplacement)) // No stealth: last resort, it takes more hits
             {

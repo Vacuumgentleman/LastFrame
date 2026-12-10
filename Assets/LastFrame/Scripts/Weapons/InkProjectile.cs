@@ -54,6 +54,7 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
             foreach (var e in FindObjectsByType<LastFrame.Enemies.EnemyAI>())
             {
                 if (e.State == LastFrame.Enemies.EnemyState.Dead) continue;
+                if (e is LastFrame.Enemies.BossReplacement boss && boss.InkFight && boss.InkFight.IsAmongCopies) continue; // The curve would give the real one away
                 Vector3 to = e.transform.position + Vector3.up * 0.9f - transform.position;
                 if (to.magnitude > m_homingRange) continue;
                 float a = Vector3.Angle(velocity, to);

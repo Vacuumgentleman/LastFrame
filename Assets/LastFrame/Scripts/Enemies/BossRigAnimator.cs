@@ -6,8 +6,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
     /// <summary>
     /// 05/12: drives Osqui's boned boss (BossCompo.psb, controller "BossCompo 2") from BossReplacement.
     /// The controller has five states and no transitions, so this script picks the clip: walks while the agent moves
-    /// (still = walk pose held), swings the spear on each eraser hit, calls when it summons guards, stays hypnotized
-    /// while a memory is projected and plays the death once when it is beaten. It also flips left/right on screen
+    /// (still = walk pose held), swings the spear on each eraser hit, plays the poses the fight asks for (call, stunned)
+    /// and plays the death once when it is beaten. It also flips left/right on screen
     /// (the rig is side view only) and tints every part together (hurt / stunned colours come from BossReplacement).
     /// Put it on the rig root (the object with the Animator), under the enemy's billboard Visual2D.
     /// </summary>
@@ -23,7 +23,6 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 
         [Header("Timing")] // Seconds each one-shot blocks walk
         [SerializeField] float m_attackTime = 0.8f; // Spear swing
-        [SerializeField] float m_callTime = 1f; // Calling guards
         [SerializeField] float m_deathTime = 1f; // Death clip, then it holds the last pose
 
         [Header("Feel")]
@@ -88,14 +87,12 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         {
             if (!m_boss) return;
             m_boss.OnAttack += HandleAttack;
-            m_boss.OnReinforcementsCalled += HandleCall;
         }
 
         void OnDisable()
         {
             if (!m_boss) return;
             m_boss.OnAttack -= HandleAttack;
-            m_boss.OnReinforcementsCalled -= HandleCall;
         }
 
         void HandleAttack(GameObject target)
@@ -105,7 +102,6 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (target) FaceTowards(target.transform.position - transform.position); // Spear toward her
         }
 
-        void HandleCall(int count) { if (count > 0 && Time.time >= m_scriptedEnd) { m_oneShotEnd = Time.time + m_callTime; Play(m_call, true); } }
 
         /// <summary>Hurt / stunned colour from BossReplacement (white = none).</summary>
         public void SetTint(Color tint) { m_extraTint = tint; }

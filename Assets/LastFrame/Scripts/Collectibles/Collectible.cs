@@ -73,6 +73,9 @@ namespace LastFrame.Collectibles // Pickups of Last Frame
             if (can && player.InteractPressedThisFrame && !LastFrame.Core.GameplayLock.IsLocked) Collect(player.gameObject); // Picked up with E (not during a cinematic)
         }
 
+        /// <summary>Seconds until it comes back (0 = never). For pickups placed while playing.</summary>
+        public float RespawnAfter { get => m_respawnAfter; set => m_respawnAfter = Mathf.Max(0f, value); } // Infinite pickup
+
         /// <summary>Picks it up without the E key (tests, scripted events). Returns false if it was refused.</summary>
         public bool TryCollect(GameObject player)
         {
