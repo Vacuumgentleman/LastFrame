@@ -45,8 +45,35 @@ namespace LastFrame.UI // UI scripts of Last Frame
             return choice; // Wait for it
         }
 
+        /// <summary>09/12: "Reintentar / Continuar" at the bottom of the results of a finished set. Continue is picked by default.
+        /// Without retries left the retry button is greyed out. Returns null if the HUD buttons are not found.</summary>
+        public static RetryChoiceUI ShowOn(RectTransform host, bool canRetry, float y)
+        {
+            Button retryTemplate = FindButton(host, k_leaveTemplate); // Wine: retrying costs something
+            Button goTemplate = FindButton(host, k_retryTemplate); // Gold: the way forward
+            if (!retryTemplate || !goTemplate) return null; // Not the official HUD
+            var choice = host.gameObject.AddComponent<RetryChoiceUI>(); // Lives on the card
+            choice.m_readyAt = Time.unscaledTime + k_inputDelay; // Short wait
+            Button retry = choice.NewButton(retryTemplate, "Btn_RetrySet", canRetry ? "Reintentar" : "Sin reintentos", -k_buttonX, true); // Left
+            Button go = choice.NewButton(goTemplate, "Btn_Continue", "Continuar", k_buttonX, false); // Right
+            ((RectTransform)retry.transform).anchoredPosition = new Vector2(-k_buttonX, y); ((RectTransform)go.transform).anchoredPosition = new Vector2(k_buttonX, y); // On the card
+            retry.interactable = canRetry; // Greyed out without retries
+            retry.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = go, selectOnRight = go }; // Arrows / stick
+            go.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = canRetry ? retry : go, selectOnRight = canRetry ? retry : go }; // Arrows / stick
+            Cursor.visible = true; // The mouse is needed here
+            if (EventSystem.current) EventSystem.current.SetSelectedGameObject(go.gameObject); // Enter or the gamepad button continues
+            return choice; // Wait for it
+        }
+
+        /// <summary>Removes the buttons (the results panel is reused).</summary>
+        public void Clear()
+        {
+            foreach (Transform child in transform) if (child.name == "Btn_RetrySet" || child.name == "Btn_Continue") Destroy(child.gameObject); // Buttons
+            Destroy(this); // And the brain
+        }
+
         // Finds a HUD button by name, also inside hidden panels.
-        static Button FindButton(GameOverUI panel, string name)
+        static Button FindButton(Component panel, string name)
         {
             Canvas canvas = panel.GetComponentInParent<Canvas>(true); // HUD
             if (!canvas) return null; // Not in a HUD
