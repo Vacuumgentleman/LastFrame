@@ -180,7 +180,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (m_dropOnDefeat) Instantiate(m_dropOnDefeat, new Vector3(transform.position.x, 0f, transform.position.z), Quaternion.identity); // Last tape
             OnDefeated?.Invoke(); // Ending (#12)
             Debug.Log("[BossReplacement] defeated", this); // Console
-            Erase(); // Same dissolve as the guards
+            Erase(false); // Same dissolve as the guards (10/12: not an "enemy erased" in the set results)
         }
 
         // Tints the drawing (no-op without a sprite).

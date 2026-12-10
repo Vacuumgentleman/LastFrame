@@ -722,7 +722,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 #if UNITY_EDITOR
             var keyboard = UnityEngine.InputSystem.Keyboard.current; // Keys
             if (keyboard == null || !keyboard.f8Key.wasPressedThisFrame || !m_ollie || BossGate.IsSealed) return; // Not now
-            foreach (var guard in FindObjectsByType<EnemyAI>()) if (guard != m_boss) guard.Dismiss(); // Door open
+            foreach (var guard in FindObjectsByType<EnemyAI>()) if (guard != m_boss) guard.Dismiss(); // No guards
+            BossGate.ForceOpen(); // 10/12: the door opens with floor buttons now
             LastFrame.Weapons.WeaponUnlocks.Unlock(LastFrame.Weapons.WeaponId.Corrector); LastFrame.Weapons.WeaponUnlocks.Unlock(LastFrame.Weapons.WeaponId.Pen); // Armed
             var ink = m_ollie.GetComponent<InkAmmo>(); if (ink) ink.SetInk(ink.Max); // Ink
             var body = m_ollie.GetComponent<CharacterController>(); body.enabled = false; m_ollie.transform.position = new Vector3(m_center.x, 0.1f, m_gateZ - 3f); body.enabled = true; // At the door

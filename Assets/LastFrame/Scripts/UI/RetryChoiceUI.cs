@@ -46,15 +46,17 @@ namespace LastFrame.UI // UI scripts of Last Frame
         }
 
         /// <summary>09/12: "Reintentar / Continuar" at the bottom of the results of a finished set. Continue is picked by default.
-        /// Without retries left the retry button is greyed out. Returns null if the HUD buttons are not found.</summary>
-        public static RetryChoiceUI ShowOn(RectTransform host, bool canRetry, float y)
+        /// Without retries left the retry button is greyed out. 10/12: the retry button shows how many are left, "Reintentar (2)".
+        /// Returns null if the HUD buttons are not found.</summary>
+        public static RetryChoiceUI ShowOn(RectTransform host, int retriesLeft, float y)
         {
+            bool canRetry = retriesLeft > 0; // Any left
             Button retryTemplate = FindButton(host, k_leaveTemplate); // Wine: retrying costs something
             Button goTemplate = FindButton(host, k_retryTemplate); // Gold: the way forward
             if (!retryTemplate || !goTemplate) return null; // Not the official HUD
             var choice = host.gameObject.AddComponent<RetryChoiceUI>(); // Lives on the card
             choice.m_readyAt = Time.unscaledTime + k_inputDelay; // Short wait
-            Button retry = choice.NewButton(retryTemplate, "Btn_RetrySet", canRetry ? "Reintentar" : "Sin reintentos", -k_buttonX, true); // Left
+            Button retry = choice.NewButton(retryTemplate, "Btn_RetrySet", canRetry ? $"Reintentar ({retriesLeft})" : "Sin reintentos", -k_buttonX, true); // Left
             Button go = choice.NewButton(goTemplate, "Btn_Continue", "Continuar", k_buttonX, false); // Right
             ((RectTransform)retry.transform).anchoredPosition = new Vector2(-k_buttonX, y); ((RectTransform)go.transform).anchoredPosition = new Vector2(k_buttonX, y); // On the card
             retry.interactable = canRetry; // Greyed out without retries
