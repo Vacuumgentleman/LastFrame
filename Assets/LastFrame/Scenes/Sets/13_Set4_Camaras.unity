@@ -54742,7 +54742,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2111451197}
   - {fileID: 1259660895}
   - {fileID: 1059762845}
   m_Father: {fileID: 0}
@@ -55528,71 +55527,6 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8135924809133468247, guid: b598eeb61d090ad4b8812a7a4963ce99, type: 3}
   m_PrefabInstance: {fileID: 1790562338}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &2111451196
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2074276821}
-    m_Modifications:
-    - target: {fileID: 342774286088557915, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1.3078943
-      objectReference: {fileID: 0}
-    - target: {fileID: 342774286088557915, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.066661656
-      objectReference: {fileID: 0}
-    - target: {fileID: 342774286088557915, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 6.0695662
-      objectReference: {fileID: 0}
-    - target: {fileID: 342774286088557915, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 342774286088557915, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 342774286088557915, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 342774286088557915, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 342774286088557915, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 342774286088557915, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 342774286088557915, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1540438433371398194, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      propertyPath: m_Name
-      value: Pickup Tinta (balance 1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7722914744166764286, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-  m_SourcePrefab: {fileID: 100100000, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
---- !u!4 &2111451197 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 342774286088557915, guid: 3e0b0feb2abfc6e41b37588ec1bc9f13, type: 3}
-  m_PrefabInstance: {fileID: 2111451196}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2118304703
 GameObject:

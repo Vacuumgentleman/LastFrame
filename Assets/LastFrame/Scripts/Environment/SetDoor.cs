@@ -111,6 +111,9 @@ namespace LastFrame.Level // Level pieces of Last Frame
             if (player) { var move = player.GetComponent<PlayerMovement>(); if (move) move.enabled = false; } // Ollie stops at the door
             if (m_openSound) AudioSource.PlayClipAtPoint(m_openSound, transform.position, m_volume); // Door opens
             if (m_prompt) m_prompt.gameObject.SetActive(false); // No prompt while leaving
+            var choice = new LastFrame.UI.SetResults.Choice(); // 09/12: how stealthy she was
+            yield return LastFrame.UI.SetResults.Play(choice); // Results before the fade, then continue or retry
+            if (choice.Retry) { SetFlow.RetrySet(); yield break; } // Same set again (spends a retry)
             OnExit?.Invoke(); // Listeners
             yield return new WaitForSeconds(m_exitDelay); // Small beat before the load
             if (string.IsNullOrEmpty(m_nextSceneOverride)) SetFlow.LoadNextSet(); // Next set (random order after set 1)

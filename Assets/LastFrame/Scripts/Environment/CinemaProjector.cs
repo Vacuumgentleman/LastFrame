@@ -73,6 +73,15 @@ namespace LastFrame.Level // Level pieces of Last Frame
             if (m_used) return;
             m_used = true;
             if (m_prompt) m_prompt.gameObject.SetActive(false);
+            StartCoroutine(ResultsThenShow()); // 09/12: the set 5 results come first
+        }
+
+        // Results of the set (continue or retry), then the ending show.
+        IEnumerator ResultsThenShow()
+        {
+            var choice = new LastFrame.UI.SetResults.Choice(); // What the player picks
+            yield return LastFrame.UI.SetResults.Play(choice); // How stealthy she was
+            if (choice.Retry) { SetFlow.RetrySet(); yield break; } // The whole set 5 again (spends a retry)
             if (CinematicDirector.Instance) CinematicDirector.Play(Show());
             else SetFlow.LoadScene(m_nextScene);
         }

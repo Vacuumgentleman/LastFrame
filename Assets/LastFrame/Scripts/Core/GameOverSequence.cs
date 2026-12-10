@@ -60,7 +60,9 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         readonly Dictionary<EnemyAI, EnemyState> m_lastStates = new Dictionary<EnemyAI, EnemyState>(); // Previous state per enemy
         float m_startTime; // Time the level started (for the score)
         int m_timesDetected; // Times an enemy started chasing
-        int m_enemiesErased;
+        int m_enemiesErased; // Enemies erased in this set
+        int m_heartsLost; // 09/12: hearts lost in this set (results of each set)
+        int m_lastHearts = -1; // Hearts last time they changed
         bool m_running; // True while the sequence plays
 
         Canvas m_canvas; // Runtime canvas
@@ -68,6 +70,12 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         TextMeshProUGUI m_title, m_body, m_footer; // Texts
 
         public int TimesDetected => m_timesDetected; // For other systems (results #19)
+        /// <summary>Enemies erased in this set.</summary>
+        public int EnemiesErased => m_enemiesErased; // Results of each set
+        /// <summary>Hearts Ollie lost in this set.</summary>
+        public int HeartsLost => m_heartsLost; // Results of each set
+        /// <summary>Seconds played in this set (pauses and cinematics do not count).</summary>
+        public float TimeInSet => Time.time - m_startTime; // Results of each set
         /// <summary>True when the game over came from the set timer instead of the hearts.</summary>
         public bool ByTime { get; private set; } // Cause (analytics, results)
         public event Action OnGameOverStarted; // Ollie was erased (music, sound)
@@ -77,7 +85,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         void Start()
         {
             if (!m_player) m_player = FindFirstObjectByType<PlayerHealth>(); // Default player
-            if (m_player) m_player.OnDied += HandleDied; // Listen for 0 hearts
+            if (m_player) { m_player.OnDied += HandleDied; m_player.OnHeartsChanged += HandleHearts; m_lastHearts = m_player.Hearts; } // Listen for 0 hearts and for each lost heart
             else Debug.LogWarning("[GameOverSequence] No PlayerHealth in the scene.", this); // Nothing to watch
             m_enemies.AddRange(FindObjectsByType<EnemyAI>(FindObjectsSortMode.None)); // Enemies for the score
             foreach (var e in m_enemies) m_lastStates[e] = e.State; // Initial states
@@ -88,7 +96,7 @@ namespace LastFrame.Core // Shared scripts of Last Frame
         // Stops listening.
         void OnDestroy()
         {
-            if (m_player) m_player.OnDied -= HandleDied; // Unhook
+            if (m_player) { m_player.OnDied -= HandleDied; m_player.OnHeartsChanged -= HandleHearts; } // Unhook
             if (m_running) Time.timeScale = 1f; // Never leave the game frozen
             EnemyAI.OnEnemyErased -= HandleEnemyErased;
         }
@@ -324,6 +332,14 @@ namespace LastFrame.Core // Shared scripts of Last Frame
             return text; // Ready
         }
 
+        // Counts the hearts she loses (healing does not give them back to the count).
+        void HandleHearts(int hearts)
+        {
+            if (!m_running && m_lastHearts >= 0 && hearts < m_lastHearts) m_heartsLost += m_lastHearts - hearts; // Lost
+            m_lastHearts = hearts; // Remember
+        }
+
+        // Counts the enemies erased in this set.
         void HandleEnemyErased()
         {
             if (m_running) return;

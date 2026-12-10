@@ -467,17 +467,42 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_boss.Beat(); // Dissolves, drops the tape and the vault opens
         }
 
-        // It breaks into pixels and shrinks until there is nothing left (real time).
+        // 09/12: it plays its death pose, then its drawing comes apart into pixels and ink that float away (real time). Before, it shrank to nothing.
         IEnumerator ComeUndone()
         {
-            Vector3 size = transform.localScale; // Normal
-            for (float t = 0f, next = 0f; t < 1.5f; t += Time.unscaledDeltaTime)
+            if (m_label) m_label.SetActive(false); // No "!"
+            if (m_cone) m_cone.enabled = false; // No light on the floor
+            if (m_rig && m_rig.HasDeathClip) // Death pose
             {
-                if (t >= next) { next += 0.4f; BossFx.Burst(transform.position + Vector3.up * 1.6f, 120); if (GameAudio.Instance) GameAudio.Instance.Play(SoundIds.EnemyErased, null, 0.8f, 1f + t * 0.3f); } // Pixels
-                transform.localScale = size * Mathf.Lerp(1f, 0.02f, Mathf.SmoothStep(0f, 1f, (t - 0.5f) / 0.9f)); // Smaller
+                m_rig.UseUnscaledTime(true); m_rig.Perform(m_rig.DeathState, 99999f, 1f); // Falls
+                for (float t = 0f; t < m_rig.DeathTime; t += Time.unscaledDeltaTime) yield return null; // Whole clip
+                m_rig.SetMoveSpeed(0f); // Holds the last frame
+            }
+            for (float t = 0f; t < 0.35f; t += Time.unscaledDeltaTime) yield return null; // A breath on the floor
+            var parts = m_visual ? m_visual.GetComponentsInChildren<SpriteRenderer>() : new SpriteRenderer[0]; // Its drawing and the stains on it
+            var colors = new Color[parts.Length]; for (int i = 0; i < parts.Length; i++) colors[i] = parts[i].color; // Starting colours
+            Bounds body = new Bounds(transform.position + Vector3.up * 1.4f, new Vector3(2f, 2.8f, 0.5f)); // Fallback size
+            bool first = true; foreach (var part in parts) if (part.enabled && part.sprite) { if (first) { body = part.bounds; first = false; } else body.Encapsulate(part.bounds); } // Real size
+            const float seconds = 2f; // How long it takes
+            BossFx.Dust(body, seconds); // Pixels and ink float away
+            for (float t = 0f, next = 0f; t < seconds; t += Time.unscaledDeltaTime)
+            {
+                float k = t / seconds; // 0..1
+                if (t >= next) // Every moment a bit breaks off
+                {
+                    next += 0.3f; // Next one
+                    BossFx.Burst(body.center + Vector3.Scale(body.extents, new Vector3(Random.Range(-0.7f, 0.7f), Random.Range(-0.6f, 0.8f), 0f)), 18); // A piece
+                    if (GameAudio.Instance) GameAudio.Instance.Play(SoundIds.EnemyErased, null, 0.7f, 1f + k * 0.5f); // Crackle
+                }
+                float alpha = 1f - Mathf.SmoothStep(0f, 1f, (k - 0.15f) / 0.8f); // Fades out
+                if (Random.value < 0.12f * (1f - k)) alpha *= 0.4f; // Glitch flicker
+                if (m_rig) m_rig.SetFade(alpha); // Its parts
+                for (int i = 0; i < parts.Length; i++) if (parts[i] && !(m_rig && parts[i].transform.IsChildOf(m_rig.transform))) { var c = colors[i]; c.a *= alpha; parts[i].color = c; } // Stains and the rest
                 yield return null;
             }
-            transform.localScale = size * 0.02f; // Nothing
+            BossFx.Burst(body.center, 80); // Last pop
+            if (m_rig) m_rig.SetFade(0f); // Gone
+            foreach (var part in parts) if (part) part.enabled = false; // Nothing left
         }
 
         BossProjector Last => m_projectors[m_projectors.Length - 1]; // The one of the end
@@ -697,7 +722,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 #if UNITY_EDITOR
             var keyboard = UnityEngine.InputSystem.Keyboard.current; // Keys
             if (keyboard == null || !keyboard.f8Key.wasPressedThisFrame || !m_ollie || BossGate.IsSealed) return; // Not now
-            foreach (var guard in FindObjectsByType<EnemyAI>()) if (guard != m_boss) guard.Dismiss(); // Door open
+            foreach (var guard in FindObjectsByType<EnemyAI>()) if (guard != m_boss) guard.Dismiss(); // No guards
+            BossGate.ForceOpen(); // 10/12: the door opens with floor buttons now
             LastFrame.Weapons.WeaponUnlocks.Unlock(LastFrame.Weapons.WeaponId.Corrector); LastFrame.Weapons.WeaponUnlocks.Unlock(LastFrame.Weapons.WeaponId.Pen); // Armed
             var ink = m_ollie.GetComponent<InkAmmo>(); if (ink) ink.SetInk(ink.Max); // Ink
             var body = m_ollie.GetComponent<CharacterController>(); body.enabled = false; m_ollie.transform.position = new Vector3(m_center.x, 0.1f, m_gateZ - 3f); body.enabled = true; // At the door

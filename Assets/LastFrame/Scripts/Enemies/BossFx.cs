@@ -16,16 +16,20 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() { s_splat = null; s_pixelMaterial = null; }
 
+        // Square see-through particles, made once.
+        static Material PixelMaterial()
+        {
+            if (s_pixelMaterial) return s_pixelMaterial; // Already made
+            s_pixelMaterial = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit")); // Same look as the boss entrance
+            s_pixelMaterial.SetFloat("_Surface", 1f); s_pixelMaterial.EnableKeyword("_SURFACE_TYPE_TRANSPARENT"); // See-through
+            s_pixelMaterial.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha); s_pixelMaterial.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha); // Fades out
+            s_pixelMaterial.SetInt("_ZWrite", 0); s_pixelMaterial.renderQueue = 3000; // Over the set
+            return s_pixelMaterial;
+        }
+
         /// <summary>Pixels flying everywhere (real time: it also plays during the cinematics).</summary>
         public static void Burst(Vector3 position, int count = 90)
         {
-            if (!s_pixelMaterial) // Made once
-            {
-                s_pixelMaterial = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit")); // Same look as the boss entrance
-                s_pixelMaterial.SetFloat("_Surface", 1f); s_pixelMaterial.EnableKeyword("_SURFACE_TYPE_TRANSPARENT"); // See-through
-                s_pixelMaterial.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha); s_pixelMaterial.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha); // Fades out
-                s_pixelMaterial.SetInt("_ZWrite", 0); s_pixelMaterial.renderQueue = 3000; // Over the set
-            }
             var go = new GameObject("FX · Píxeles"); go.transform.position = position; // Where
             var ps = go.AddComponent<ParticleSystem>(); // Particles
             ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear); // Set up first
@@ -35,9 +39,31 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             main.startColor = new ParticleSystem.MinMaxGradient(Pixel, new Color(1f, 1f, 1f)); // Cyan to white
             var emission = ps.emission; emission.rateOverTime = 0f; emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)count) }); // All at once
             var shape = ps.shape; shape.shapeType = ParticleSystemShapeType.Sphere; shape.radius = 0.6f; // Body size
-            go.GetComponent<ParticleSystemRenderer>().sharedMaterial = s_pixelMaterial; // Look
+            go.GetComponent<ParticleSystemRenderer>().sharedMaterial = PixelMaterial(); // Look
             ps.Play(); // Go
             Object.Destroy(go, 4f); // Clean up
+        }
+
+        /// <summary>The drawing comes apart: pixels and ink dust rise from the whole body for some seconds (real time).</summary>
+        public static void Dust(Bounds body, float seconds, int count = 420)
+        {
+            var go = new GameObject("FX · Se deshace"); go.transform.position = body.center; // Middle of the body
+            var ps = go.AddComponent<ParticleSystem>(); // Particles
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear); // Set up first
+            var main = ps.main; main.useUnscaledTime = true; main.playOnAwake = false; main.loop = false; main.duration = seconds; // While it lasts
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.9f, 1.8f); main.startSpeed = new ParticleSystem.MinMaxCurve(0.2f, 1.1f); // Slow
+            main.startSize = new ParticleSystem.MinMaxCurve(0.06f, 0.24f); main.gravityModifier = -0.12f; main.maxParticles = count + 50; // Small, they float up
+            main.startColor = new ParticleSystem.MinMaxGradient(Pixel, Ink); // Cyan pixels and ink
+            var emission = ps.emission; emission.rateOverTime = new ParticleSystem.MinMaxCurve(count / seconds, AnimationCurve.Linear(0f, 0.4f, 1f, 1.6f)); // More and more
+            var shape = ps.shape; shape.shapeType = ParticleSystemShapeType.Box; shape.scale = new Vector3(body.size.x * 0.8f, body.size.y * 0.9f, 0.3f); // The whole drawing
+            var drift = ps.velocityOverLifetime; drift.enabled = true; drift.space = ParticleSystemSimulationSpace.World; // A breeze
+            drift.x = new ParticleSystem.MinMaxCurve(-0.4f, 0.6f); drift.y = new ParticleSystem.MinMaxCurve(0.3f, 1f); drift.z = new ParticleSystem.MinMaxCurve(-0.2f, 0.2f); // Up and to the side
+            var fade = ps.colorOverLifetime; fade.enabled = true; // Fade out at the end
+            var gradient = new Gradient(); gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) }, new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.6f), new GradientAlphaKey(0f, 1f) });
+            fade.color = gradient; // Alpha only
+            go.GetComponent<ParticleSystemRenderer>().sharedMaterial = PixelMaterial(); // Same squares as the bursts
+            ps.Play(); // Go
+            Object.Destroy(go, seconds + 3f); // Clean up
         }
 
         /// <summary>An ink stain drawn by code (white: tint it).</summary>

@@ -16,6 +16,8 @@ namespace LastFrame.UI
         [SerializeField] Stealth m_stealth;
         [SerializeField] UnityEngine.UI.Image m_icon;
         [SerializeField] TMP_Text m_label;
+        [Tooltip("Optional editable StaminaRing in the hierarchy; auto-found in children or spawned at runtime if empty.")]
+        [SerializeField] StaminaRing m_staminaRing; // Editable stamina ring reference
         [Tooltip("Index 0 = hidden, 1 = visible, 2 = detected.")]
         [SerializeField] Sprite[] m_sprites = new Sprite[3];
         [SerializeField] Color[] m_fallbackColors =
@@ -37,10 +39,14 @@ namespace LastFrame.UI
         bool m_detected;
         Material m_onTop; // Copy of the UI material that ignores depth
 
+        // Initializes the eye material and links or spawns the stamina ring.
         void Awake()
         {
-            if (m_stealth == null) m_stealth = GetComponentInParent<Stealth>();
+            if (m_stealth == null) m_stealth = GetComponentInParent<Stealth>(); // Parent stealth
             DrawOnTop(); // Never hidden inside the furniture
+            var ring = m_staminaRing != null ? m_staminaRing : GetComponentInChildren<StaminaRing>(true); // Existing editable ring
+            if (ring == null) ring = gameObject.AddComponent<StaminaRing>(); // Fallback runtime ring
+            ring.Init(m_icon, m_onTop); // 10/12: run stamina around the eye (or custom Edit Mode rect)
         }
 
         // The eye leans back with the sprite, so it sank into props and walls north of Ollie (08/12): its own material ignores depth.
@@ -102,6 +108,7 @@ namespace LastFrame.UI
                 if (!(_behaviour is ISentry _sentry) || !_behaviour.isActiveAndEnabled || !_sentry.SomethingWasDetected()) continue;
                 var _senses = _behaviour.GetComponent<Senses>();
                 if (_senses == null || m_target == null || _behaviour is LastFrame.Enemies.EnemyAI) return true; // EnemyAI: detected = chasing her
+                if (LastFrame.Enemies.CameraAlarm.HidesFromCameras(m_target.GetComponent<LastFrame.Player.PlayerMovement>())) continue; // 09/12: crouched in the plants, cameras cannot see her
                 if (_senses.DidSee(m_target, Mathf.Max(1, Mathf.RoundToInt(_sentry.RequiredAwarness())), out _, out _, out _)) return true; // Camera: sees her
             }
             return false;

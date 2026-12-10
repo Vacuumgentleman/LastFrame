@@ -44,6 +44,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public bool IsOpen => IsStunned || (m_moveset && m_moveset.IsDizzy); // Any hit counts now
         public bool IsInvulnerable => Time.time < m_invulnerableUntil; // Grace time after a hit
         protected override bool CanErase => false; // Only attacks warned on the floor
+        protected override bool UsesEraseEffects => false; // 10/12: its own death (pose, then pixels)
 
         public event Action<int, int> OnHealthChanged; // (current, max) for the HUD bar
         public event Action<int> OnPhaseChanged; // New act index (bar label, sound)
@@ -180,7 +181,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (m_dropOnDefeat) Instantiate(m_dropOnDefeat, new Vector3(transform.position.x, 0f, transform.position.z), Quaternion.identity); // Last tape
             OnDefeated?.Invoke(); // Ending (#12)
             Debug.Log("[BossReplacement] defeated", this); // Console
-            Erase(); // Same dissolve as the guards
+            Erase(false); // Same dissolve as the guards (10/12: not an "enemy erased" in the set results)
         }
 
         // Tints the drawing (no-op without a sprite).

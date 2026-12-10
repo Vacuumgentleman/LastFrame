@@ -30,6 +30,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 
         ISentry m_sentry; // The Senses camera script
         Transform m_ollie; // Ollie's transform
+        PlayerMovement m_ollieMove; // To know if she is crouching
         TargetSenses m_ollieTarget; // What the camera Senses tracks on Ollie
         Senses m_senses; // The camera's Senses
         Vector3 m_ollieStart; // Where Ollie started the level
@@ -45,7 +46,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         void Start()
         {
             var ollie = FindAnyObjectByType<PlayerMovement>(); // Ollie
-            if (ollie) { m_ollie = ollie.transform; m_ollieStart = m_ollie.position; m_ollieTarget = ollie.GetComponent<TargetSenses>(); } // Spawn point
+            if (ollie) { m_ollie = ollie.transform; m_ollieMove = ollie; m_ollieStart = m_ollie.position; m_ollieTarget = ollie.GetComponent<TargetSenses>(); } // Spawn point
             m_senses = ((MonoBehaviour)m_sentry)?.GetComponent<Senses>(); // Camera eyes
         }
 
@@ -63,6 +64,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (m_sentry == null) return; // Nothing to read
             // Only Ollie counts: SomethingWasDetected is true for any target the camera sees (also other guards), which sent guards after her when she was not even in view
             bool detecting = ((MonoBehaviour)m_sentry).isActiveAndEnabled && m_senses && m_ollieTarget && m_senses.DidSee(m_ollieTarget, Mathf.Max(1, Mathf.RoundToInt(m_sentry.RequiredAwarness() * m_detectionTimeScale)), out _, out _, out _); // Camera sees her (sooner)
+            if (detecting && HidesFromCameras(m_ollieMove)) detecting = false; // 09/12: crouched in the plants, cameras cannot see her
             m_wasDetecting = detecting; // Remember for next frame (debug)
             m_seenFor = detecting ? m_seenFor + Time.deltaTime : 0f; // Continuous sighting
             UpdateLed(detecting); // Red light: dim, bright while it sees her, blinking after an alarm
@@ -107,6 +109,9 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             }
             Debug.Log($"[CameraAlarm] {name} spotted Ollie, {sent} guard(s) called", this); // Debug
         }
+
+        /// <summary>True while Ollie is crouched inside some plants: no camera can see her there (guards still can, a little).</summary>
+        public static bool HidesFromCameras(PlayerMovement ollie) => ollie && ollie.IsCrouching && LastFrame.Level.HidingBush.Covers(ollie.transform.position);
 
         // Shows the alarm reach in the Scene view.
         void OnDrawGizmosSelected()
