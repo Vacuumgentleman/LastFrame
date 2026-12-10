@@ -42,6 +42,7 @@ namespace LastFrame.Level // Level pieces of Last Frame
         [SerializeField] float m_shutCamerasWithin = 6f; // The camera by the door
         static readonly Color k_buttonOn = new Color(0.3f, 0.85f, 0.38f); // Green: pressed
         const string k_buttonPrefab = "Level/PF_BotonPiso"; // Resources
+        const string k_buttonsGroupPrefab = "Level/PF_BotonesSet5"; // Resources: editable button layout
         const string k_lightsPrefab = "Level/PF_LucesReja"; // Resources
 
         /// <summary>Ollie walked in and the door shut behind her (BossEntrance plays the boss entrance).</summary>
@@ -142,26 +143,41 @@ namespace LastFrame.Level // Level pieces of Last Frame
             if (m_sign) m_sign.text = string.Format(m_signFormat, m_left); // Guards left
         }
 
-        // Takes the buttons of the scene, or spawns the prefab at m_buttons; puts the bulbs by the door and hides the sign.
+        // Takes the buttons of the scene, or spawns the editable layout prefab (or m_buttons fallback); puts the bulbs by the door and hides the sign.
         void SetUpButtons()
         {
-            m_floorButtons = FindObjectsByType<FloorButton>(); // Placed by hand
-            if (m_floorButtons.Length == 0 && m_buttons != null && m_buttons.Length > 0) // None: spawn them
+            m_floorButtons = FindObjectsByType<FloorButton>(); // Placed by hand (or prefab already in scene)
+            if (m_floorButtons.Length == 0) // None in scene: spawn from editable layout prefab or m_buttons
             {
-                var prefab = Resources.Load<FloorButton>(k_buttonPrefab); // PF_BotonPiso
-                if (!prefab) { Debug.LogWarning("[BossGate] PF_BotonPiso missing in Resources/Level", this); return; } // Old rule then
-                m_floorButtons = new FloorButton[m_buttons.Length]; // One per point
-                var group = new GameObject("Botones de la reja (creados al dar Play)").transform; // At the scene root: the Inspector shows world positions
-                for (int i = 0; i < m_buttons.Length; i++)
+                var layout = Resources.Load<GameObject>(k_buttonsGroupPrefab); // PF_BotonesSet5
+                if (layout) // Editable prefab layout exists
                 {
-                    m_floorButtons[i] = Instantiate(prefab, new Vector3(m_buttons[i].x, 0f, m_buttons[i].z), Quaternion.identity, group); // On the floor
-                    m_floorButtons[i].name = "Boton " + (i + 1); // Readable
+                    var group = Instantiate(layout, Vector3.zero, Quaternion.identity); // World-aligned root
+                    group.name = "Botones de la reja (PF_BotonesSet5)"; // Readable root
+                    m_floorButtons = group.GetComponentsInChildren<FloorButton>(); // Buttons inside prefab
+                }
+                else if (m_buttons != null && m_buttons.Length > 0) // Fallback: spawn from m_buttons points
+                {
+                    var prefab = Resources.Load<FloorButton>(k_buttonPrefab); // PF_BotonPiso
+                    if (!prefab) { Debug.LogWarning("[BossGate] PF_BotonPiso missing in Resources/Level", this); return; } // Old rule then
+                    m_floorButtons = new FloorButton[m_buttons.Length]; // One per point
+                    var group = new GameObject("Botones de la reja (creados al dar Play)").transform; // At the scene root: the Inspector shows world positions
+                    for (int i = 0; i < m_buttons.Length; i++) // Each point
+                    {
+                        m_floorButtons[i] = Instantiate(prefab, new Vector3(m_buttons[i].x, 0f, m_buttons[i].z), Quaternion.identity, group); // On the floor
+                        m_floorButtons[i].name = "Boton " + (i + 1); // Readable
+                    }
                 }
             }
             if (!UsesButtons) return; // Old rule
             foreach (var b in m_floorButtons) b.OnPressed += HandlePressed; // Listen
-            var lights = Resources.Load<GateLights>(k_lightsPrefab); // PF_LucesReja
-            if (lights) { m_lights = Instantiate(lights, transform); m_lights.transform.localPosition = m_lightsOffset; m_lights.transform.localRotation = Quaternion.identity; m_lights.SetCount(m_floorButtons.Length); m_lights.Show(0); } // Over the door, one bulb per button
+            m_lights = GetComponentInChildren<GateLights>(true); // Existing lights placed by hand
+            if (!m_lights) // Spawn bulbs over the door if not placed in scene
+            {
+                var lights = Resources.Load<GateLights>(k_lightsPrefab); // PF_LucesReja
+                if (lights) { m_lights = Instantiate(lights, transform); m_lights.transform.localPosition = m_lightsOffset; m_lights.transform.localRotation = Quaternion.identity; } // Over the door
+            }
+            if (m_lights) { m_lights.SetCount(m_floorButtons.Length); m_lights.Show(0); } // One bulb per button
             if (m_sign) m_sign.gameObject.SetActive(false); // The bulbs count now
             var signBack = transform.Find("Letrero fondo"); if (signBack) signBack.gameObject.SetActive(false); // Its board too
         }
