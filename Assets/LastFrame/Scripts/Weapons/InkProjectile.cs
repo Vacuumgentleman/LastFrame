@@ -26,6 +26,7 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
 
         readonly Collider[] m_near = new Collider[12]; // Reused buffer
         Transform m_homingTarget; // Enemy it curves toward
+        Vector3 m_lastVelocity; // Flight direction before the impact (10/12: splash and stain)
 
         // Generous hitbox and a gentle curve toward the enemy she aimed at.
         void FixedUpdate()
@@ -42,6 +43,7 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
                 return;
             }
             Vector3 v = Body.linearVelocity; if (v.sqrMagnitude < 0.01f) return;
+            m_lastVelocity = v; // Remember the flight
             if (!m_homingTarget) m_homingTarget = FindHomingTarget(v);
             if (!m_homingTarget) return;
             Vector3 to = m_homingTarget.position + Vector3.up * 0.9f - transform.position; // Chest
@@ -80,10 +82,23 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
                 });
             }
 
+            foreach (var own in GetComponentsInChildren<Collider>()) own.enabled = false; // The rays below must not hit the drop itself
+            Vector3 flight = m_lastVelocity.sqrMagnitude > 0.01f ? m_lastVelocity.normalized : transform.forward; // Where it was going
+            if (target != null) LastFrame.GameFeel.InkSplashFx.Hit(point, flight); // 10/12: splash and a puddle under the target
+            else LastFrame.GameFeel.InkSplashFx.Miss(point, SurfaceNormal(point, flight)); // 10/12: splash and a stain where it landed
+
             NoiseEvents.Emit(point, m_impactNoiseRadius, NoiseSource.InkImpact); // Enemies near the impact go to this exact point
             NoiseRingFlash.Spawn(point, m_impactNoiseRadius); // Debug ring on the floor (if enabled)
 
             Destroy(gameObject); // The drop is used up
+        }
+
+        // Normal of the surface it hit: a short ray along the flight, else floor or the way back.
+        static Vector3 SurfaceNormal(Vector3 point, Vector3 flight)
+        {
+            if (Physics.Raycast(point - flight * 0.4f, flight, out RaycastHit hit, 0.8f, ~0, QueryTriggerInteraction.Ignore)) return hit.normal; // The real surface
+            if (point.y < 0.2f) return Vector3.up; // Floor
+            Vector3 back = -flight; back.y = 0f; return back.sqrMagnitude > 0.001f ? back.normalized : Vector3.up; // A wall
         }
     }
 }

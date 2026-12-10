@@ -441,6 +441,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         {
             if (State == EnemyState.Dead) return; // Already erased
             Debug.Log($"[EnemyAI] {name} erased by {info.Type}. Silent={info.Silent}", this); // Console feedback
+            m_erasedBy = info.Type; // 10/12: ink melts it, the corrector tapes over it
             Erase(); // Gone
         }
 
@@ -488,6 +489,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 
         protected virtual bool CanErase => true; // False = the basic eraser hit is off
         protected virtual float DissolveDelay => 0f; // 05/12: seconds before flattening (the boss plays its death clip first)
+        protected virtual bool UsesEraseEffects => true; // 10/12: false = the plain flatten (the boss has its own death)
+        DamageType m_erasedBy = DamageType.Ink; // What erased it (Dismiss counts as ink)
         protected NavMeshAgent Agent => m_agent; // For derived enemies (stop it while stunned)
         protected float ChaseSpeed { get => m_chaseSpeed; set => m_chaseSpeed = value; } // Boss phases make it faster
         protected float AttackCooldown { get => m_attackCooldown; set => m_attackCooldown = value; } // Boss phases hit more often
@@ -500,6 +503,12 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (m_hearingSenses) m_hearingSenses.enabled = false; // Stop hearing too
             if (m_smellSenses) m_smellSenses.enabled = false; // Stop smelling too
             if (DissolveDelay > 0f) yield return new WaitForSeconds(DissolveDelay); // Let a death animation play
+            if (UsesEraseEffects) // 10/12: ink melts it into a puddle, the corrector covers it with white tape
+            {
+                yield return m_erasedBy == DamageType.Corrector ? LastFrame.GameFeel.EraseFx.TapeErase(transform) : LastFrame.GameFeel.EraseFx.InkMelt(transform); // The show
+                Destroy(gameObject); // Gone
+                yield break;
+            }
             Vector3 start = transform.localScale; // Normal size
             Vector3 end = new Vector3(start.x * 1.3f, 0.05f, start.z * 1.3f); // Puddle size
             float t = 0f; // Animation time
