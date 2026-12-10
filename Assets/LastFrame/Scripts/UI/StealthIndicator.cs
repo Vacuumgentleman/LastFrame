@@ -16,6 +16,8 @@ namespace LastFrame.UI
         [SerializeField] Stealth m_stealth;
         [SerializeField] UnityEngine.UI.Image m_icon;
         [SerializeField] TMP_Text m_label;
+        [Tooltip("Optional editable StaminaRing in the hierarchy; auto-found in children or spawned at runtime if empty.")]
+        [SerializeField] StaminaRing m_staminaRing; // Editable stamina ring reference
         [Tooltip("Index 0 = hidden, 1 = visible, 2 = detected.")]
         [SerializeField] Sprite[] m_sprites = new Sprite[3];
         [SerializeField] Color[] m_fallbackColors =
@@ -37,11 +39,14 @@ namespace LastFrame.UI
         bool m_detected;
         Material m_onTop; // Copy of the UI material that ignores depth
 
+        // Initializes the eye material and links or spawns the stamina ring.
         void Awake()
         {
-            if (m_stealth == null) m_stealth = GetComponentInParent<Stealth>();
+            if (m_stealth == null) m_stealth = GetComponentInParent<Stealth>(); // Parent stealth
             DrawOnTop(); // Never hidden inside the furniture
-            gameObject.AddComponent<StaminaRing>().Init(m_icon, m_onTop); // 10/12: run stamina around the eye
+            var ring = m_staminaRing != null ? m_staminaRing : GetComponentInChildren<StaminaRing>(true); // Existing editable ring
+            if (ring == null) ring = gameObject.AddComponent<StaminaRing>(); // Fallback runtime ring
+            ring.Init(m_icon, m_onTop); // 10/12: run stamina around the eye (or custom Edit Mode rect)
         }
 
         // The eye leans back with the sprite, so it sank into props and walls north of Ollie (08/12): its own material ignores depth.
