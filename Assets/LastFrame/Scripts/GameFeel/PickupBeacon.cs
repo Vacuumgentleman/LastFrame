@@ -1,5 +1,6 @@
 using LastFrame.Collectibles; // Collectible, InkPickup, HeartPickup
 using LastFrame.Player; // InkAmmo, PlayerHealth
+using System.Collections.Generic; // List
 using UnityEngine; // MonoBehaviour, MeshRenderer
 
 namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
@@ -52,6 +53,21 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         float m_shine = 1f; // How much it shines now
         bool m_hidden; // Taken, coming back later (infinite ink pot)
         Camera m_cam; // To face it
+
+        /// <summary>Every beacon awake now (the dark of the boss fight leaves a hole on each one).</summary>
+        public static readonly List<PickupBeacon> All = new List<PickupBeacon>(); // Live list
+
+        /// <summary>True while the pickup can be seen and taken.</summary>
+        public bool IsShown => !m_hidden; // Not taken
+
+        /// <summary>Middle of the model, in the world.</summary>
+        public Vector3 Center => transform.position + Vector3.up * m_centerHeight; // Where the eye goes
+
+        // Joins the list.
+        void OnEnable() => All.Add(this); // Awake
+
+        // Leaves the list.
+        void OnDisable() => All.Remove(this); // Asleep
 
         // Builds the quads.
         void Start()

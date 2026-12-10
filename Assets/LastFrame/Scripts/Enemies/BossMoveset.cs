@@ -10,46 +10,31 @@ using UnityEngine.AI; // NavMeshAgent, NavMesh
 namespace LastFrame.Enemies // Enemy scripts of Last Frame
 {
     /// <summary>
-    /// 05/12: El Reemplazo's fight choreography. The projectors stay the only way to hurt it (team choice 1/12, option A);
-    /// this adds the boss's own attacks, every one warned on the floor before it lands so it can be read and dodged:
-    ///  · Lanzazo (every phase): it stops, raises the spear (red flash + a red arc filling on the floor), then sweeps the arc.
-    ///  · Lanza lanzada (phase 2+): if Ollie keeps her distance it aims (a line on the floor), locks the aim a moment before
-    ///    and throws a copy of its spear in a straight line.
-    ///  · Embestida (phase 3+): it lines up (wide line on the floor) and charges; hitting a wall leaves it dizzy for a moment,
-    ///    the window to run to a projector.
-    ///  · Phase 4 chains the lanzazo into a quick throw or charge.
-    /// Between phases it roars (call clip): pushes Ollie back, shakes the camera and the guards come (BossReplacement).
-    /// The fight starts when Ollie enters the arena or the boss spots her; the first time it plays a short intro.
-    /// Lives on the boss next to BossReplacement, which hands it the brain while the fight is on.
+    /// 05/12: El Reemplazo's attacks, every one warned on the floor before it lands so it can be read and dodged:
+    ///  · Lanzazo: it stops, raises the spear (red flash + a red arc filling on the floor), then sweeps the arc.
+    ///  · Lanza lanzada: it aims (a line on the floor), locks the aim a moment before and throws a copy of its spear in a straight line.
+    ///  · Embestida: it lines up (wide line on the floor) and charges; hitting a wall leaves it dizzy for a moment.
+    /// BossInkFight decides when (TrySweep, TryThrow, TryCharge); the wind-ups get shorter in each act.
+    /// Lives on the boss next to BossReplacement.
     /// </summary>
     [RequireComponent(typeof(BossReplacement))] // Needs the boss
-    public class BossMoveset : MonoBehaviour // Boss attacks and phases
+    public class BossMoveset : MonoBehaviour // Boss attacks
     {
-        enum Move { None, Sweep, Throw, Charge, Roar, Dizzy } // What it is doing now
+        enum Move { None, Sweep, Throw, Charge, Dizzy } // What it is doing now
 
-        [Header("Fight start")]
-        [Tooltip("Meters from the boss's start point that count as the arena: Ollie entering starts the fight.")]
-        [SerializeField] float m_arenaRadius = 11.5f;
-        [Tooltip("Farther than this the boss walks back to the arena and waits (it does not follow her across the set).")]
-        [SerializeField] float m_leashRadius = 24f;
-        [SerializeField] bool m_playIntro = true;
-        [SerializeField, TextArea] string m_introCaption = "<b>EL REEMPLAZO</b>\n<size=70%>La copia que quiere quedarse con tu programa</size>";
-        [SerializeField] string m_tip = "Proyecta un recuerdo (E) para hipnotizarlo y luego golpéalo";
-        [SerializeField] string m_dizzyTip = "¡Está mareado! Corre a un proyector";
-        [SerializeField] float m_openingGrace = 1.2f; // Seconds before the first attack
+        [Header("Dizzy")]
+        [SerializeField] string m_dizzyTip = "¡Chocó! <bounce>¡Pégale ahora!</bounce>"; // Shown once
 
-        [Header("Lanzazo (melee, every phase)")]
+        [Header("Lanzazo (melee)")]
         [SerializeField] float m_sweepTrigger = 2.4f; // Starts the wind-up this close
         [SerializeField] float m_sweepRange = 2.9f; // Reach of the sweep
         [SerializeField] float m_sweepAngle = 140f; // Width of the arc
-        [SerializeField] float[] m_sweepWindup = { 0.65f, 0.58f, 0.5f, 0.42f }; // Per phase
+        [SerializeField] float[] m_sweepWindup = { 0.65f, 0.58f, 0.5f, 0.42f }; // Per act
         [SerializeField] float m_sweepTurnSpeed = 110f; // Degrees per second it can follow her while winding up
         [SerializeField] float m_sweepRecover = 0.7f; // Open moment after the swing
         [SerializeField] float m_sweepKnockback = 2.2f; // Meters Ollie is pushed when hit
 
-        [Header("Lanza lanzada (ranged, phase 2+)")]
-        [SerializeField] int m_throwFromPhase = 1; // 0-based phase index
-        [SerializeField] float m_throwMinDistance = 5.5f; // Only when she keeps away
+        [Header("Lanza lanzada (ranged)")]
         [SerializeField] float[] m_throwWindup = { 0.95f, 0.9f, 0.8f, 0.7f };
         [SerializeField] float m_throwLockBefore = 0.3f; // The aim stops following her this long before the throw
         [SerializeField] float m_throwSpeed = 17f;
@@ -57,29 +42,17 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         [SerializeField] float m_throwHitRadius = 0.7f;
         [SerializeField] float m_throwCooldown = 3.6f;
         [SerializeField] float m_throwRecover = 0.6f;
-        [Tooltip("Angle of the spear's tip inside its sprite, from the sprite's +Y toward +X (the lanza drawing is diagonal).")]
-        [SerializeField] float m_spearSpriteAngle = 45f;
         [SerializeField] float m_spearLength = 2.2f; // Meters
 
-        [Header("Embestida (charge, phase 3+)")]
-        [SerializeField] int m_chargeFromPhase = 2;
-        [SerializeField] Vector2 m_chargeDistance = new Vector2(4f, 12f); // Min / max distance to Ollie
+        [Header("Embestida (charge)")]
         [SerializeField] float[] m_chargeWindup = { 0.9f, 0.9f, 0.8f, 0.65f };
         [SerializeField] float m_chargeLockBefore = 0.3f;
         [SerializeField] float m_chargeSpeed = 13f;
         [SerializeField] float m_chargeLength = 13f;
         [SerializeField] float m_chargeHitRadius = 1.2f;
         [SerializeField] float m_chargeCooldown = 5.5f;
-        [SerializeField] float m_dizzyTime = 1.8f; // After a wall: the window to reach a projector
+        [SerializeField] float m_dizzyTime = 1.8f; // After a wall: the window to hit it
         [SerializeField] float m_chargeRecover = 0.5f;
-
-        [Header("Phase 4: combos")]
-        [SerializeField] int m_comboFromPhase = 3;
-
-        [Header("Roar between phases")]
-        [SerializeField] float m_roarTime = 1.5f;
-        [SerializeField] float m_roarPushRadius = 4.5f;
-        [SerializeField] float m_roarPush = 3.5f;
 
         [Header("Look")]
         [SerializeField] Color m_warnColor = new Color(1f, 0.22f, 0.18f, 1f); // Floor warnings
@@ -90,32 +63,71 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         NavMeshAgent m_agent; // Movement
         Transform m_ollie; // Target
         PlayerHealth m_ollieHealth; // To stop when she is erased
-        Vector3 m_arenaCenter; // Boss start point
         Move m_move; // Current move
         Coroutine m_moveRoutine; // Current move coroutine
-        bool m_started, m_tipPending, m_dizzyTipShown; // Fight flags
-        float m_nextDecision, m_nextRepath, m_sweepReady, m_throwReady, m_chargeReady; // Timers
+        bool m_dizzyTipShown; // The dizzy tip was shown
+        float m_nextRepath, m_sweepReady, m_throwReady, m_chargeReady; // Timers
         Telegraph m_telegraph; // Floor warning
         Sprite m_spearSprite; // Copy of the rig's spear for the throw
         readonly List<GameObject> m_spears = new List<GameObject>(); // Spears in flight
 
-        /// <summary>05/12: another cinematic introduces the boss (BossEntrance), so the old name card is skipped.</summary>
-        public void SkipIntro() => m_playIntro = false;
+        // ---------- BossInkFight picks the moves ----------
 
-        /// <summary>True once the fight has started.</summary>
-        public bool FightStarted => m_started;
+        bool m_exposed; // Its attack already came out: it cannot block
+        /// <summary>A move is playing.</summary>
+        public bool IsBusy => m_move != Move.None;
+        /// <summary>It crashed into something and cannot defend itself.</summary>
+        public bool IsDizzy => m_move == Move.Dizzy;
+        /// <summary>In the middle of an attack that already came out.</summary>
+        public bool IsExposed => m_exposed || IsDizzy;
+
+        /// <summary>Numbers of the fight: longer charges, more time to hit it back.</summary>
+        public void Tune(float chargeLength, float dizzyTime, float sweepRecover, string dizzyTip, float sweepWindup)
+        {
+            m_chargeLength = chargeLength; m_dizzyTime = dizzyTime; m_sweepRecover = sweepRecover; m_dizzyTip = dizzyTip; m_sweepWindup = new[] { sweepWindup }; // Replace the Inspector ones
+        }
+
+        /// <summary>Swings the spear if Ollie is close. True if it started.</summary>
+        public bool TrySweep()
+        {
+            if (IsBusy || !FindOllie() || Time.time < m_sweepReady || Flat(m_ollie.position - transform.position).magnitude > m_sweepTrigger) return false; // Not now
+            if (!HasLineTo(m_ollie.position)) return false; // Not through a crate
+            Begin(Move.Sweep, Sweep()); // Go
+            return true;
+        }
+
+        /// <summary>Throws the spear if Ollie is far and in plain sight. True if it started.</summary>
+        public bool TryThrow()
+        {
+            if (IsBusy || !FindOllie() || Time.time < m_throwReady || Flat(m_ollie.position - transform.position).magnitude < 2.2f || !HasLineTo(m_ollie.position)) return false; // Not now
+            Begin(Move.Throw, Throw()); // Go
+            return true;
+        }
+
+        /// <summary>Charges at Ollie if she is not too close and nothing is in between. True if it started.</summary>
+        public bool TryCharge(float minDistance)
+        {
+            if (IsBusy || !FindOllie() || Flat(m_ollie.position - transform.position).magnitude < minDistance) return false; // Not now
+            if (!HasLineTo(m_ollie.position)) return false; // Something in between
+            if (NavMesh.Raycast(transform.position, transform.position + DirTo(m_ollie.position) * 2.5f, out _, NavMesh.AllAreas)) return false; // No room to run
+            Begin(Move.Charge, Charge()); // Go
+            return true;
+        }
+
+        /// <summary>Walks to a point.</summary>
+        public void Walk(Vector3 point, float speed) { if (!IsBusy) WalkTo(point, speed); } // Not during a move
+        /// <summary>Stands still.</summary>
+        public void Halt() => Stop(); // No path
 
         void Awake()
         {
             m_boss = GetComponent<BossReplacement>();
             m_rig = GetComponentInChildren<BossRigAnimator>(true);
             m_agent = GetComponent<NavMeshAgent>();
-            m_arenaCenter = transform.position;
             if (m_rig) foreach (var sr in m_rig.GetComponentsInChildren<SpriteRenderer>(true)) if (sr.name.ToLowerInvariant().Contains("lanza")) m_spearSprite = sr.sprite;
         }
 
-        void OnEnable() { if (m_boss) m_boss.OnPhaseChanged += HandlePhase; }
-        void OnDisable() { if (m_boss) m_boss.OnPhaseChanged -= HandlePhase; Interrupt(); }
+        void OnDisable() => Interrupt(); // No move left half done
 
         void OnDestroy()
         {
@@ -123,93 +135,22 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_telegraph?.Destroy();
         }
 
-        /// <summary>Called by BossReplacement every frame it is free (not stunned, not watching a memory).
-        /// Returns true while the fight drives the boss (EnemyAI's patrol/chase is skipped).</summary>
-        public bool TickFight()
-        {
-            if (!FindOllie()) return false;
-            if (!m_started && (!LastFrame.Level.BossGate.IsOpen || !BossEntrance.Ready)) { Stop(); return true; } // 05/12: waits behind the arena door until every guard is erased, then for its entrance
-            if (!m_started) { if (!ShouldStart()) return false; StartFight(); }
-            if (m_tipPending && !CinematicDirector.IsPlaying) { m_tipPending = false; ScreenToast.Show(m_tip.Replace("(E)", KeyIcons.E), new Color(1f, 0.85f, 0.4f), 3.5f); }
-            if (m_move != Move.None) return true; // A move is playing
-            if (m_ollieHealth && m_ollieHealth.IsDead) { Stop(); return true; } // She is erased: stand
-
-            Vector3 toOllie = Flat(m_ollie.position - transform.position);
-            if (Flat(m_ollie.position - m_arenaCenter).magnitude > m_leashRadius) { WalkTo(m_arenaCenter, m_boss.PhaseChaseSpeed * 0.6f); return true; } // She left: back to the arena
-
-            m_boss.KeepHunting(m_ollie); // "!" state, HUD eye and the chase tint
-            if (Time.time >= m_nextDecision && Decide(toOllie.magnitude)) return true;
-            WalkTo(m_ollie.position, m_boss.PhaseChaseSpeed); // Close in
-            return true;
-        }
-
-        /// <summary>Cancels the move playing now (a projector draws the boss, it is stunned or beaten).</summary>
+        /// <summary>Cancels the move playing now (it is blinded, between acts or beaten).</summary>
         public void Interrupt()
         {
             if (m_moveRoutine != null) StopCoroutine(m_moveRoutine);
-            m_moveRoutine = null; m_move = Move.None;
+            m_moveRoutine = null; m_move = Move.None; m_exposed = false;
             m_telegraph?.Hide();
             if (m_rig) m_rig.StopPerforming();
-        }
-
-        // ---------- Decisions ----------
-
-        bool Decide(float distance)
-        {
-            int phase = Mathf.Max(0, m_boss.PhaseIndex);
-            bool canSweep = distance <= m_sweepTrigger && Time.time >= m_sweepReady;
-            bool canThrow = phase >= m_throwFromPhase && distance >= m_throwMinDistance && Time.time >= m_throwReady;
-            bool canCharge = phase >= m_chargeFromPhase && distance >= m_chargeDistance.x && distance <= m_chargeDistance.y && Time.time >= m_chargeReady;
-            if (canSweep) { Begin(Move.Sweep, Sweep(false)); return true; }
-            if ((canThrow || canCharge) && !HasLineTo(m_ollie.position)) return false; // Something in between: walk around it
-            if (canThrow && canCharge) { if (Random.value < 0.5f) canThrow = false; else canCharge = false; } // Mix them up
-            if (canCharge && NavMesh.Raycast(transform.position, m_ollie.position, out _, NavMesh.AllAreas)) canCharge = false; // A shelf corner in the way: it would slam into it at once
-            if (canThrow) { Begin(Move.Throw, Throw(false)); return true; }
-            if (canCharge) { Begin(Move.Charge, Charge(false)); return true; }
-            return false;
-        }
-
-        bool ShouldStart()
-        {
-            if (m_boss.State == EnemyState.Chase) return true; // It spotted her
-            return Flat(m_ollie.position - m_arenaCenter).magnitude <= m_arenaRadius; // She walked into the arena
-        }
-
-        void StartFight()
-        {
-            m_started = true;
-            m_nextDecision = Time.time + m_openingGrace;
-            m_tipPending = true;
-            m_boss.KeepHunting(m_ollie);
-            if (m_playIntro && CinematicDirector.Instance) CinematicDirector.Play(Intro());
-            Debug.Log("[BossMoveset] fight started", this);
-        }
-
-        // Camera on the boss, the call pose and its name (the level is paused while it plays).
-        IEnumerator Intro()
-        {
-            var director = CinematicDirector.Instance;
-            if (GameAudio.Instance) GameAudio.Instance.Play(SoundIds.BossAppears); // Entrance sting (09/12), heard everywhere
-            if (m_rig) { m_rig.UseUnscaledTime(true); m_rig.Perform(m_rig.CallState, 999f, 1f); }
-            yield return director.ShotOf(transform.position, m_introCaption, 2.6f, 1.35f, -1f, 1.7f); // Whole body in frame (it is ~3 m tall)
-            if (m_rig) { m_rig.StopPerforming(); m_rig.UseUnscaledTime(false); }
-        }
-
-        void HandlePhase(int phase)
-        {
-            if (phase <= 0 || !m_started || m_boss.IsDefeated) return; // Phase 1 is the start
-            Interrupt();
-            Begin(Move.Roar, Roar());
-            m_sweepReady = m_throwReady = m_chargeReady = 0f; // New phase: everything ready after the roar
         }
 
         // ---------- Moves ----------
 
         // Lanzazo: hold the spear up while a red arc fills on the floor, then sweep it.
-        IEnumerator Sweep(bool combo)
+        IEnumerator Sweep()
         {
             Stop();
-            float windup = Windup(m_sweepWindup) * (combo ? 0.8f : 1f);
+            float windup = Windup(m_sweepWindup);
             Vector3 aim = DirTo(m_ollie.position);
             if (m_rig) m_rig.Perform(m_rig.AttackState, windup + 1f, 0f, 0f); // Spear up, held
             for (float t = 0f; t < windup; t += Time.deltaTime)
@@ -221,6 +162,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
                 yield return null;
             }
             m_telegraph.Hide(); Flash(-1f);
+            m_exposed = true; // Out of guard
             if (m_rig) m_rig.SetMoveSpeed(1.8f); // Swing
             if (GameAudio.Instance && GameAudio.Instance.Has(SoundIds.BossAttack)) Sound(SoundIds.BossAttack, 1f); else Sound(SoundIds.CorrectorSwing, 0.7f); // Its own spear sound (09/12)
             yield return new WaitForSeconds(0.12f); // Spear reaches the arc
@@ -229,24 +171,14 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             else Feel(false);
             yield return new WaitForSeconds(m_sweepRecover);
             m_sweepReady = Time.time + m_boss.PhaseAttackCooldown * 1.1f;
-            int phase = Mathf.Max(0, m_boss.PhaseIndex);
-            float distance = Flat(m_ollie.position - transform.position).magnitude;
-            if (!combo && phase >= m_comboFromPhase && distance > m_sweepTrigger) // Phase 4: she dodged back, it follows up at once
-            {
-                bool sight = HasLineTo(m_ollie.position);
-                bool chargeLine = distance >= m_chargeDistance.x && !NavMesh.Raycast(transform.position, m_ollie.position, out _, NavMesh.AllAreas);
-                if (chargeLine && (Random.value < 0.5f || !sight)) { m_move = Move.Charge; yield return Charge(true); yield break; }
-                if (sight) { m_move = Move.Throw; yield return Throw(true); yield break; }
-                Debug.Log($"[BossMoveset] combo skipped: no clear line to Ollie ({distance:0.0} m)", this);
-            }
             End();
         }
 
         // Lanza lanzada: aim line on the floor, the aim locks, a copy of the spear flies straight.
-        IEnumerator Throw(bool combo)
+        IEnumerator Throw()
         {
             Stop();
-            float windup = Windup(m_throwWindup) * (combo ? 0.7f : 1f);
+            float windup = Windup(m_throwWindup);
             Vector3 aim = DirTo(m_ollie.position);
             if (m_rig) m_rig.Perform(m_rig.AttackState, windup + 1f, 0f, 0f);
             Sound(SoundIds.EnemyAlert, 0.8f);
@@ -260,6 +192,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
                 yield return null;
             }
             m_telegraph.Hide(); Flash(-1f);
+            m_exposed = true; // Out of guard
             if (m_rig) m_rig.SetMoveSpeed(1.8f);
             Sound(SoundIds.PenShot, 0.55f);
             StartCoroutine(FlySpear(transform.position + aim * 0.8f + Vector3.up * 1.1f, aim));
@@ -269,10 +202,10 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         }
 
         // Embestida: wide line on the floor, then a straight charge; into a wall = dizzy.
-        IEnumerator Charge(bool combo)
+        IEnumerator Charge()
         {
             Stop();
-            float windup = Windup(m_chargeWindup) * (combo ? 0.75f : 1f);
+            float windup = Windup(m_chargeWindup);
             Vector3 aim = DirTo(m_ollie.position);
             if (m_rig) m_rig.Perform(m_rig.AttackState, windup + 0.2f, 0f, 0f);
             Sound(SoundIds.EnemyAlert, 0.6f);
@@ -288,6 +221,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
                 yield return null;
             }
             m_telegraph.Hide(); Flash(-1f);
+            m_exposed = true; // Out of guard
             if (m_rig) m_rig.Perform(m_rig.WalkState, 3f, 3f);
             Sound(SoundIds.BossDash, 1f); // The charge starts (09/12)
             bool hit = false; float travelled = 0f;
@@ -318,18 +252,6 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             End();
         }
 
-        // Between phases: call pose, camera shake, Ollie pushed back (the guards come from BossReplacement).
-        IEnumerator Roar()
-        {
-            Stop();
-            if (m_rig) m_rig.Perform(m_rig.CallState, m_roarTime, 1f);
-            if (GameFeelDirector.Instance) GameFeelDirector.Instance.BossRoar(transform.position);
-            Vector3 to = Flat(m_ollie.position - transform.position);
-            if (to.magnitude <= m_roarPushRadius) StartCoroutine(Push(to.sqrMagnitude > 0.01f ? to.normalized : -transform.forward, m_roarPush));
-            yield return new WaitForSeconds(m_roarTime);
-            End();
-        }
-
         // ---------- Spear ----------
 
         IEnumerator FlySpear(Vector3 start, Vector3 aim)
@@ -341,7 +263,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             if (cam) // Faces the camera like every drawing, tip along the throw as seen on screen
             {
                 float screenAngle = Mathf.Atan2(Vector3.Dot(aim, cam.transform.right), Vector3.Dot(aim, cam.transform.up)) * Mathf.Rad2Deg; // Clockwise from screen up
-                go.transform.rotation = cam.transform.rotation * Quaternion.Euler(0f, 0f, -(screenAngle - m_spearSpriteAngle));
+                go.transform.rotation = cam.transform.rotation * Quaternion.Euler(0f, 0f, -screenAngle); // 08/12: the spear is drawn straight up in the rig (it flew turned 45 degrees)
             }
             if (m_spearSprite)
             {
@@ -379,8 +301,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 
         void End()
         {
-            m_move = Move.None; m_moveRoutine = null;
-            m_nextDecision = Time.time + 0.15f; // A breath before the next decision
+            m_move = Move.None; m_moveRoutine = null; m_exposed = false;
             if (m_agent && m_agent.isOnNavMesh) m_agent.isStopped = false;
         }
 
@@ -499,7 +420,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         // ---------- Floor warning ----------
 
         // A flat mesh on the floor (Sprites/Default: unlit, transparent, vertex colours): a faint full shape and a stronger part that fills up.
-        class Telegraph
+        internal class Telegraph
         {
             readonly GameObject m_go; readonly Mesh m_mesh; readonly MeshRenderer m_renderer; readonly float m_y;
             readonly List<Vector3> m_v = new List<Vector3>(); readonly List<Color> m_c = new List<Color>(); readonly List<int> m_t = new List<int>();
