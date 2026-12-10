@@ -105,6 +105,7 @@ namespace LastFrame.UI
                     frames[i].illustration;
 
                 LastFrame.GameFeel.UIJuice.SetText(storyText, Subtitle(frames[i].narrative)); // Styled subtitle (05/12)
+                if (!string.IsNullOrEmpty(frames[i].narrative) && LastFrame.Audio.GameAudio.Instance) LastFrame.Audio.GameAudio.Instance.Play(LastFrame.Audio.SoundIds.NextText); // Next text sound (09/12)
 
                 yield return Fade(0f, 1f);
 
