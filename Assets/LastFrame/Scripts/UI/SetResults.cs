@@ -39,14 +39,13 @@ namespace LastFrame.UI // UI scripts of Last Frame
             var stats = Object.FindAnyObjectByType<GameOverSequence>(); // What happened in the set
             if (!panel || !stats) yield break; // Old flow
             string scene = SceneManager.GetActiveScene().name; // This set
-            bool erasedCounts = scene != SetFlow.FirstSet && scene != SetFlow.LastSet; // The tutorial teaches to erase, and the boss gate asks for every guard
+            bool erasedCounts = scene != SetFlow.FirstSet; // The tutorial teaches to erase (10/12: the boss gate opens with floor buttons now, so set 5 counts too)
             string rank = Rank(stats.TimesDetected, stats.EnemiesErased, stats.HeartsLost, erasedCounts, out string line); // S..D
             float timeScale = Time.timeScale; Time.timeScale = 0f; // Nobody moves while the results are on
             var show = panel.PlaySet(Title(scene), stats.TimeInSet, stats.TimesDetected, stats.EnemiesErased, stats.HeartsLost, erasedCounts, rank, line); // One by one
             while (show.MoveNext()) { Time.timeScale = 0f; yield return show.Current; } // A cinematic that ends now must not wake the set up
             int left = SetFlow.RetriesLeft; // Retries of this set
-            panel.SetHint(left > 0 ? $"Te {(left == 1 ? "queda" : "quedan")} <color=#F2C14E>{left}</color> {(left == 1 ? "reintento" : "reintentos")} en este set" : "Ya no te quedan reintentos en este set", 178f); // GDD: 2 per set (retrying spends one)
-            var buttons = RetryChoiceUI.ShowOn(panel.Card, left > 0, 110f); // Under the hint
+            var buttons = RetryChoiceUI.ShowOn(panel.Card, left, 110f); // 10/12: the retries left go on the button, no extra line (GDD: 2 per set, retrying spends one)
             if (buttons) { while (!buttons.Decided) { Time.timeScale = 0f; yield return null; } choice.Retry = buttons.WantsRetry && left > 0; buttons.Clear(); } // Waits (time scale 0)
             else { while (!AnyKey()) { Time.timeScale = 0f; yield return null; } } // No HUD buttons: any key continues
             panel.SetHint("", 120f); // Back where the game over expects it
