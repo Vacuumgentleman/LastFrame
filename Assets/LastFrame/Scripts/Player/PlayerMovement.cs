@@ -21,6 +21,14 @@ namespace LastFrame.Player // Player scripts of Last Frame
         [SerializeField] float m_speedChangeRate = 10f; // How fast speed reaches its target
         [SerializeField] float m_rotationSmoothTime = 0.1f; // Turn smoothing time in seconds
 
+        [Header("Stamina (10/12)")] // Inspector group title
+        [Tooltip("Seconds Ollie can run from full.")]
+        [SerializeField] float m_staminaRunSeconds = 4f; // Full to empty while running
+        [Tooltip("Seconds to fill up again while walking, crouching or standing still.")]
+        [SerializeField] float m_staminaRefillSeconds = 2.5f; // Empty to full
+        [Tooltip("When it runs out she cannot run until it is back to this much (0-1).")]
+        [SerializeField, Range(0f, 1f)] float m_staminaRecoverAt = 0.35f; // Tired until here
+
         [Header("Gravity")] // Inspector group title
         [SerializeField] float m_gravity = -15f; // Gravity applied every frame
 
@@ -55,6 +63,10 @@ namespace LastFrame.Player // Player scripts of Last Frame
 
         public bool IsCrouching { get; private set; } // True while crouching
         public bool IsRunning { get; private set; } // True while running and moving
+        /// <summary>Run stamina, 0 (empty) to 1 (full).</summary>
+        public float Stamina01 { get; private set; } = 1f; // HUD ring around the stealth eye
+        /// <summary>True after running out, until enough stamina comes back.</summary>
+        public bool IsTired { get; private set; } // Cannot run
         public bool IsMoving { get; private set; } // True when there is movement input
         public bool IsGrounded => m_controller.isGrounded; // True when touching the ground
         public float CurrentSpeed => m_speed; // Current horizontal speed for other scripts
@@ -101,7 +113,7 @@ namespace LastFrame.Player // Player scripts of Last Frame
             bool held = m_input.CrouchMode == CrouchMode.Hold && m_input.CrouchHeld; // Space/gamepad held in Hold mode
             bool wantsCrouch = held || m_crouchToggled; // Either one keeps her down
 
-            if (m_input.SprintHeld && m_input.Move != Vector2.zero) { wantsCrouch = false; m_crouchToggled = false; } // Running stands Ollie up and unlocks the toggle (same as before)
+            if (m_input.SprintHeld && !IsTired && m_input.Move != Vector2.zero) { wantsCrouch = false; m_crouchToggled = false; } // Running stands Ollie up and unlocks the toggle (same as before; tired she cannot run, so she stays down)
 
             if (!wantsCrouch && IsCrouching && IsCeilingBlocked()) wantsCrouch = true; // Stay crouched under a low obstacle
 
@@ -136,12 +148,22 @@ namespace LastFrame.Player // Player scripts of Last Frame
             m_controller.center = Vector3.Lerp(m_controller.center, IsCrouching ? m_crouchCenter : m_standCenter, t); // Center
         }
 
+        // Drains stamina while running and refills it otherwise; empty = tired until it is back to m_staminaRecoverAt.
+        void UpdateStamina()
+        {
+            if (IsRunning) Stamina01 = Mathf.Max(0f, Stamina01 - Time.deltaTime / Mathf.Max(0.1f, m_staminaRunSeconds)); // Spend
+            else Stamina01 = Mathf.Min(1f, Stamina01 + Time.deltaTime / Mathf.Max(0.1f, m_staminaRefillSeconds)); // Recover
+            if (Stamina01 <= 0f) { IsTired = true; IsRunning = false; } // Out of breath
+            else if (IsTired && Stamina01 >= m_staminaRecoverAt) IsTired = false; // Can run again
+        }
+
         // Moves and rotates Ollie relative to the camera and applies gravity.
         void Move()
         {
             Vector2 input = m_input.Move; // Movement input this frame
             IsMoving = input.sqrMagnitude > 0.01f; // Ignore tiny stick drift
-            IsRunning = IsMoving && m_input.SprintHeld && !IsCrouching; // Run only when moving and standing
+            IsRunning = IsMoving && m_input.SprintHeld && !IsCrouching && !IsTired; // Run only when moving, standing and not out of breath
+            UpdateStamina(); // 10/12: running tires her
 
             float targetSpeed = !IsMoving ? 0f : IsRunning ? m_runSpeed : IsCrouching ? m_crouchSpeed : m_walkSpeed; // Pick speed for the state
             targetSpeed *= SpeedMultiplier; // Bleeding or other slow downs

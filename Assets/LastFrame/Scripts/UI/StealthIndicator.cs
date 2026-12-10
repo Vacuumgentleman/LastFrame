@@ -41,6 +41,7 @@ namespace LastFrame.UI
         {
             if (m_stealth == null) m_stealth = GetComponentInParent<Stealth>();
             DrawOnTop(); // Never hidden inside the furniture
+            gameObject.AddComponent<StaminaRing>().Init(m_icon, m_onTop); // 10/12: run stamina around the eye
         }
 
         // The eye leans back with the sprite, so it sank into props and walls north of Ollie (08/12): its own material ignores depth.
