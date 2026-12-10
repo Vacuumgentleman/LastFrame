@@ -53,6 +53,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         float m_oneShotEnd; // When the attack / call ends
         float m_deathAt = -1f; // When the death clip started
         Color m_extraTint = Color.white; // Hurt / stunned tint from the boss
+        float m_fade = 1f; // 1 = solid, 0 = gone (it comes undone at the end)
         Color m_flash = Color.white; // Wind-up warning flash from BossMoveset (white = none)
         float m_oneShotSpeed = 1f; // Clip speed while a scripted move plays (0 = hold the pose)
         float m_scriptedEnd; // When a BossMoveset move stops driving the rig
@@ -62,6 +63,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         public string CallState => m_call;
         public string StunnedState => m_stunned;
         public string WalkState => m_walk;
+        public string DeathState => m_death;
 
         /// <summary>05/12: true once the auto-fit (height, feet on the floor) has run. BossEntrance waits for it before hiding the boss.</summary>
         public bool IsFitted => !m_autoFit || m_fitFrames < 0;
@@ -105,6 +107,9 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
 
         /// <summary>Hurt / stunned colour from BossReplacement (white = none).</summary>
         public void SetTint(Color tint) { m_extraTint = tint; }
+
+        /// <summary>How solid the drawing is (1 = normal, 0 = gone). Kept after it is beaten.</summary>
+        public void SetFade(float alpha) { m_fade = Mathf.Clamp01(alpha); ApplyTint(m_boss && m_boss.State == EnemyState.Dead ? m_deadTint : Color.white, true); }
 
         /// <summary>Wind-up warning flash from the moveset (white = none). Multiplied with the other tints.</summary>
         public void SetFlash(Color flash) { m_flash = flash; }
@@ -226,7 +231,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         {
             Color tint = ignoreExtra ? stateTint : stateTint * m_extraTint;
             for (int i = 0; i < m_parts.Length; i++)
-                if (m_parts[i]) { Color c = m_baseColors[i] * tint; c.a = m_baseColors[i].a; if (m_parts[i].color != c) m_parts[i].color = c; }
+                if (m_parts[i]) { Color c = m_baseColors[i] * tint; c.a = m_baseColors[i].a * m_fade; if (m_parts[i].color != c) m_parts[i].color = c; }
         }
     }
 }
