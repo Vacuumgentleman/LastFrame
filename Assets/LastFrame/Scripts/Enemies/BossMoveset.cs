@@ -164,7 +164,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_telegraph.Hide(); Flash(-1f);
             m_exposed = true; // Out of guard
             if (m_rig) m_rig.SetMoveSpeed(1.8f); // Swing
-            Sound(SoundIds.CorrectorSwing, 0.7f);
+            if (GameAudio.Instance && GameAudio.Instance.Has(SoundIds.BossAttack)) Sound(SoundIds.BossAttack, 1f); else Sound(SoundIds.CorrectorSwing, 0.7f); // Its own spear sound (09/12)
             yield return new WaitForSeconds(0.12f); // Spear reaches the arc
             Vector3 to = Flat(m_ollie.position - transform.position);
             if (to.magnitude <= m_sweepRange && Vector3.Angle(aim, to) <= m_sweepAngle * 0.5f) HitOllie(to.normalized, m_sweepKnockback);
@@ -223,6 +223,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_telegraph.Hide(); Flash(-1f);
             m_exposed = true; // Out of guard
             if (m_rig) m_rig.Perform(m_rig.WalkState, 3f, 3f);
+            Sound(SoundIds.BossDash, 1f); // The charge starts (09/12)
             bool hit = false; float travelled = 0f;
             while (travelled < length - 0.05f)
             {

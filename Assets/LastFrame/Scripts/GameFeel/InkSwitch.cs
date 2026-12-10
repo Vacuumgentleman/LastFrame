@@ -137,6 +137,8 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         // The alarm rings a few times at full volume, wherever Ollie is (the distance fade made it almost silent).
         System.Collections.IEnumerator Ring()
         {
+            var audio = LastFrame.Audio.GameAudio.Instance;
+            if (audio && audio.Has(LastFrame.Audio.SoundIds.SetAlarm)) { audio.Play(LastFrame.Audio.SoundIds.SetAlarm, null, m_alarmVolume, 1f); yield break; } // 09/12: a real alarm bell, played once (it is long)
             for (int i = 0; i < m_alarmRings; i++)
             {
                 if (LastFrame.Audio.GameAudio.Instance) LastFrame.Audio.GameAudio.Instance.Play(LastFrame.Audio.SoundIds.CamAlarm, null, m_alarmVolume, 1f);
