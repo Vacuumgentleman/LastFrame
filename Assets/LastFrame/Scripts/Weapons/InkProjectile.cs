@@ -28,6 +28,44 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
         Transform m_homingTarget; // Enemy it curves toward
         Vector3 m_lastVelocity; // Flight direction before the impact (10/12: splash and stain)
 
+        [Header("Look (10/12: a drop of ink, not a ball)")]
+        [SerializeField] Color m_inkColor = new Color(0.36f, 0.1f, 0.58f); // Same purple as the ink pots and the stains
+        [SerializeField] Vector3 m_dropShape = new Vector3(0.8f, 0.8f, 1.7f); // Stretched along the flight
+        [SerializeField] float m_trailTime = 0.16f; // Seconds of tail
+        Transform m_head; TrailRenderer m_trail; // Drawn drop and its tail
+        static Material s_headMaterial; // Purple copy of MAT_InkDrop
+
+        // Forgets the copy (domain reload off).
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() { s_headMaterial = null; }
+
+        // Builds the drop look: the ball is hidden, a stretched copy points where it flies and leaves a tapering tail.
+        protected override void Awake()
+        {
+            base.Awake(); // Rigidbody
+            var ball = GetComponent<MeshRenderer>(); var mesh = GetComponent<MeshFilter>(); // Old look
+            if (!ball || !mesh) return; // Nothing to reshape
+            m_head = new GameObject("Gota").transform; m_head.SetParent(transform, false); m_head.localScale = m_dropShape; // Teardrop-ish
+            var headRenderer = m_head.gameObject.AddComponent<MeshRenderer>(); m_head.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh.sharedMesh; // Same sphere
+            if (!s_headMaterial) { s_headMaterial = new Material(ball.sharedMaterial) { name = "InkDrop purple (auto)" }; s_headMaterial.SetColor("_BaseColor", m_inkColor); } // One shared copy in purple
+            headRenderer.sharedMaterial = s_headMaterial; headRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; // Look
+            ball.enabled = false; // The collider stays round
+            var tail = new GameObject("Estela").transform; tail.SetParent(transform, false); // Own object: it stays a moment after the hit
+            m_trail = tail.gameObject.AddComponent<TrailRenderer>(); // Tail (width is in world units)
+            m_trail.time = m_trailTime; m_trail.minVertexDistance = 0.04f; m_trail.numCapVertices = 2; // Smooth
+            m_trail.widthCurve = new AnimationCurve(new Keyframe(0f, transform.localScale.x * 0.8f), new Keyframe(1f, 0f)); // Thin out
+            var shader = Shader.Find("Sprites/Default"); if (shader) m_trail.sharedMaterial = new Material(shader) { name = "InkTrail (auto)" }; // Plain colour
+            var fade = new Gradient(); fade.SetKeys(new[] { new GradientColorKey(m_inkColor, 0f), new GradientColorKey(m_inkColor * 1.4f, 1f) }, new[] { new GradientAlphaKey(0.95f, 0f), new GradientAlphaKey(0f, 1f) }); // Fades
+            m_trail.colorGradient = fade; m_trail.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; // Look
+        }
+
+        // The drop points where it flies.
+        void LateUpdate()
+        {
+            if (!m_head || !Body) return; // No look
+            Vector3 v = Body.linearVelocity; if (v.sqrMagnitude > 0.01f) m_head.rotation = Quaternion.LookRotation(v); // Along the flight
+        }
+
         // Generous hitbox and a gentle curve toward the enemy she aimed at.
         void FixedUpdate()
         {
@@ -90,6 +128,7 @@ namespace LastFrame.Weapons // Weapon scripts of Last Frame
             NoiseEvents.Emit(point, m_impactNoiseRadius, NoiseSource.InkImpact); // Enemies near the impact go to this exact point
             NoiseRingFlash.Spawn(point, m_impactNoiseRadius); // Debug ring on the floor (if enabled)
 
+            if (m_trail) { m_trail.transform.SetParent(null, true); m_trail.emitting = false; m_trail.autodestruct = true; } // The tail fades by itself
             Destroy(gameObject); // The drop is used up
         }
 
