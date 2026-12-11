@@ -110,7 +110,6 @@ namespace LastFrame.Level // Level pieces of Last Frame
             }
             if (m_hinge) m_hinge.localRotation = hingeStart * Quaternion.Euler(0f, m_swingAngle, 0f);
             if (GameFeelDirector.Instance) GameFeelDirector.Instance.BossImpact(transform.position, true);
-            FeelPopups.Show("<bounce>¡ABIERTA!</bounce>", front + PopupOffset(0), m_openColor, 1.4f, 1.8f);
             IsOpen = true;
             if (director)
             {
