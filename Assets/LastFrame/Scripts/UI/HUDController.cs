@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using LastFrame.Weapons;
+using LastFrame.GameFeel;
 using TMPro;
 using UnityEngine;
 
@@ -91,14 +93,39 @@ namespace LastFrame.UI
         HUDPulse m_ammoPulse;
         [SerializeField] private HUDPulse m_filmPulse;
 
+        [Header("Film Counter Visibility")]
+        [SerializeField] CanvasGroup m_filmCanvasGroup;
+        [SerializeField, Min(0f)] float m_filmSlideIn = 0.35f;
+        [SerializeField, Min(0f)] float m_filmVisibleTime = 3f;
+        [SerializeField, Min(0f)] float m_filmSlideOut = 0.45f;
+        Coroutine m_filmRoutine;
+        RectTransform m_filmPanel;
+        Vector2 m_filmHome;
+        bool m_filmHidden = true;
+
+        Vector2 FilmHiddenPosition()
+        {
+            var parent = m_filmPanel.parent as RectTransform;
+            if (!parent) return m_filmHome + Vector2.right * 2000f;
+            var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(parent, m_filmPanel);
+            float homeLeft = bounds.min.x + m_filmHome.x - m_filmPanel.anchoredPosition.x;
+            return m_filmHome + Vector2.right * Mathf.Max(0f, parent.rect.xMax - homeLeft + 32f);
+        }
+
         void Awake()
         {
+            if (m_filmCanvasGroup)
+            {
+                m_filmPanel = m_filmCanvasGroup.transform as RectTransform;
+                if (m_filmPanel) m_filmHome = m_filmPanel.anchoredPosition;
+                m_filmCanvasGroup.alpha = 0f;
+            }
             Health = m_maxHealth;
             Ammo = m_maxAmmo;
 
             if (m_healthIcon) m_healthPulse = m_healthIcon.GetComponent<HUDPulse>();
             if (m_ammoIcon) m_ammoPulse = m_ammoIcon.GetComponent<HUDPulse>();
-            
+
         }
 
         void OnEnable()
@@ -115,6 +142,15 @@ namespace LastFrame.UI
 
         void OnDisable()
         {
+            if (m_filmRoutine != null)
+            {
+                StopCoroutine(m_filmRoutine);
+                m_filmRoutine = null;
+            }
+            if (m_filmPanel) m_filmPanel.anchoredPosition = FilmHiddenPosition();
+            m_filmHidden = true;
+            if (m_filmCanvasGroup) m_filmCanvasGroup.alpha = 0f;
+            RefreshFilms();
             if (m_weaponSwitcher)
                 m_weaponSwitcher.OnWeaponChanged -= HandleWeaponChanged;
         }
@@ -140,6 +176,11 @@ namespace LastFrame.UI
             RefreshMelee();
             RefreshWeapon();
             RefreshFilms();
+            if (m_filmPanel)
+            {
+                Canvas.ForceUpdateCanvases();
+                m_filmPanel.anchoredPosition = FilmHiddenPosition();
+            }
         }
 
         void Update()
@@ -198,8 +239,61 @@ namespace LastFrame.UI
                 CollectedFilms + _amount, 0, m_totalFilms
             );
 
+            if (CollectedFilms > previous && m_filmPanel && isActiveAndEnabled)
+            {
+                if (m_filmRoutine != null) StopCoroutine(m_filmRoutine);
+                if (m_filmHidden && m_levelLabel)
+                    m_levelLabel.text = $"{previous}/{m_totalFilms}";
+                m_filmRoutine = StartCoroutine(ShowFilmCounter());
+            }
+            else
+            {
+                RefreshFilms();
+                if (CollectedFilms > previous && m_filmPulse) m_filmPulse.Play();
+            }
+        }
+
+        IEnumerator ShowFilmCounter()
+        {
+            // Allow all tape event listeners to queue their cinematics first.
+            yield return null;
+            while (CinematicDirector.IsPlaying) yield return null;
+
+            if (m_filmHidden)
+                m_filmPanel.anchoredPosition = FilmHiddenPosition();
+            m_filmCanvasGroup.alpha = 1f;
+            m_filmHidden = false;
+            yield return SlideFilmCounter(m_filmHome, m_filmSlideIn);
             RefreshFilms();
-            if (CollectedFilms > previous && m_filmPulse) m_filmPulse.Play();
+            if (m_filmPulse) m_filmPulse.Play();
+
+            float visible = 0f;
+            while (visible < m_filmVisibleTime)
+            {
+                if (!CinematicDirector.IsPlaying) visible += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            yield return SlideFilmCounter(FilmHiddenPosition(), m_filmSlideOut);
+            m_filmCanvasGroup.alpha = 0f; // Already offscreen; prevents resize flashes.
+            m_filmHidden = true;
+            m_filmRoutine = null;
+        }
+
+        IEnumerator SlideFilmCounter(Vector2 target, float duration)
+        {
+            Vector2 initial = m_filmPanel.anchoredPosition;
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                if (!CinematicDirector.IsPlaying)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                    float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
+                    m_filmPanel.anchoredPosition = Vector2.Lerp(initial, target, t);
+                }
+                yield return null;
+            }
+            m_filmPanel.anchoredPosition = target;
         }
 
         void RefreshFilms()

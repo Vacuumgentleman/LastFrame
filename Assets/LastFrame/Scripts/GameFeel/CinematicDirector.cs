@@ -54,6 +54,12 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         RectTransform m_barTop, m_barBottom; // Letterbox
         CanvasGroup m_splashGroup; // Splash card
         TextAnimator_TMP m_splashTitle, m_splashSubtitle; // Splash texts
+        [Header("Weapon notification")]
+        [SerializeField] Sprite m_correctorIcon;
+        [SerializeField] Sprite m_penIcon;
+        CanvasGroup m_unlockGroup;
+        Image m_unlockIcon;
+        TextAnimator_TMP m_unlockTitle, m_unlockSubtitle;
         CanvasGroup m_captionGroup; // Caption box
         TextAnimator_TMP m_caption; // Caption text
         CanvasGroup m_fade; // Black screen between sets
@@ -118,6 +124,51 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             yield return Hold(hold); // Read it
             yield return Fade(m_splashGroup, 1f, 0f, 0.25f); // Fade out
             m_splashGroup.gameObject.SetActive(false); // Hide
+        }
+
+        // Presentation only: the tutorial still owns the unlock sequence and its timing.
+        public IEnumerator WeaponSplash(bool corrector, string title, string subtitle, float hold)
+        {
+            m_unlockIcon.sprite = corrector ? m_correctorIcon : m_penIcon;
+            m_unlockIcon.enabled = m_unlockIcon.sprite != null;
+            m_unlockTitle.SetText(title);
+            m_unlockSubtitle.SetText(subtitle ?? "");
+            m_unlockGroup.gameObject.SetActive(true);
+            m_unlockGroup.alpha = 1f;
+            float start = Time.unscaledTime;
+            while (Time.unscaledTime - start < hold)
+            {
+                float elapsed = Time.unscaledTime - start;
+                m_unlockGroup.alpha = Mathf.Clamp01(elapsed / 0.18f);
+                if (elapsed > 0.45f && SkipPressed()) break;
+                yield return null;
+            }
+            yield return Fade(m_unlockGroup, m_unlockGroup.alpha, 0f, 0.25f);
+            m_unlockGroup.gameObject.SetActive(false);
+        }
+
+        void BuildWeaponNotification(RectTransform parent)
+        {
+            var panel = Panel(parent, "Weapon Unlock", new Vector2(1f, m_letterbox), new Vector2(1f, m_letterbox), new Color(0.07f, 0.05f, 0.1f, 0.95f));
+            panel.pivot = new Vector2(1f, 0f);
+            panel.sizeDelta = new Vector2(690f, 190f);
+            panel.anchoredPosition = new Vector2(-36f, 24f);
+            var bg = panel.GetComponent<Image>();
+            var sprite = Resources.Load<Sprite>("Notifications/UI_UnlockPanel");
+            if (sprite) { bg.sprite = sprite; bg.color = Color.white; bg.type = sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple; bg.pixelsPerUnitMultiplier = 3f; }
+            m_unlockGroup = panel.gameObject.AddComponent<CanvasGroup>();
+            m_unlockGroup.blocksRaycasts = false;
+            var icon = Panel(panel, "Weapon Icon", new Vector2(0.04f, 0.15f), new Vector2(0.23f, 0.85f), Color.white);
+            m_unlockIcon = icon.GetComponent<Image>();
+            m_unlockIcon.preserveAspect = true;
+            var divider = Panel(panel, "Divider", new Vector2(0.25f, 0.19f), new Vector2(0.254f, 0.81f), new Color32(226, 189, 115, 255));
+            m_unlockTitle = Label(panel, "Title", 38, new Vector2(0.28f, 0.49f), new Vector2(0.95f, 0.88f), new Color32(226, 189, 115, 255));
+            m_unlockSubtitle = Label(panel, "Subtitle", 30, new Vector2(0.28f, 0.12f), new Vector2(0.95f, 0.49f), new Color32(241, 223, 192, 255));
+            var title = m_unlockTitle.GetComponent<TMP_Text>();
+            title.enableAutoSizing = true; title.fontSizeMin = 26f; title.fontSizeMax = 38f;
+            var subtitle = m_unlockSubtitle.GetComponent<TMP_Text>();
+            subtitle.enableAutoSizing = true; subtitle.fontSizeMin = 22f; subtitle.fontSizeMax = 30f;
+            panel.gameObject.SetActive(false);
         }
 
         /// <summary>Memory picture of a tape (05/12): the film frame fills the middle of the screen, title above, tape number below.</summary>
@@ -476,10 +527,19 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             splash.gameObject.SetActive(false);
 
             // Caption box above the bottom bar.
-            var caption = Panel(canvasGo.transform, "Caption", new Vector2(0.2f, 0.13f), new Vector2(0.8f, 0.29f), new Color(0.07f, 0.05f, 0.1f, 0.82f));
+            var caption = Panel(canvasGo.transform, "Caption", new Vector2(0.21f, 0.13f), new Vector2(0.79f, 0.30f), new Color(0.07f, 0.05f, 0.1f, 0.82f));
+            var captionBg = caption.GetComponent<Image>();
+            var captionSprite = Resources.Load<Sprite>("Notifications/UI_HintPanel");
+            if (captionSprite)
+            {
+                captionBg.sprite = captionSprite;
+                captionBg.color = Color.white;
+                captionBg.type = captionSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                captionBg.pixelsPerUnitMultiplier = 3f;
+            }
             m_captionGroup = caption.gameObject.AddComponent<CanvasGroup>();
             m_captionGroup.blocksRaycasts = false;
-            m_caption = Label(caption, "Text", 46, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.95f), Color.white);
+            m_caption = Label(caption, "Text", 46, new Vector2(0.06f, 0.14f), new Vector2(0.94f, 0.86f), new Color32(241, 223, 192, 255));
             var words = m_caption.GetComponent<TMP_Text>(); words.wordSpacing = 18f; words.characterSpacing = 1f; // The letters of this font are wide: the words ran together
             words.enableAutoSizing = true; words.fontSizeMin = 30f; words.fontSizeMax = 46f; // Long lines never leave the box
             var hint = Panel(canvasGo.transform, "Continue Hint", new Vector2(0.2f, 0.015f), new Vector2(0.8f, 0.1f), Color.clear); // In the bottom black bar
@@ -497,6 +557,8 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
             slide.Timing.TimescaleMode = TimescaleModes.Unscaled;
             m_captionIn.Initialization();
             caption.gameObject.SetActive(false);
+
+            BuildWeaponNotification((RectTransform)canvasGo.transform);
 
             // Black screen for set transitions (on top of everything).
             var fadePanel = Panel(canvasGo.transform, "Fade", Vector2.zero, Vector2.one, Color.black);

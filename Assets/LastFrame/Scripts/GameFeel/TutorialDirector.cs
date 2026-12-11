@@ -89,7 +89,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         IEnumerator CorrectorSequence()
         {
             var cine = CinematicDirector.Instance; // Building blocks
-            yield return cine.Splash("<bounce>¡Corrector desbloqueado!</bounce>", "Borra a los enemigos... por la espalda", 2f); // Card
+            yield return cine.WeaponSplash(true, "<bounce>¡Corrector desbloqueado!</bounce>", "Borra a los enemigos... por la espalda", 2f); // Card
             if (m_stealthTarget)
             {
                 Transform t = m_stealthTarget.transform; // The guard
@@ -110,7 +110,7 @@ namespace LastFrame.GameFeel // Game feel (Feel) of Last Frame
         IEnumerator PenSequence()
         {
             var cine = CinematicDirector.Instance; // Building blocks
-            yield return cine.Splash("<bounce>¡Pluma desbloqueada!</bounce>", "Clic izquierdo dispara tinta · <wave>Q</wave> cambia de arma", 2.4f); // Card
+            yield return cine.WeaponSplash(false, "<bounce>¡Pluma desbloqueada!</bounce>", "Clic izquierdo dispara tinta · <wave>Q</wave> cambia de arma", 2.4f); // Card
             cine.ShowCaption("La tinta se acaba: busca <wave>tinteros</wave> en el set"); // Ammo
             yield return cine.Hold(2.2f);
             cine.HideCaption();

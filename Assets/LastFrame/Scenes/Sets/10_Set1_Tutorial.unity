@@ -32225,6 +32225,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2010077135}
     m_Modifications:
+    - target: {fileID: 409965548992961488, guid: 08a5051049e4bc54191c07c5b6ada3e4, type: 3}
+      propertyPath: m_penIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: bf53809b108a1b049916a35a7756b5ce, type: 3}
+    - target: {fileID: 409965548992961488, guid: 08a5051049e4bc54191c07c5b6ada3e4, type: 3}
+      propertyPath: m_correctorIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: f83f06f92258d934dac4e0ac853b6eb7, type: 3}
     - target: {fileID: 3568992221078869391, guid: 08a5051049e4bc54191c07c5b6ada3e4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -37588,6 +37596,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7722914744166764286, guid: f4930fadf8d2422448801e1b710d911b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5278831801274005969, guid: f4930fadf8d2422448801e1b710d911b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2036715843}
   m_SourcePrefab: {fileID: 100100000, guid: f4930fadf8d2422448801e1b710d911b, type: 3}
 --- !u!4 &1057479097 stripped
 Transform:
@@ -74045,6 +74056,40 @@ Transform:
   - {fileID: 1609962689}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2036715840 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5278831801274005969, guid: f4930fadf8d2422448801e1b710d911b, type: 3}
+  m_PrefabInstance: {fileID: 1057479096}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2036715843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036715840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &2036832452
 GameObject:
   m_ObjectHideFlags: 0
@@ -75427,6 +75472,40 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2072471591}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2074001430 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4363043181299994562, guid: 7562e0992c70309458c97064d7f3e146, type: 3}
+  m_PrefabInstance: {fileID: 2122342161}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2074001433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2074001430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &2074639834
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77042,6 +77121,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7722914744166764286, guid: 7562e0992c70309458c97064d7f3e146, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4363043181299994562, guid: 7562e0992c70309458c97064d7f3e146, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2074001433}
   m_SourcePrefab: {fileID: 100100000, guid: 7562e0992c70309458c97064d7f3e146, type: 3}
 --- !u!4 &2122342162 stripped
 Transform:
