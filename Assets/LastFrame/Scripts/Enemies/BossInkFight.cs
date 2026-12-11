@@ -35,7 +35,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         const float k_popupHeight = 4.6f; // Words over its head
         const int k_copies = 4; // False ones in act 2 (five in total)
         const int k_undos = 1; // Hits it undoes in act 1
-        const float k_inkRespawn = 15f; // Seconds before an arena ink pot comes back (09/12: at 6 s ink never ran out)
+        const float k_inkRespawn = 20f; // Seconds before an arena ink pot comes back (10/12: raised from 15 s to 20 s)
         const string k_arenaInkPrefab = "Level/PF_TinterosArenaSet5"; // Resources: editable arena ink pot layout
         const float k_glitchEvery = 6f; // Act 1, after the undo: seconds between jumps
         const float k_dark = 0.03f; static readonly Color k_darkAmbient = new Color(0.13f, 0.13f, 0.2f); // Lights out
