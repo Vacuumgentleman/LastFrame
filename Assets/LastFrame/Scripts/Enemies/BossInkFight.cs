@@ -35,7 +35,8 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         const float k_popupHeight = 4.6f; // Words over its head
         const int k_copies = 4; // False ones in act 2 (five in total)
         const int k_undos = 1; // Hits it undoes in act 1
-        const float k_inkRespawn = 15f; // Seconds before an arena ink pot comes back (09/12: at 6 s ink never ran out)
+        const float k_inkRespawn = 20f; // Seconds before an arena ink pot comes back (10/12: raised from 15 s to 20 s)
+        const string k_arenaInkPrefab = "Level/PF_TinterosArenaSet5"; // Resources: editable arena ink pot layout
         const float k_glitchEvery = 6f; // Act 1, after the undo: seconds between jumps
         const float k_dark = 0.03f; static readonly Color k_darkAmbient = new Color(0.13f, 0.13f, 0.2f); // Lights out
         static readonly Color k_bossColor = new Color(0.45f, 0.9f, 1f), k_ollieColor = new Color(1f, 0.72f, 0.38f), k_inkColor = new Color(0.55f, 0.75f, 1f); // Names and hints
@@ -102,7 +103,31 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_projectors = FindObjectsByType<BossProjector>(); // All of them
             System.Array.Sort(m_projectors, (a, b) => string.CompareOrdinal(a.name, b.name)); // Proyector 1, 2, 3, 4
             for (int i = 0; i < Lives && i < m_projectors.Length - 1; i++) m_projectors[i].ShowMemory(true); // Her memories are on screen until it takes them
-            var pot = FindAnyObjectByType<InkPickup>(FindObjectsInactive.Include); // Any ink pot of the set
+            SpawnArenaInkPots(); // Respawning ink pots inside the arena
+        }
+
+        // Uses manual ink pots inside the arena, or spawns the editable layout prefab (falling back to 3 fixed corners).
+        void SpawnArenaInkPots()
+        {
+            bool hasManualPots = false; // Any InkPickup placed inside the arena in Edit Mode
+            foreach (var existing in FindObjectsByType<InkPickup>(FindObjectsInactive.Include)) // Check existing scene pots
+            {
+                if (!InArena(existing.transform.position)) continue; // Outside the boss arena
+                existing.RespawnAfter = k_inkRespawn; // Arena pots come back
+                hasManualPots = true; // Respect manual placement
+            }
+            if (hasManualPots) return; // Already placed in the scene
+
+            var layout = Resources.Load<GameObject>(k_arenaInkPrefab); // PF_TinterosArenaSet5
+            if (layout) // Editable prefab layout exists
+            {
+                var group = Instantiate(layout, Vector3.zero, Quaternion.identity); // World-aligned root
+                group.name = "Tinteros de la arena (PF_TinterosArenaSet5)"; // Readable root
+                foreach (var p in group.GetComponentsInChildren<InkPickup>(true)) { p.RespawnAfter = k_inkRespawn; p.gameObject.SetActive(true); } // Respawn timer on each pot
+                return; // Done
+            }
+
+            var pot = FindAnyObjectByType<InkPickup>(FindObjectsInactive.Include); // Fallback: any ink pot of the set
             if (!pot) return; // None to copy
             foreach (var at in new[] { new Vector3(0f, 0f, 69f), new Vector3(-12f, 0f, 60f), new Vector3(11.5f, 0f, 60f) }) // Three corners
             {

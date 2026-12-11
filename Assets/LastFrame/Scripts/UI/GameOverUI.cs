@@ -94,6 +94,7 @@ namespace LastFrame.UI
             StyleForReading(); // 05/12, fifth pass
 
             LastFrame.GameFeel.UIJuice.ContinueHint(continueHint); // Readable footer (05/12)
+            RetryChoiceUI.HideButtons(transform); // Hide Edit Mode choice buttons until RetryChoiceUI shows them
 
             gameObject.SetActive(true);
             LastFrame.GameFeel.UIJuice.Pop(defeatTitle.transform, 1.25f, 0.45f); // Title stamps in (Feel)

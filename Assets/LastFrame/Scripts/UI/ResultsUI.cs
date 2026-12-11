@@ -13,10 +13,13 @@ namespace LastFrame.UI
         [SerializeField] private TMP_Text timeValue;
         [SerializeField] private TMP_Text detectionValue;
         [SerializeField] private TMP_Text enemiesValue;
+        [SerializeField] private TMP_Text heartsLabel; // Editable hearts label in prefab
+        [SerializeField] private TMP_Text heartsValue; // Editable hearts value in prefab
 
         [Header("Rank")]
         [SerializeField] private GameObject rankContainer;
         [SerializeField] private TMP_Text rankValue;
+        [SerializeField] private TMP_Text rankLine; // Editable rank subtitle in prefab
 
         [Header("Continue")]
         [SerializeField] private TMP_Text continueHint;
@@ -40,6 +43,7 @@ namespace LastFrame.UI
             rankContainer.SetActive(hasRank);
 
             LastFrame.GameFeel.UIJuice.ContinueHint(continueHint); // Readable footer (05/12)
+            RetryChoiceUI.HideButtons(Card); // Hide Edit Mode choice buttons in legacy Show
 
             gameObject.SetActive(true);
             LastFrame.GameFeel.UIJuice.Pop(timeValue.transform); LastFrame.GameFeel.UIJuice.Pop(detectionValue.transform); LastFrame.GameFeel.UIJuice.Pop(enemiesValue.transform); // Numbers stamp in (Feel)
@@ -55,8 +59,10 @@ namespace LastFrame.UI
 
         static readonly Color k_perfect = new Color(0.16f, 0.5f, 0.24f); // A perfect zero (green ink)
         Color m_valueColor; // Colour of the numbers in the prefab
+        bool m_hasValueColor; // Value colour cached once
 
-        TMP_Text m_heartsLabel, m_heartsValue, m_rankLine; // Made the first time
+        TMP_Text m_heartsLabel, m_heartsValue, m_rankLine; // Bound from prefab or spawned as fallback
+        bool m_usesPrefabLayout; // True when rows are laid out in Edit Mode
         float m_hintSize = -1f; // Footer size in the prefab
         bool m_skip; // The player wants it all at once
 
@@ -76,12 +82,13 @@ namespace LastFrame.UI
         public IEnumerator PlaySet(string title, float time, int detected, int erased, int heartsLost, bool erasedCounts, string rank, string rankLine)
         {
             BuildExtras(); // Hearts row and the rank line
+            RetryChoiceUI.HideButtons(Card); // Hide Edit Mode choice buttons until animation finishes
             gameObject.SetActive(true); // Show the panel
             var group = GetComponent<CanvasGroup>(); if (group) { group.alpha = 0f; group.interactable = true; group.blocksRaycasts = true; } // Fades in
             var titleText = Card.Find("ResultsTitle")?.GetComponent<TMP_Text>(); // Big title
             if (titleText) LastFrame.GameFeel.UIJuice.SetText(titleText, title); // "SET 2 SUPERADO"
             var rows = new[] { (Label(timeValue), timeValue), (Label(detectionValue), detectionValue), (Label(enemiesValue), enemiesValue), (m_heartsLabel, m_heartsValue) }; // Top to bottom
-            for (int i = 0; i < rows.Length; i++) { Place(rows[i].Item1, rows[i].Item2, 135f - i * 90f); Fade(rows[i].Item1, 0f); Fade(rows[i].Item2, 0f); } // Hidden, evenly spaced
+            for (int i = 0; i < rows.Length; i++) { if (!m_usesPrefabLayout) Place(rows[i].Item1, rows[i].Item2, 135f - i * 90f); Fade(rows[i].Item1, 0f); Fade(rows[i].Item2, 0f); } // Hidden; keep Edit Mode positions when authored in prefab
             if (Label(enemiesValue)) LastFrame.GameFeel.UIJuice.SetText(Label(enemiesValue), erasedCounts ? "Enemigos borrados" : "Enemigos borrados <size=60%>(no cuenta)</size>"); // The tutorial and the boss gate ask for it
             rankContainer.SetActive(false); if (m_rankLine) Fade(m_rankLine, 0f); // Later
             SetHint(""); // Buttons come later
@@ -146,18 +153,28 @@ namespace LastFrame.UI
             if (value) value.rectTransform.anchoredPosition = new Vector2(value.rectTransform.anchoredPosition.x, y); // Value
         }
 
-        // The hearts row and the line under the rank, copied from the prefab the first time (the prefab is not edited).
+        // Binds the editable hearts row and rank line from the prefab, or clones them at runtime as fallback.
         void BuildExtras()
         {
-            if (m_heartsValue) return; // Already made
-            m_valueColor = enemiesValue.color; // Laura's colour
-            var enemiesLabel = Label(enemiesValue); // Row to copy
-            if (enemiesLabel) { m_heartsLabel = Instantiate(enemiesLabel, enemiesLabel.transform.parent); m_heartsLabel.name = "HeartsLabel"; m_heartsLabel.text = "Corazones perdidos"; } // Label
-            m_heartsValue = Instantiate(enemiesValue, enemiesValue.transform.parent); m_heartsValue.name = "HeartsValue"; // Value
-            m_rankLine = Instantiate(enemiesLabel ? enemiesLabel : enemiesValue, rankContainer.transform.parent); m_rankLine.name = "RankLine"; // Under the stamp
-            var rt = m_rankLine.rectTransform; var rankRt = (RectTransform)rankContainer.transform; // Places
-            rt.anchorMin = rt.anchorMax = rankRt.anchorMin; rt.sizeDelta = new Vector2(460f, 50f); rt.anchoredPosition = rankRt.anchoredPosition + new Vector2(0f, -175f); // Under the rank
-            m_rankLine.alignment = TextAlignmentOptions.Center; m_rankLine.fontSize = 30f; // Same ink as the labels
+            if (!m_hasValueColor && enemiesValue) { m_valueColor = enemiesValue.color; m_hasValueColor = true; } // Laura's colour
+            if (m_heartsValue) return; // Already bound or built
+
+            var statsParent = enemiesValue ? enemiesValue.transform.parent : null; // Stats container
+            m_heartsLabel = heartsLabel ? heartsLabel : statsParent ? statsParent.Find("HeartsLabel")?.GetComponent<TMP_Text>() : null; // Prefab hearts label
+            m_heartsValue = heartsValue ? heartsValue : statsParent ? statsParent.Find("HeartsValue")?.GetComponent<TMP_Text>() : null; // Prefab hearts value
+            m_rankLine = rankLine ? rankLine : (rankContainer && rankContainer.transform.parent ? rankContainer.transform.parent.Find("RankLine")?.GetComponent<TMP_Text>() : null); // Prefab rank line
+            m_usesPrefabLayout = m_heartsValue != null; // Respect Edit Mode layout when authored in prefab
+
+            var enemiesLabel = Label(enemiesValue); // Row to copy if missing
+            if (!m_heartsLabel && enemiesLabel) { m_heartsLabel = Instantiate(enemiesLabel, enemiesLabel.transform.parent); m_heartsLabel.name = "HeartsLabel"; m_heartsLabel.text = "Corazones perdidos"; } // Fallback label
+            if (!m_heartsValue && enemiesValue) { m_heartsValue = Instantiate(enemiesValue, enemiesValue.transform.parent); m_heartsValue.name = "HeartsValue"; } // Fallback value
+            if (!m_rankLine && rankContainer) // Fallback rank line under stamp
+            {
+                m_rankLine = Instantiate(enemiesLabel ? enemiesLabel : enemiesValue, rankContainer.transform.parent); m_rankLine.name = "RankLine"; // Under the stamp
+                var rt = m_rankLine.rectTransform; var rankRt = (RectTransform)rankContainer.transform; // Places
+                rt.anchorMin = rt.anchorMax = rankRt.anchorMin; rt.sizeDelta = new Vector2(460f, 50f); rt.anchoredPosition = rankRt.anchoredPosition + new Vector2(0f, -175f); // Under the rank
+                m_rankLine.alignment = TextAlignmentOptions.Center; m_rankLine.fontSize = 30f; // Same ink as the labels
+            }
         }
 
         // Shows or hides a text without touching its colour.

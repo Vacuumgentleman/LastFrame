@@ -38,11 +38,13 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             var body = go.AddComponent<CapsuleCollider>(); // To be hit
             if (capsule) { body.center = capsule.center; body.radius = capsule.radius; body.height = capsule.height; }
             var visual = new GameObject("Visual2D"); visual.transform.SetParent(go.transform, false); visual.AddComponent<Billboard>(); // Faces the camera
+            rig.ResetToWalk(); // Restore upright bones via WriteDefaults before cloning (fixes hunched copies after Boss_call / Boss_stunned)
             var drawing = Instantiate(rig.gameObject, visual.transform); // Same drawing
             drawing.transform.localPosition = rig.transform.localPosition; drawing.transform.localScale = rig.transform.localScale; drawing.transform.localRotation = Quaternion.identity; // Same place
             var driver = drawing.GetComponent<BossRigAnimator>(); driver.enabled = false; // This script moves the drawing
             var copy = go.AddComponent<BossCopy>(); // Brain
             copy.m_fight = fight; copy.m_rig = drawing.transform; copy.m_animator = drawing.GetComponent<Animator>(); // Parts
+            copy.m_animator.applyRootMotion = false; // Same as BossRigAnimator
             copy.m_walk = rig.WalkState; copy.m_attack = rig.AttackState; // Clips
             float sign = Mathf.Sign(drawing.transform.localScale.x); // Is it mirrored now?
             Vector3 s = drawing.transform.localScale; s.x = Mathf.Abs(s.x); copy.m_rigScale = s; // Facing right
@@ -61,6 +63,7 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
             m_agent.radius = 0.4f; m_agent.height = 2f; m_agent.acceleration = 12f; m_agent.angularSpeed = 360f; m_agent.stoppingDistance = 0.3f; // Like the boss
             m_animator.updateMode = AnimatorUpdateMode.Normal; // Game time
             m_animator.Play(m_walk, 0, Random.value); // Not in step with the others
+            m_animator.Update(0f); // Snap straight into the walk pose
         }
 
         // Cleans up its floor warning.
