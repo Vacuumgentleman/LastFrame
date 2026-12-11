@@ -892,6 +892,7 @@ GameObject:
   - component: {fileID: 33826392555858676}
   - component: {fileID: 3336474583270732446}
   - component: {fileID: 46998632481384299}
+  - component: {fileID: 4394566063783246989}
   m_Layer: 0
   m_Name: LevelPanel
   m_TagString: Untagged
@@ -958,6 +959,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &4394566063783246989
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1760559740959083607}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1962258309097683506
 GameObject:
   m_ObjectHideFlags: 0
@@ -3495,6 +3508,10 @@ MonoBehaviour:
   m_meleeReadyColor: {r: 0.8352941, g: 0.6392157, b: 0.30980393, a: 1}
   m_meleeCoolingColor: {r: 0.4, g: 0.4509804, b: 0.41568628, a: 1}
   m_filmPulse: {fileID: 8944376551001928001}
+  m_filmCanvasGroup: {fileID: 4394566063783246989}
+  m_filmSlideIn: 0.8
+  m_filmVisibleTime: 4
+  m_filmSlideOut: 1
 --- !u!114 &7092851558909301010
 MonoBehaviour:
   m_ObjectHideFlags: 0
