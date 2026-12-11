@@ -129,6 +129,16 @@ namespace LastFrame.Enemies // Enemy scripts of Last Frame
         /// <summary>BossMoveset: ends any scripted move now (cancelled by a projector, a stun...).</summary>
         public void StopPerforming() { m_scriptedEnd = 0f; m_oneShotEnd = 0f; m_oneShotSpeed = 1f; m_flash = Color.white; m_scriptedFacing = false; }
 
+        // Flushes the Animator back to the upright walk pose so cloned copies never inherit bent bones from Boss_call or Boss_stunned.
+        public void ResetToWalk()
+        {
+            StopPerforming(); // End any scripted pose
+            if (!m_animator || string.IsNullOrEmpty(m_walk)) return; // Not ready
+            m_current = m_walk; // Track active clip
+            m_animator.Play(m_walk, 0, 0f); // Switch to walk
+            m_animator.Update(0f); // Apply immediately so WriteDefaults resets spine and neck bones
+        }
+
         /// <summary>BossMoveset: looks left or right toward a world direction during a move.</summary>
         public void Face(Vector3 worldDirection) { FaceTowards(worldDirection); m_scriptedFacing = true; }
 
