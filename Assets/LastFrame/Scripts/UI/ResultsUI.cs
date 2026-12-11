@@ -43,6 +43,7 @@ namespace LastFrame.UI
             rankContainer.SetActive(hasRank);
 
             LastFrame.GameFeel.UIJuice.ContinueHint(continueHint); // Readable footer (05/12)
+            RetryChoiceUI.HideButtons(Card); // Hide Edit Mode choice buttons in legacy Show
 
             gameObject.SetActive(true);
             LastFrame.GameFeel.UIJuice.Pop(timeValue.transform); LastFrame.GameFeel.UIJuice.Pop(detectionValue.transform); LastFrame.GameFeel.UIJuice.Pop(enemiesValue.transform); // Numbers stamp in (Feel)
@@ -81,6 +82,7 @@ namespace LastFrame.UI
         public IEnumerator PlaySet(string title, float time, int detected, int erased, int heartsLost, bool erasedCounts, string rank, string rankLine)
         {
             BuildExtras(); // Hearts row and the rank line
+            RetryChoiceUI.HideButtons(Card); // Hide Edit Mode choice buttons until animation finishes
             gameObject.SetActive(true); // Show the panel
             var group = GetComponent<CanvasGroup>(); if (group) { group.alpha = 0f; group.interactable = true; group.blocksRaycasts = true; } // Fades in
             var titleText = Card.Find("ResultsTitle")?.GetComponent<TMP_Text>(); // Big title
